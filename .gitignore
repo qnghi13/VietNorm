@@ -1,0 +1,19 @@
+# Môi trường
+.venv/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Dữ liệu (license CC BY-NC-SA, tải bằng vlnorm.data.download_data)
+data/
+
+# Checkpoint, adapter, log train (lớn, không commit)
+outputs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+
+# results/ ĐƯỢC commit (chỉ JSONL prediction + metrics JSON), trừ file model lỡ để vào
+results/**/*.safetensors

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlnorm"
+version = "0.1.0"
+description = "Chuẩn hóa văn bản mạng xã hội tiếng Việt (ViLexNorm) bằng seq2seq và LLM + QLoRA"
+requires-python = ">=3.10"
+license = "MIT"  # chỉ áp dụng cho code; dữ liệu ViLexNorm và model huấn luyện trên nó: CC BY-NC-SA 4.0
+dependencies = [
+    "torch",
+    "transformers",
+    "datasets",
+    "accelerate",
+    "peft",
+    "trl",
+    "bitsandbytes",
+    "sentencepiece",
+    "pandas",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "data: cần dữ liệu ViLexNorm thật (chạy download_data trước); tự bỏ qua nếu chưa có",
+    "slow: train model thật; chỉ chạy khi gọi rõ `pytest -m slow`",
+]
