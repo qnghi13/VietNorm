@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ipykernel"]
+dev = ["pytest", "ipykernel", "nbconvert"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
