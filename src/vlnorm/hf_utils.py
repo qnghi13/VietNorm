@@ -2,8 +2,37 @@
 
 from __future__ import annotations
 
+import torch
 from huggingface_hub import hf_hub_download
-from transformers import AutoTokenizer, PreTrainedTokenizerFast
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, PreTrainedTokenizerFast
+
+
+def compute_dtype() -> torch.dtype:
+    """Kiểu số dùng để TÍNH TOÁN. bf16 (RTX 30xx trở lên) ít bị tràn số hơn fp16;
+    GPU T4 trên Kaggle không hỗ trợ bf16 nên dùng fp16."""
+    if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
+        return torch.bfloat16
+    return torch.float16
+
+
+def load_causal_lm(name: str, load_in_4bit: bool):
+    """Nạp LLM (decoder-only). 4-bit: trọng số lưu dạng NF4 (~0.5 byte/tham số) → model 1.5B chỉ ~1.2GB VRAM."""
+    quant = (
+        BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",  # NormalFloat4: 16 mức lượng tử đặt theo phân bố chuẩn của trọng số
+            bnb_4bit_use_double_quant=True,  # lượng tử cả hằng số scale → tiết kiệm thêm ~0.4 bit/tham số
+            bnb_4bit_compute_dtype=compute_dtype(),  # nhân ma trận vẫn làm ở bf16/fp16
+        )
+        if load_in_4bit
+        else None
+    )
+    return AutoModelForCausalLM.from_pretrained(
+        name,
+        quantization_config=quant,
+        dtype=compute_dtype(),
+        device_map={"": 0} if torch.cuda.is_available() else None,  # đặt toàn bộ model lên GPU 0
+    )
 
 
 def load_tokenizer(name: str):
