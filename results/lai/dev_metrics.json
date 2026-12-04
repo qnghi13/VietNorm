@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.8435164835164836,
+  "lai_accuracy": 0.8435164835164836,
+  "err": 0.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "n_tokens": 13650,
+  "err_ci": [
+    0.0,
+    0.0
+  ],
+  "split": "dev",
+  "pred_file": "results/lai/dev.jsonl"
+}
