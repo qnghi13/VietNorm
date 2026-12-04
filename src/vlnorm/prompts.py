@@ -1,10 +1,8 @@
-"""Prompt cho LLM, định dạng 'danh sách sửa', hậu xử lý. ── PHẦN BẠN VIẾT (Task 4) ──
-
-Kiểm tra: pytest tests/test_prompts.py -v
-"""
+"""Prompt cho LLM, định dạng 'danh sách sửa', hậu xử lý output."""
 
 from __future__ import annotations
 
+from vlnorm.align import token_outputs, tokenize
 from vlnorm.data import Pair
 
 SYSTEM_PROMPT = (
@@ -20,34 +18,82 @@ NO_EDITS = "(không sửa)"
 EDIT_ARROW = " → "
 EDIT_SEP = " | "  # không dùng ";" vì dữ liệu có emoticon như ";))))"
 STRIP_PREFIXES = ("Câu chuẩn hóa:", "Câu:", "Output:")
+OUTPUT_FORMATS = ("sentence", "edits")
+
+
+def _check_format(output_format: str) -> None:
+    if output_format not in OUTPUT_FORMATS:
+        raise ValueError(f"output_format phải là một trong {OUTPUT_FORMATS}, nhận {output_format!r}")
 
 
 def build_messages(original: str, glossary: str | None = None, output_format: str = "sentence") -> list[dict]:
-    """[system, user]. User = f"Từ điển: {glossary or '(không có)'}\\nCâu: {original}".
-    output_format == "edits" → system prompt nối thêm " " + EDITS_INSTRUCTION.
-    """
-    raise NotImplementedError("Task 4: bạn viết hàm này")
+    """[system, user]. Ô "Từ điển" luôn có mặt để giai đoạn B/C dùng lại cùng format."""
+    _check_format(output_format)
+    system = SYSTEM_PROMPT if output_format == "sentence" else f"{SYSTEM_PROMPT} {EDITS_INSTRUCTION}"
+    user = f"Từ điển: {glossary or '(không có)'}\nCâu: {original}"
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 def format_edits(original: str, normalized: str) -> str:
-    """Ví dụ: "z anh mua dthoai" + "vậy anh mua điện thoại" → "z → vậy | dthoai → điện thoại".
-    Không có thay đổi → NO_EDITS. Gợi ý: dùng align.token_outputs.
-    """
-    raise NotImplementedError("Task 4: bạn viết hàm này")
+    """"z anh mua dthoai" + "vậy anh mua điện thoại" → "z → vậy | dthoai → điện thoại"."""
+    src, out = tokenize(original), token_outputs(original, normalized)
+    items: list[str] = []
+    i = 0
+    while i < len(src):
+        j = i + 1
+        if out[i]:  # gộp các token sau nhận "" vào cùng đoạn (thay thế n-1)
+            while j < len(src) and out[j] == "":
+                j += 1
+        left = " ".join(src[i:j])
+        if out[i] != left:
+            items.append(f"{left}{EDIT_ARROW}{out[i]}".rstrip())
+        i = j
+    return EDIT_SEP.join(items) if items else NO_EDITS
 
 
 def apply_edits(original: str, edits: str) -> str:
-    """Áp các mục sửa từ trái sang phải; mỗi mục tìm token khớp tiếp theo tính từ con trỏ. Bỏ qua mục không khớp."""
-    raise NotImplementedError("Task 4: bạn viết hàm này")
+    """Áp các mục sửa từ trái sang phải; mỗi mục tìm đoạn token khớp tiếp theo tính từ con trỏ.
+    Mục sai cú pháp hoặc không khớp thì bỏ qua.
+    """
+    tokens = tokenize(original)
+    if edits.strip() == NO_EDITS:
+        return " ".join(tokens)
+    cursor = 0
+    for item in edits.split(EDIT_SEP.strip()):
+        if EDIT_ARROW.strip() not in item:
+            continue
+        left, right = (part.strip() for part in item.split(EDIT_ARROW.strip(), 1))
+        left_toks, right_toks = tokenize(left), tokenize(right)
+        if not left_toks:
+            continue
+        for k in range(cursor, len(tokens) - len(left_toks) + 1):
+            if tokens[k : k + len(left_toks)] == left_toks:
+                tokens[k : k + len(left_toks)] = right_toks
+                cursor = k + len(right_toks)
+                break
+    return " ".join(tokens)
 
 
 def build_sft_example(pair: Pair, output_format: str = "sentence") -> dict:
-    """{"messages": [system, user, assistant]}; assistant = câu chuẩn hoặc format_edits(...)."""
-    raise NotImplementedError("Task 4: bạn viết hàm này")
+    """{"messages": [system, user, assistant]} để train SFT."""
+    answer = pair.normalized if output_format == "sentence" else format_edits(pair.original, pair.normalized)
+    messages = build_messages(pair.original, output_format=output_format)
+    return {"messages": messages + [{"role": "assistant", "content": answer}]}
 
 
 def postprocess(original: str, raw: str, output_format: str = "sentence", max_ratio: float = 1.5) -> str:
-    """Dòng không rỗng đầu tiên → bỏ STRIP_PREFIXES → (edits: apply_edits) →
-    fallback về `original` nếu rỗng hoặc số token ngoài [len/max_ratio, len*max_ratio].
+    """Làm sạch output thô của LLM; trả về `original` nếu output rỗng hoặc dài/ngắn bất thường.
+    Đặt max_ratio=float("inf") để tắt fallback.
     """
-    raise NotImplementedError("Task 4: bạn viết hàm này")
+    _check_format(output_format)
+    line = next((ln.strip() for ln in raw.splitlines() if ln.strip()), "")
+    for prefix in STRIP_PREFIXES:
+        if line.startswith(prefix):
+            line = line[len(prefix) :].strip()
+            break
+    if output_format == "edits":
+        line = apply_edits(original, line) if line else ""
+    n_orig, n_out = len(tokenize(original)), len(tokenize(line))
+    if n_out == 0 or n_out > n_orig * max_ratio or n_out < n_orig / max_ratio:
+        return " ".join(tokenize(original))
+    return " ".join(tokenize(line))
