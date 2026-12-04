@@ -12,14 +12,11 @@
 
 **Spec:** [PLAN-vilexnorm.md](../../../PLAN-vilexnorm.md) (mục 1–3 và 7)
 
-## Phân công (chế độ kết hợp, chốt ngày 2026-12-03)
+## Phân công (cập nhật 2026-12-04)
 
-| Ai | Phần việc |
-|---|---|
-| **Claude** (hạ tầng, ít giá trị học) | Task 0 (trừ tạo tài khoản GitHub/Kaggle) · `data.py` của Task 1 · `io_utils.py`, `evaluate.py`, `lai.py` · **mọi file test** và file khung (stub) cho phần của bạn · notebook Kaggle mẫu · `run_ablation.py` (Task 8) · phần tải Wikipedia trong `make_synthetic.py` (Task 9) · `sample_errors.py` (Task 10) · `app/app.py` + khung model card (Task 11) |
-| **Bạn** (phần lõi) | L1–L4 · EDA notebook · `align.py` · `metrics.py` · `prompts.py` · `train_seq2seq.py` · `infer_llm.py` · `train_lora.py` · `augment.py` · chọn cấu hình ablation · gán nhãn error analysis · nội dung README kết quả + blog |
+**Claude viết toàn bộ code** (test + cài đặt). Ở mọi chỗ dùng PyTorch/HF (vòng train, cấu hình Trainer/SFTTrainer, lượng tử hóa, sinh văn bản), Claude đánh dấu và giải thích ngắn trong phần tổng kết của từng task, để bạn đọc và hỏi lại.
 
-Quy trình mỗi task của bạn: chạy test (đang đỏ) → viết code → test xanh → nhờ Claude review → commit.
+**Bạn:** học nền L1–L4 · tạo tài khoản GitHub/Kaggle và chạy các notebook Kaggle (`notebooks/kaggle_*.ipynb`) · gán nhãn error analysis (Task 10) · viết nội dung README kết quả + blog (Claude hỗ trợ).
 
 ## Global Constraints
 

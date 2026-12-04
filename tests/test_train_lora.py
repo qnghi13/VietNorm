@@ -1,0 +1,37 @@
+import json
+import subprocess
+import sys
+
+import pytest
+
+from vlnorm.data import Pair, load_split
+from vlnorm.train_lora import to_prompt_completion
+
+
+def test_prompt_completion_split():
+    row = to_prompt_completion(Pair("k biết", "không biết"), output_format="sentence")
+    assert [m["role"] for m in row["prompt"]] == ["system", "user"]
+    assert row["completion"] == [{"role": "assistant", "content": "không biết"}]
+
+
+def test_prompt_completion_edits():
+    row = to_prompt_completion(Pair("k biết", "không biết"), output_format="edits")
+    assert row["completion"][0]["content"] == "k → không"
+
+
+@pytest.mark.slow
+@pytest.mark.data
+def test_lora_smoke(tmp_path):
+    subprocess.run(
+        [sys.executable, "-m", "vlnorm.train_lora", "--model", "Qwen/Qwen2.5-0.5B-Instruct",
+         "--epochs", "1", "--max_train", "16", "--batch_size", "4", "--grad_accum", "1",
+         "--load_in_4bit", "--out", str(tmp_path)],
+        check=True,
+    )
+    assert (tmp_path / "adapter" / "adapter_config.json").exists()
+    log = json.loads((tmp_path / "train_log.json").read_text(encoding="utf-8"))
+    assert log["peak_vram_gb"] < 4.0
+    # Loss chỉ tính trên câu trả lời: phần lớn token (system + câu hỏi) bị che.
+    assert 0 < log["loss_token_fraction"] < 0.5
+    # Phần KHÔNG bị che của ví dụ đầu tiên chính là câu chuẩn hóa (cộng token kết thúc lượt).
+    assert log["first_example_target"].startswith(load_split("train")[0].normalized)
