@@ -34,13 +34,35 @@ python -m vlnorm.evaluate --split dev --pred results/lai/dev.jsonl
 ```
 
 Metric: ERR = (Acc − Acc_LAI) / (1 − Acc_LAI), tính ở mức âm tiết, sau khi chuẩn hóa Unicode NFC, phân biệt hoa/thường.
+Giữ nguyên câu gốc (LAI) đúng 84.35% token trên dev và 83.77% trên test.
+
+## Huấn luyện và chạy model
+
+```bash
+# Seq2seq (BARTpho / ViT5): cần GPU ~16GB → chạy trên Kaggle (notebooks/kaggle_seq2seq.ipynb)
+python -m vlnorm.train_seq2seq --model vinai/bartpho-syllable --seed 42 --out results/bartpho_s42
+
+# LLM zero-shot / few-shot
+python -m vlnorm.infer_llm --model Qwen/Qwen2.5-1.5B-Instruct --split dev --few_shot 5 --load_in_4bit --out results/qwen1.5b_5shot
+
+# QLoRA (model 1.5B chạy được trên GPU 4GB; 7B → notebooks/kaggle_llm.ipynb)
+python -m vlnorm.train_lora --model Qwen/Qwen2.5-1.5B-Instruct --seed 42 --load_in_4bit --out outputs/qwen1.5b_r16_s42
+python -m vlnorm.infer_llm --model Qwen/Qwen2.5-1.5B-Instruct --adapter outputs/qwen1.5b_r16_s42/adapter \
+    --split dev --load_in_4bit --out results/qwen1.5b_r16_s42
+
+# Bảng tổng hợp mọi run → results/summary.md
+python -m vlnorm.summary
+```
+
+Notebook Kaggle (`notebooks/kaggle_*.ipynb`) chạy mỗi job trên một GPU T4 và bỏ qua những run đã có kết quả.
 
 ## Cấu trúc
 
 ```
-src/vlnorm/   data.py · align.py · metrics.py · evaluate.py · prompts.py · io_utils.py · lai.py
-tests/        test cho từng module
-notebooks/    EDA, notebook Kaggle
+src/vlnorm/   data · align · metrics · evaluate · prompts · io_utils · lai          (dữ liệu, metric)
+              train_seq2seq · train_lora · infer_llm · hf_utils · jobs · summary  (train, chạy model)
+tests/        test cho từng module (`pytest -m slow` cho smoke test train thật)
+notebooks/    01_eda (khám phá dữ liệu), kaggle_* (chạy trên Kaggle)
 results/      prediction (JSONL) + metrics (JSON) của mọi thí nghiệm
 ```
 
