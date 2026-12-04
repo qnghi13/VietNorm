@@ -1,0 +1,11 @@
+# Ghim phiên bản thư viện HF cho Kaggle giống máy local (torch dùng bản có sẵn của Kaggle)
+accelerate==1.16.0
+bitsandbytes==0.50.2
+datasets==5.2.0
+huggingface_hub==2.5.0
+peft==0.22.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.23.3
+transformers==5.25.1
+trl==1.19.0
