@@ -17,3 +17,6 @@ wandb/
 
 # results/ ĐƯỢC commit (chỉ JSONL prediction + metrics JSON), trừ file model lỡ để vào
 results/**/*.safetensors
+
+# Sổ theo dõi tiến độ của Claude (superpowers)
+.superpowers/
