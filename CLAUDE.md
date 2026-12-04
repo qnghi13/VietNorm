@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+`vlnorm`: Vietnamese social-media lexical normalization (`z anh mua dthoai` → `vậy anh mua điện thoại`) on the ViLexNorm dataset (EACL 2024), comparing seq2seq baselines (BARTpho, ViT5) with small LLMs fine-tuned via QLoRA. It is a learning/portfolio project; the user communicates in Vietnamese, and code comments/docstrings are in Vietnamese.
+
+- Master plan (phases A → B → C): `PLAN-vilexnorm.md`
+- Detailed task plan for phase A (Tasks 0–12, interfaces, expected values): `docs/superpowers/plans/2026-12-03-vilexnorm-phase-a.md`
+
+## Commands
+
+```bash
+source .venv/bin/activate                       # venv already set up; deps: pip install -e ".[dev]"
+python -c "from vlnorm.data import download_data; download_data()"   # data → data/raw/ (gitignored)
+
+pytest                                          # fast suite; `data` tests auto-skip if data missing
+pytest tests/test_metrics.py::test_negative_err -v   # single test
+pytest -m slow                                  # smoke tests that really train/generate (downloads models, needs GPU)
+CUDA_VISIBLE_DEVICES="" pytest -m slow tests/test_train_seq2seq_smoke.py   # tiny-model smoke on CPU
+
+python -m vlnorm.evaluate --split dev --pred results/<run>/dev.jsonl
+python -m vlnorm.summary                        # rebuild results/summary.md from results/*/{dev,test}_metrics.json
+```
+
+Training/inference entry points (`python -m vlnorm.<module> --help` for all flags): `train_seq2seq`, `infer_llm` (zero/few-shot, or `--adapter` for a LoRA), `train_lora`, `lai` (leave-as-is baseline). Typical run names: `results/<model>_s<seed>` — `summary` groups runs by stripping the `_s<seed>` suffix and reports mean ± std.
+
+There is no linter configured.
+
+## Architecture
+
+Every model, whatever its kind, ends in the same contract: **a predictions JSONL per split** (`{"id", "pred", "raw"}`, ids `0..n-1` in split order, via `io_utils.write_preds`) scored by **one evaluator** (`evaluate.evaluate_file` → `metrics.score`). Keep it that way — comparability across BARTpho / ViT5 / LLM rows depends on it. `raw` keeps the unprocessed model output so `postprocess` changes can be re-scored without regenerating.
+
+Scoring pipeline (`align.py` → `metrics.py`):
+- `tokenize` = Unicode **NFC** + whitespace split (syllable level, case-sensitive, punctuation stays attached).
+- `token_outputs(original, target)` maps every *original* token to the string it becomes (difflib opcodes): 1-n puts the whole span on one token, n-1 gives the first token the span and `""` to the rest, insertions attach to the previous token. Both gold and prediction are aligned against the original, so a prediction that adds/drops words is still scorable.
+- `ERR = (acc − acc_LAI) / (1 − acc_LAI)`; leave-as-is accuracy is 0.8435 (dev) / 0.8377 (test) — a sanity check if metric code changes. The paper's reference is BARTpho-syllable ERR 0.5774 on test; the paper released no eval script, so only numbers from this repo's evaluator are comparable to each other.
+
+Prompting (`prompts.py`): the user turn is always `Từ điển: <glossary or (không có)>\nCâu: <sentence>` — the glossary slot is empty in phase A but reserved for phases B/C (domain glossaries injected at inference), so don't remove it. The "edits" output format uses `EDIT_SEP = " | "` because `;` occurs in the data (emoticons like `;))))`).
+
+HF specifics (`hf_utils.py`) — non-obvious and load-bearing:
+- `GREEDY_KWARGS` must be passed to every `generate` call: Qwen2.5-Instruct ships `repetition_penalty=1.1` in its generation config, which penalizes copying input tokens (normalization copies ~84% of tokens). Results before commit `610fbed` were affected.
+- `load_tokenizer` works around ViT5 under transformers 5.x (its `tokenizer.json` is BPE while `T5Tokenizer` now builds Unigram).
+- `compute_dtype()` picks bf16 when supported, else fp16 (Kaggle T4 has no bf16). Seq2seq training keeps T5-family models in fp32.
+
+`train_lora.py` feeds TRL a **prompt-completion** dataset with `completion_only_loss=True` (Qwen's chat template lacks the `{% generation %}` markers that `assistant_only_loss` needs); `train_log.json` records `loss_token_fraction` and `first_example_target` to verify the mask.
+
+## Compute and experiment workflow
+
+- Local GPU is an RTX 3050 Laptop with **4 GB VRAM**: only ≤1.5B models in 4-bit and smoke tests run locally. BARTpho/ViT5 full fine-tuning and 3B–8B models run on **Kaggle (2×T4)** via `notebooks/kaggle_*.ipynb`, which clone the GitHub repo, install with `-c constraints-kaggle.txt` (pins the HF stack to local versions; Kaggle's own torch is kept), and use `vlnorm.jobs.run_jobs` to run **one job per GPU** (not DataParallel, so the effective batch size matches the configured one). Jobs with an existing `done_marker` are skipped, so notebooks can be re-run after interruption.
+- `results/` is committed (predictions, metrics, configs); `outputs/` (checkpoints, adapters) and `data/` are not. `train_seq2seq` deletes its checkpoints after writing predictions unless `--keep_ckpt`.
+- Experimental rules from the plan: select configurations on **dev only**; run test once per final configuration; seeds 42/43/44 for reported rows.
+- Dataset and any model trained on it are **CC BY-NC-SA 4.0** (non-commercial); code is MIT.
