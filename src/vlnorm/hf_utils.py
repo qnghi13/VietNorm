@@ -7,6 +7,20 @@ from huggingface_hub import hf_hub_download
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, PreTrainedTokenizerFast
 
 
+# Tham số sinh văn bản dùng cho MỌI model. Ghi đè rõ ràng vì generation_config.json của model có thể đặt
+# sẵn giá trị khác: Qwen2.5-Instruct đặt repetition_penalty=1.1, phạt việc chép lại token đã có trong prompt,
+# mà chuẩn hóa thì phải chép lại phần lớn câu gốc.
+GREEDY_KWARGS = dict(
+    do_sample=False,  # greedy: luôn chọn token xác suất cao nhất → kết quả lặp lại được
+    num_beams=1,
+    repetition_penalty=1.0,  # 1.0 = không phạt
+    no_repeat_ngram_size=0,  # 0 = không cấm lặp cụm từ
+    temperature=None,  # các tham số lấy mẫu không dùng khi greedy; đặt None để không bị cảnh báo
+    top_p=None,
+    top_k=None,
+)
+
+
 def compute_dtype() -> torch.dtype:
     """Kiểu số dùng để TÍNH TOÁN. bf16 (RTX 30xx trở lên) ít bị tràn số hơn fp16;
     GPU T4 trên Kaggle không hỗ trợ bf16 nên dùng fp16."""

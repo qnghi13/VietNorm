@@ -28,7 +28,7 @@ from transformers import (
 
 from vlnorm.data import Pair, load_split
 from vlnorm.evaluate import evaluate_file
-from vlnorm.hf_utils import load_tokenizer
+from vlnorm.hf_utils import GREEDY_KWARGS, load_tokenizer
 from vlnorm.io_utils import save_json, write_preds
 
 # T5/ViT5 hay bị tràn số (loss = NaN) khi train fp16, nên giữ fp32 cho họ T5.
@@ -72,7 +72,7 @@ def generate(model, tokenizer, texts: list[str], batch_size: int, max_len: int) 
         batch = texts[start : start + batch_size]
         enc = tokenizer(batch, return_tensors="pt", padding=True, truncation=True, max_length=max_len)
         enc = {k: v.to(model.device) for k, v in enc.items()}
-        ids = model.generate(**enc, max_new_tokens=max_len, num_beams=1, do_sample=False)
+        ids = model.generate(**enc, max_new_tokens=max_len, **GREEDY_KWARGS)
         outputs.extend(t.strip() for t in tokenizer.batch_decode(ids, skip_special_tokens=True))
     return outputs
 

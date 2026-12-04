@@ -17,7 +17,7 @@ import torch
 
 from vlnorm.data import Pair, load_split
 from vlnorm.evaluate import evaluate_file
-from vlnorm.hf_utils import load_causal_lm, load_tokenizer
+from vlnorm.hf_utils import GREEDY_KWARGS, load_causal_lm, load_tokenizer
 from vlnorm.io_utils import save_json, write_preds
 from vlnorm.prompts import build_messages, build_sft_example, postprocess
 
@@ -56,8 +56,8 @@ def chat_generate(model, tokenizer, conversations: list[list[dict]], originals: 
         gen = model.generate(
             **enc,
             max_new_tokens=2 * longest + 16,
-            do_sample=False,  # greedy: luôn chọn token xác suất cao nhất → kết quả lặp lại được
             pad_token_id=tokenizer.pad_token_id,
+            **GREEDY_KWARGS,  # greedy, không repetition_penalty (xem hf_utils)
         )
         new_tokens = gen[:, enc["input_ids"].shape[1] :]  # bỏ phần prompt, chỉ giữ phần model sinh thêm
         for i, text in zip(idx, tokenizer.batch_decode(new_tokens, skip_special_tokens=True)):
