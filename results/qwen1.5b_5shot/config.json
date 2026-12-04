@@ -9,7 +9,7 @@
   "batch_size": 16,
   "max_eval": null,
   "out": "results/qwen1.5b_5shot",
-  "infer_seconds": 195.0,
-  "seconds_per_sentence": 0.186,
+  "infer_seconds": 216.6,
+  "seconds_per_sentence": 0.206,
   "peak_vram_gb": 1.85
 }

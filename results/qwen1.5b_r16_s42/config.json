@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "outputs/qwen1.5b_r16_s42/adapter",
+  "split": "dev",
+  "few_shot": 0,
+  "shot_seed": 0,
+  "output_format": "sentence",
+  "load_in_4bit": true,
+  "batch_size": 16,
+  "max_eval": null,
+  "out": "results/qwen1.5b_r16_s42",
+  "infer_seconds": 192.3,
+  "seconds_per_sentence": 0.183,
+  "peak_vram_gb": 1.59
+}
