@@ -1,0 +1,18 @@
+{
+  "model": "VietAI/vit5-base",
+  "seed": 44,
+  "epochs": 10.0,
+  "lr": 5e-05,
+  "batch_size": 16,
+  "max_len": 256,
+  "precision": "auto",
+  "out": "results/vit5_s44",
+  "ckpt_dir": "/tmp/ckpt",
+  "keep_ckpt": false,
+  "max_train": null,
+  "max_eval": null,
+  "fp16": false,
+  "train_seconds": 1815.8,
+  "peak_vram_gb": 7.35,
+  "best_checkpoint": "/tmp/ckpt/vit5_s44/checkpoint-1572"
+}

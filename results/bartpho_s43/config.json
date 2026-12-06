@@ -1,0 +1,18 @@
+{
+  "model": "vinai/bartpho-syllable",
+  "seed": 43,
+  "epochs": 10.0,
+  "lr": 5e-05,
+  "batch_size": 16,
+  "max_len": 256,
+  "precision": "auto",
+  "out": "results/bartpho_s43",
+  "ckpt_dir": "/tmp/ckpt",
+  "keep_ckpt": false,
+  "max_train": null,
+  "max_eval": null,
+  "fp16": true,
+  "train_seconds": 1282.0,
+  "peak_vram_gb": 9.31,
+  "best_checkpoint": "/tmp/ckpt/bartpho_s43/checkpoint-1572"
+}
