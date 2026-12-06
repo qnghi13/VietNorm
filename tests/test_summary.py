@@ -28,3 +28,13 @@ def test_collect_reads_metrics_files(tmp_path):
 def test_render_markdown_has_header_and_row():
     md = render_markdown(group_runs({"bartpho_s42": _m(0.5)}), split="test")
     assert "| model |" in md and "| bartpho |" in md and "0.5000" in md
+
+
+def test_multi_seed_rows_show_seed_range_not_first_seed_ci():
+    rows = group_runs({"vit5_s42": _m(0.60), "vit5_s43": _m(0.70), "lai": _m(0.0, 0.0, 0.0)})
+    by_name = {r["model"]: r for r in rows}
+    assert by_name["vit5"]["err_ci"] is None  # CI bootstrap của 1 seed không đại diện cho cả nhóm
+    assert by_name["vit5"]["err_range"] == pytest.approx([0.60, 0.70])
+    assert by_name["lai"]["err_ci"] == pytest.approx([-0.05, 0.05]) and by_name["lai"]["err_range"] is None
+    md = render_markdown(rows, split="dev")
+    assert "min–max (seeds)" in md and "[0.6000, 0.7000]" in md

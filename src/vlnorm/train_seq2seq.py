@@ -3,7 +3,7 @@
 python -m vlnorm.train_seq2seq --model vinai/bartpho-syllable --seed 42 --out results/bartpho_s42
 
 Ghi ra:
-- <out>/dev.jsonl, <out>/test.jsonl   prediction (format chung, xem io_utils)
+- <out>/dev.jsonl, <out>/test.jsonl   prediction (format chung, xem io_utils); pred đã qua prompts.postprocess
 - <out>/config.json                   mọi tham số + thời gian train + VRAM
 - <out>/{dev,test}_metrics.json       điểm ERR (chỉ khi chạy trên toàn bộ split)
 - <ckpt_dir>/<tên run>/               checkpoint (lớn, không commit)
@@ -30,6 +30,7 @@ from vlnorm.data import Pair, load_split
 from vlnorm.evaluate import evaluate_file
 from vlnorm.hf_utils import GREEDY_KWARGS, load_tokenizer
 from vlnorm.io_utils import save_json, write_preds
+from vlnorm.prompts import postprocess
 
 # T5/ViT5 hay bị tràn số (loss = NaN) khi train fp16, nên giữ fp32 cho họ T5.
 FP16_UNSAFE = {"t5", "mt5", "umt5"}
@@ -128,8 +129,10 @@ def main(argv: list[str] | None = None) -> None:
     train_seconds = time.time() - t0
 
     for split, pairs in (("dev", dev), ("test", test)):
-        preds = generate(trainer.model, tokenizer, [p.original for p in pairs], args.batch_size, args.max_len)
-        write_preds(args.out / f"{split}.jsonl", preds)
+        raws = generate(trainer.model, tokenizer, [p.original for p in pairs], args.batch_size, args.max_len)
+        # Cùng hậu xử lý với LLM để so sánh công bằng: output rỗng / dài-ngắn bất thường (vd lặp từ) → giữ câu gốc.
+        preds = [postprocess(p.original, raw) for p, raw in zip(pairs, raws)]
+        write_preds(args.out / f"{split}.jsonl", preds, raws=raws)
 
     save_json(
         args.out / "config.json",

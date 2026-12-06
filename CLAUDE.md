@@ -22,6 +22,7 @@ CUDA_VISIBLE_DEVICES="" pytest -m slow tests/test_train_seq2seq_smoke.py   # tin
 
 python -m vlnorm.evaluate --split dev --pred results/<run>/dev.jsonl
 python -m vlnorm.summary                        # rebuild results/summary.md from results/*/{dev,test}_metrics.json
+python -m vlnorm.rescore results/<run> ...      # re-apply postprocess to saved `raw` and re-score (no regeneration)
 ```
 
 Training/inference entry points (`python -m vlnorm.<module> --help` for all flags): `train_seq2seq`, `infer_llm` (zero/few-shot, or `--adapter` for a LoRA), `train_lora`, `lai` (leave-as-is baseline). Typical run names: `results/<model>_s<seed>` — `summary` groups runs by stripping the `_s<seed>` suffix and reports mean ± std.
@@ -30,7 +31,7 @@ There is no linter configured.
 
 ## Architecture
 
-Every model, whatever its kind, ends in the same contract: **a predictions JSONL per split** (`{"id", "pred", "raw"}`, ids `0..n-1` in split order, via `io_utils.write_preds`) scored by **one evaluator** (`evaluate.evaluate_file` → `metrics.score`). Keep it that way — comparability across BARTpho / ViT5 / LLM rows depends on it. `raw` keeps the unprocessed model output so `postprocess` changes can be re-scored without regenerating.
+Every model, whatever its kind, ends in the same contract: **a predictions JSONL per split** (`{"id", "pred", "raw"}`, ids `0..n-1` in split order, via `io_utils.write_preds`) scored by **one evaluator** (`evaluate.evaluate_file` → `metrics.score`). Keep it that way — comparability across BARTpho / ViT5 / LLM rows depends on it. `raw` keeps the unprocessed model output so `postprocess` changes can be re-scored without regenerating (`vlnorm.rescore`). Seq2seq outputs go through the same `prompts.postprocess` as LLM outputs (fallback to the original on empty/abnormal-length output, e.g. ViT5 repetition loops). `load_split` returns NFC text (a few rows are NFD, and ViT5's tokenizer drops combining tone marks).
 
 Scoring pipeline (`align.py` → `metrics.py`):
 - `tokenize` = Unicode **NFC** + whitespace split (syllable level, case-sensitive, punctuation stays attached).
@@ -42,7 +43,7 @@ Prompting (`prompts.py`): the user turn is always `Từ điển: <glossary or (k
 HF specifics (`hf_utils.py`) — non-obvious and load-bearing:
 - `GREEDY_KWARGS` must be passed to every `generate` call: Qwen2.5-Instruct ships `repetition_penalty=1.1` in its generation config, which penalizes copying input tokens (normalization copies ~84% of tokens). Results before commit `610fbed` were affected.
 - `load_tokenizer` works around ViT5 under transformers 5.x (its `tokenizer.json` is BPE while `T5Tokenizer` now builds Unigram).
-- `compute_dtype()` picks bf16 when supported, else fp16 (Kaggle T4 has no bf16). Seq2seq training keeps T5-family models in fp32.
+- `compute_dtype()` picks bf16 only with native support (`is_bf16_supported(including_emulation=False)`), else fp16. The default `including_emulation=True` returns True on Kaggle's T4, which made TRL's training kernel crash. Seq2seq training keeps T5-family models in fp32.
 
 `train_lora.py` feeds TRL a **prompt-completion** dataset with `completion_only_loss=True` (Qwen's chat template lacks the `{% generation %}` markers that `assistant_only_loss` needs); `train_log.json` records `loss_token_fraction` and `first_example_target` to verify the mask.
 

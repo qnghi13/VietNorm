@@ -45,8 +45,10 @@ def group_runs(runs: dict[str, dict]) -> list[dict]:
                 "err_std": err_std,
                 "precision": statistics.fmean(m["precision"] for m in ms),
                 "recall": statistics.fmean(m["recall"] for m in ms),
-                # với 1 seed: khoảng tin cậy bootstrap; nhiều seed: khoảng của seed đầu tiên (tham khảo)
-                "err_ci": ms[0].get("err_ci"),
+                # 1 seed: khoảng tin cậy bootstrap (độ bất định do mẫu dữ liệu).
+                # Nhiều seed: khoảng min–max giữa các seed (độ bất định do seed); CI của riêng 1 seed không đại diện.
+                "err_ci": ms[0].get("err_ci") if len(ms) == 1 else None,
+                "err_range": [min(m["err"] for m in ms), max(m["err"] for m in ms)] if len(ms) > 1 else None,
             }
         )
     return sorted(rows, key=lambda r: -r["err_mean"])  # tốt nhất lên đầu
@@ -56,14 +58,17 @@ def render_markdown(rows: list[dict], split: str) -> str:
     lines = [
         f"### {split}",
         "",
-        "| model | seeds | ERR (mean ± std) | 95% CI (bootstrap) | P | R |",
-        "|---|---|---|---|---|---|",
+        "| model | seeds | ERR (mean ± std) | 95% CI (bootstrap, 1 seed) | min–max (seeds) | P | R |",
+        "|---|---|---|---|---|---|---|",
     ]
+
+    def interval(pair) -> str:
+        return f"[{pair[0]:.4f}, {pair[1]:.4f}]" if pair else "—"
+
     for r in rows:
-        ci = f"[{r['err_ci'][0]:.4f}, {r['err_ci'][1]:.4f}]" if r["err_ci"] else "—"
         lines.append(
-            f"| {r['model']} | {r['n_seeds']} | {r['err_mean']:.4f} ± {r['err_std']:.4f} | {ci} "
-            f"| {r['precision']:.4f} | {r['recall']:.4f} |"
+            f"| {r['model']} | {r['n_seeds']} | {r['err_mean']:.4f} ± {r['err_std']:.4f} | {interval(r['err_ci'])} "
+            f"| {interval(r.get('err_range'))} | {r['precision']:.4f} | {r['recall']:.4f} |"
         )
     return "\n".join(lines) + "\n"
 
