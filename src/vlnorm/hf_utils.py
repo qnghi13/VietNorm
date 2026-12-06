@@ -23,8 +23,12 @@ GREEDY_KWARGS = dict(
 
 def compute_dtype() -> torch.dtype:
     """Kiểu số dùng để TÍNH TOÁN. bf16 (RTX 30xx trở lên) ít bị tràn số hơn fp16;
-    GPU T4 trên Kaggle không hỗ trợ bf16 nên dùng fp16."""
-    if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
+    GPU T4 trên Kaggle không hỗ trợ bf16 nên dùng fp16.
+
+    Phải truyền including_emulation=False: mặc định is_bf16_supported() trả True cả khi GPU chỉ GIẢ LẬP
+    được bf16 (như T4) — chạy chậm, và một số kernel (vd của TRL khi train) crash trên T4.
+    """
+    if torch.cuda.is_available() and torch.cuda.is_bf16_supported(including_emulation=False):
         return torch.bfloat16
     return torch.float16
 

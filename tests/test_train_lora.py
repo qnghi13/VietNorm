@@ -31,6 +31,7 @@ def test_lora_smoke(tmp_path):
     assert (tmp_path / "adapter" / "adapter_config.json").exists()
     log = json.loads((tmp_path / "train_log.json").read_text(encoding="utf-8"))
     assert log["peak_vram_gb"] < 4.0
+    assert log["precision"] in {"bf16", "fp16"}  # T4 phải ra fp16 (xem test_compute_dtype_ignores_emulated_bf16)
     # Loss chỉ tính trên câu trả lời: phần lớn token (system + câu hỏi) bị che.
     assert 0 < log["loss_token_fraction"] < 0.5
     # Phần KHÔNG bị che của ví dụ đầu tiên chính là câu chuẩn hóa (cộng token kết thúc lượt).

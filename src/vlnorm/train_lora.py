@@ -134,6 +134,7 @@ def main(argv: list[str] | None = None) -> None:
         {
             **{k: str(v) if isinstance(v, Path) else ([str(x) for x in v] if isinstance(v, list) else v)
                for k, v in vars(args).items()},
+            "precision": "bf16" if use_bf16 else ("fp16" if torch.cuda.is_available() else "fp32"),
             "n_train": len(pairs),
             "trainable_params": trainable,
             "total_params": total,
