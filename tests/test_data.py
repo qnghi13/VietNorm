@@ -28,3 +28,13 @@ def test_missing_file_has_helpful_error(tmp_path):
 @pytest.mark.data
 def test_real_split_sizes():
     assert [len(load_split(s)) for s in ("train", "dev", "test")] == [8372, 1050, 1045]
+
+
+def test_load_split_normalizes_to_nfc(tmp_path):
+    # Vài câu trong dữ liệu lưu dấu ở dạng tách rời (NFD); tokenizer ViT5 làm rơi dấu thanh với dạng này.
+    import unicodedata
+
+    nfd = unicodedata.normalize("NFD", "nếu sống ở phố")
+    (tmp_path / "dev.csv").write_text(f",original,normalized\n0,{nfd},{nfd}\n", encoding="utf-8")
+    pair = load_split("dev", data_dir=tmp_path)[0]
+    assert pair.original == unicodedata.normalize("NFC", nfd) == pair.normalized

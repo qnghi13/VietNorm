@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import unicodedata
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
@@ -34,7 +35,11 @@ def download_data(data_dir: Path = DATA_DIR) -> None:
 
 
 def load_split(split: str, data_dir: Path = DATA_DIR) -> list[Pair]:
-    """Đọc một split. Thứ tự dòng chính là `id` (0..n-1) dùng trong file prediction."""
+    """Đọc một split. Thứ tự dòng chính là `id` (0..n-1) dùng trong file prediction.
+
+    Chuẩn hóa Unicode về NFC: vài câu lưu dấu tách rời (NFD), mà tokenizer ViT5 làm rơi dấu thanh với dạng đó
+    ("nếu" → "nêu"). Bộ chấm điểm vốn đã NFC nên điểm không đổi; đây là để model nhận đúng chữ.
+    """
     if split not in SPLITS:
         raise ValueError(f"split phải là một trong {SPLITS}, nhận được {split!r}")
     path = Path(data_dir) / f"{split}.csv"
@@ -44,4 +49,8 @@ def load_split(split: str, data_dir: Path = DATA_DIR) -> list[Pair]:
         )
     # newline="" để module csv tự xử lý field có dấu phẩy / xuống dòng trong ngoặc kép.
     with open(path, encoding="utf-8", newline="") as f:
-        return [Pair(row["original"], row["normalized"]) for row in csv.DictReader(f)]
+        return [Pair(_nfc(row["original"]), _nfc(row["normalized"])) for row in csv.DictReader(f)]
+
+
+def _nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
