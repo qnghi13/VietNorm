@@ -65,6 +65,12 @@ def chat_generate(model, tokenizer, conversations: list[list[dict]], originals: 
     return outputs
 
 
+def config_path(out: Path, split: str) -> Path:
+    """dev → config.json (rescore đọc output_format ở đây); split khác → <split>_config.json,
+    để chạy test vào cùng thư mục run không ghi đè cấu hình của lần chạy dev."""
+    return out / ("config.json" if split == "dev" else f"{split}_config.json")
+
+
 def load_for_inference(model_name: str, adapter: Path | None, load_in_4bit: bool):
     tokenizer = load_tokenizer(model_name)
     tokenizer.padding_side = "left"  # model decoder-only sinh tiếp ở bên PHẢI → pad phải nằm bên trái
@@ -109,7 +115,7 @@ def main(argv: list[str] | None = None) -> None:
     preds = [postprocess(p.original, raw, args.output_format) for p, raw in zip(pairs, raws)]
     write_preds(args.out / f"{args.split}.jsonl", preds, raws=raws)
     save_json(
-        args.out / "config.json",
+        config_path(args.out, args.split),
         {
             **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             "infer_seconds": round(seconds, 1),

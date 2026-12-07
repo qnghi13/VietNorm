@@ -5,7 +5,7 @@ import sys
 import pytest
 
 from vlnorm.data import Pair
-from vlnorm.infer_llm import few_shot_messages
+from vlnorm.infer_llm import config_path, few_shot_messages
 from vlnorm.io_utils import read_raws
 
 
@@ -20,6 +20,11 @@ def test_few_shot_deterministic_and_sized():
 def test_few_shot_edits_format_answers_are_edits():
     a = few_shot_messages([Pair("k biết", "không biết")], k=1, seed=0, output_format="edits")
     assert a[1]["content"] == "k → không"
+
+
+def test_test_split_does_not_overwrite_dev_config(tmp_path):
+    assert config_path(tmp_path, "dev") == tmp_path / "config.json"  # rescore/summary đọc file này
+    assert config_path(tmp_path, "test") == tmp_path / "test_config.json"
 
 
 def test_zero_shot_is_empty():

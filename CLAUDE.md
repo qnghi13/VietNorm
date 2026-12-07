@@ -25,7 +25,7 @@ python -m vlnorm.summary                        # rebuild results/summary.md fro
 python -m vlnorm.rescore results/<run> ...      # re-apply postprocess to saved `raw` and re-score (no regeneration)
 ```
 
-Training/inference entry points (`python -m vlnorm.<module> --help` for all flags): `train_seq2seq`, `infer_llm` (zero/few-shot, or `--adapter` for a LoRA), `train_lora`, `lai` (leave-as-is baseline). Typical run names: `results/<model>_s<seed>` — `summary` groups runs by stripping the `_s<seed>` suffix and reports mean ± std.
+Training/inference entry points (`python -m vlnorm.<module> --help` for all flags): `train_seq2seq`, `infer_llm` (zero/few-shot, or `--adapter` for a LoRA), `train_lora`, `lai` (leave-as-is baseline). `infer_llm --split test` writes `test_config.json` (the dev run's `config.json` in the same run dir is kept); QLoRA test runs use `notebooks/kaggle_llm_test.ipynb` with adapters uploaded as a Kaggle Dataset. Typical run names: `results/<model>_s<seed>` — `summary` groups runs by stripping the `_s<seed>` suffix and reports mean ± std.
 
 There is no linter configured.
 
