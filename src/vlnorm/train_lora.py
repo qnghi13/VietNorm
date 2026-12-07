@@ -113,6 +113,14 @@ def main(argv: list[str] | None = None) -> None:
         report_to="none",
     )
     trainer = SFTTrainer(model=model, args=config, train_dataset=dataset, processing_class=tokenizer)
+    if not use_bf16:
+        # Với model lượng tử, TRL ép trọng số LoRA sang bf16 (theo paper QLoRA) bất kể ta train bf16 hay fp16.
+        # Train fp16 (T4) dùng GradScaler, mà GradScaler không xử lý được gradient bf16 → crash ở bước đầu.
+        # Cách chuẩn của mixed precision fp16: trọng số được train giữ ở fp32, phép tính chạy ở fp16.
+        for param in trainer.model.parameters():
+            if param.requires_grad:
+                param.data = param.data.float()
+    adapter_dtype = next(p.dtype for p in trainer.model.parameters() if p.requires_grad)
 
     # Kiểm tra loss mask: label = -100 ở vị trí bị che (không tính loss).
     # Dùng collator trên 8 ví dụ đầu theo thứ tự gốc (dataloader thì xáo trộn).
@@ -135,6 +143,7 @@ def main(argv: list[str] | None = None) -> None:
             **{k: str(v) if isinstance(v, Path) else ([str(x) for x in v] if isinstance(v, list) else v)
                for k, v in vars(args).items()},
             "precision": "bf16" if use_bf16 else ("fp16" if torch.cuda.is_available() else "fp32"),
+            "adapter_dtype": str(adapter_dtype),
             "n_train": len(pairs),
             "trainable_params": trainable,
             "total_params": total,

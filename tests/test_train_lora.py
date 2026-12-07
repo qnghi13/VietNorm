@@ -36,3 +36,26 @@ def test_lora_smoke(tmp_path):
     assert 0 < log["loss_token_fraction"] < 0.5
     # Phần KHÔNG bị che của ví dụ đầu tiên chính là câu chuẩn hóa (cộng token kết thúc lượt).
     assert log["first_example_target"].startswith(load_split("train")[0].normalized)
+
+
+# Giả lập T4: không có bf16 thật, nhưng is_bf16_supported() mặc định (tính cả giả lập) vẫn trả True.
+T4_SIM = (
+    "import sys, runpy, torch; "
+    "torch.cuda.is_bf16_supported = lambda including_emulation=True: including_emulation; "
+    "sys.argv = ['train_lora'] + sys.argv[1:]; "
+    "runpy.run_module('vlnorm.train_lora', run_name='__main__')"
+)
+
+
+@pytest.mark.slow
+@pytest.mark.data
+def test_smoke_fp16_path_like_t4(tmp_path):
+    # Trên T4, train ở fp16 với GradScaler. TRL ép trọng số LoRA sang bf16, GradScaler không xử lý được
+    # gradient bf16 → train_lora phải đưa trọng số LoRA về fp32.
+    subprocess.run(
+        [sys.executable, "-c", T4_SIM, "--model", "Qwen/Qwen2.5-0.5B-Instruct", "--epochs", "1",
+         "--max_train", "16", "--batch_size", "4", "--grad_accum", "1", "--load_in_4bit", "--out", str(tmp_path)],
+        check=True,
+    )
+    log = json.loads((tmp_path / "train_log.json").read_text(encoding="utf-8"))
+    assert log["precision"] == "fp16" and log["adapter_dtype"] == "torch.float32"
