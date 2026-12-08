@@ -59,3 +59,19 @@ def test_smoke_fp16_path_like_t4(tmp_path):
     )
     log = json.loads((tmp_path / "train_log.json").read_text(encoding="utf-8"))
     assert log["precision"] == "fp16" and log["adapter_dtype"] == "torch.float32"
+
+
+@pytest.mark.slow
+@pytest.mark.data
+def test_resume_from_checkpoint_like_colab_disconnect(tmp_path):
+    # Lần 1 dừng ở bước 4 (giả lập mất kết nối, giữ checkpoint); lần 2 phải train tiếp từ bước 4 đến bước 8,
+    # trên đường fp16 như T4 (trọng số LoRA nạp lại từ checkpoint vẫn phải chạy được với GradScaler).
+    common = [sys.executable, "-c", T4_SIM, "--model", "Qwen/Qwen2.5-0.5B-Instruct", "--max_train", "32",
+              "--batch_size", "4", "--grad_accum", "1", "--load_in_4bit", "--save_steps", "4", "--out", str(tmp_path)]
+    subprocess.run(common + ["--epochs", "0.5", "--keep_ckpt"], check=True)
+    assert (tmp_path / "checkpoints" / "checkpoint-4").is_dir()
+    subprocess.run(common + ["--epochs", "1"], check=True)
+    log = json.loads((tmp_path / "train_log.json").read_text(encoding="utf-8"))
+    assert log["resumed_from_step"] == 4
+    assert log["log_history"][-1]["step"] == 8
+    assert not (tmp_path / "checkpoints").exists()  # xong thì xóa checkpoint (không --keep_ckpt)

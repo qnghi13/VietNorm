@@ -7,12 +7,15 @@ python -m vlnorm.infer_llm --model Qwen/Qwen2.5-1.5B-Instruct --adapter outputs/
     --split dev --load_in_4bit --out results/qwen1.5b_r16_s42
 
 Ghi ra <out>/adapter/ (trọng số LoRA, vài chục MB) và <out>/train_log.json.
+Với --save_steps N: lưu checkpoint mỗi N bước vào <out>/checkpoints/; chạy lại đúng lệnh đó sau khi bị ngắt
+(ví dụ Colab mất kết nối) thì train tiếp từ checkpoint cuối thay vì từ đầu.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -20,6 +23,7 @@ import torch
 from datasets import Dataset
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import set_seed
+from transformers.trainer_utils import get_last_checkpoint
 from trl import SFTConfig, SFTTrainer
 
 from vlnorm.data import Pair, load_split
@@ -60,6 +64,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--load_in_4bit", action="store_true", help="QLoRA; bỏ cờ này = LoRA trên model bf16/fp16")
     ap.add_argument("--max_train", type=int)
     ap.add_argument("--extra_train", type=Path, action="append", default=[], help="JSONL dữ liệu tổng hợp (lặp lại được)")
+    ap.add_argument("--save_steps", type=int, help="lưu checkpoint mỗi N bước để train tiếp nếu bị ngắt; mặc định không lưu")
+    ap.add_argument("--keep_ckpt", action="store_true", help="giữ <out>/checkpoints/ sau khi train xong")
     ap.add_argument("--out", type=Path, required=True)
     return ap.parse_args(argv)
 
@@ -108,7 +114,11 @@ def main(argv: list[str] | None = None) -> None:
         fp16=torch.cuda.is_available() and not use_bf16,
         max_length=args.max_len,
         completion_only_loss=True,  # chỉ tính loss trên phần trả lời của assistant
-        save_strategy="no",  # chỉ lưu adapter cuối cùng (ở dưới)
+        # Checkpoint = trọng số LoRA + trạng thái optimizer/scheduler/RNG → train tiếp được đúng chỗ dừng.
+        # Mặc định không lưu, chỉ lưu adapter cuối cùng (ở dưới).
+        save_strategy="steps" if args.save_steps else "no",
+        save_steps=args.save_steps or 500,
+        save_total_limit=1,  # chỉ giữ checkpoint mới nhất
         logging_steps=10,
         report_to="none",
     )
@@ -132,11 +142,17 @@ def main(argv: list[str] | None = None) -> None:
 
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
+    ckpt_dir = args.out / "checkpoints"
+    resume = get_last_checkpoint(str(ckpt_dir)) if ckpt_dir.is_dir() else None
+    if resume:
+        print(f"Train tiếp từ {resume}")
     t0 = time.time()
-    trainer.train()
-    train_seconds = time.time() - t0
+    trainer.train(resume_from_checkpoint=resume)
+    train_seconds = time.time() - t0  # nếu train tiếp: chỉ tính lần chạy này
 
     trainer.save_model(str(args.out / "adapter"))  # với PeftModel: chỉ lưu trọng số LoRA
+    if not args.keep_ckpt:
+        shutil.rmtree(ckpt_dir, ignore_errors=True)
     save_json(
         args.out / "train_log.json",
         {
@@ -144,6 +160,7 @@ def main(argv: list[str] | None = None) -> None:
                for k, v in vars(args).items()},
             "precision": "bf16" if use_bf16 else ("fp16" if torch.cuda.is_available() else "fp32"),
             "adapter_dtype": str(adapter_dtype),
+            "resumed_from_step": int(Path(resume).name.split("-")[-1]) if resume else None,
             "n_train": len(pairs),
             "trainable_params": trainable,
             "total_params": total,
