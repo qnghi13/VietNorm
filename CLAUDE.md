@@ -49,6 +49,12 @@ HF specifics (`hf_utils.py`) — non-obvious and load-bearing:
 
 `train_lora.py` feeds TRL a **prompt-completion** dataset with `completion_only_loss=True` (Qwen's chat template lacks the `{% generation %}` markers that `assistant_only_loss` needs); `train_log.json` records `loss_token_fraction` and `first_example_target` to verify the mask.
 
+Newer model families (Qwen3.5, Gemma 4) are multimodal checkpoints; supporting them shaped three load-bearing choices:
+- LoRA targets `all-linear` minus `exclude_modules=".*(vision|audio).*"` (`train_lora.lora_config`). On Qwen2.5 this selects exactly the old q,k,v,o,gate,up,down set (same trainable-param count), on Qwen3.5 it also covers the linear-attention projections (18/24 layers), on Gemma 4 it skips the vision/audio towers that `AutoModelForCausalLM` loads (Gemma4ForCausalLM cannot load the `model.language_model.*` checkpoint keys).
+- `train_lora.prepare_kbit` wraps peft's `prepare_model_for_kbit_training` but keeps auxiliary `nn.Embedding` tables (anything but the input embedding) in fp16/bf16: Gemma 4's per-layer embeddings are ~2.4–2.8B params and would not fit a T4 in fp32. Identical to peft for Qwen.
+- `infer_llm.stop_token_ids` stops generation at generation_config eos ∪ tokenizer eos: Qwen3.5 has no generation_config.json and its config eos is `<|endoftext|>`, while chat turns end with `<|im_end|>`.
+`notebooks/kaggle_smoke_new_models.ipynb` checks new models on a real T4 (fp16 overflow, linear-attention kernels, VRAM, clean outputs) before full runs.
+
 ## Compute and experiment workflow
 
 - Local GPU is an RTX 3050 Laptop with **4 GB VRAM**: only ≤1.5B models in 4-bit and smoke tests run locally. BARTpho/ViT5 full fine-tuning and 3B–8B models run on **Kaggle (2×T4)** via `notebooks/kaggle_*.ipynb`, which clone the GitHub repo, install with `-c constraints-kaggle.txt` (pins the HF stack to local versions; Kaggle's own torch is kept), and use `vlnorm.jobs.run_jobs` to run **one job per GPU** (not DataParallel, so the effective batch size matches the configured one). Jobs with an existing `done_marker` are skipped, so notebooks can be re-run after interruption.

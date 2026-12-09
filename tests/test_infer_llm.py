@@ -44,3 +44,17 @@ def test_smoke_qwen_small(tmp_path):
     assert all(r.strip() for r in raws)  # model sinh ra chữ, không rỗng
     config = json.loads((out / "config.json").read_text(encoding="utf-8"))
     assert config["few_shot"] == 2 and config["peak_vram_gb"] < 4.0
+
+
+def test_stop_tokens_include_tokenizer_end_of_turn():
+    from types import SimpleNamespace
+
+    from vlnorm.infer_llm import stop_token_ids
+
+    tok = SimpleNamespace(eos_token_id=248046)  # Qwen3.5: <|im_end|>
+    qwen35 = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=248044))  # config: <|endoftext|>
+    assert stop_token_ids(qwen35, tok) == [248044, 248046]
+    qwen25 = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=[151645, 151643]))
+    assert stop_token_ids(qwen25, SimpleNamespace(eos_token_id=151645)) == [151643, 151645]  # như cũ
+    none = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=None))
+    assert stop_token_ids(none, tok) == [248046]

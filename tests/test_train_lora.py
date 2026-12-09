@@ -75,3 +75,65 @@ def test_resume_from_checkpoint_like_colab_disconnect(tmp_path):
     assert log["resumed_from_step"] == 4
     assert log["log_history"][-1]["step"] == 8
     assert not (tmp_path / "checkpoints").exists()  # xong thì xóa checkpoint (không --keep_ckpt)
+
+
+def _tiny_qwen2():
+    """Model Qwen2 tí hon khởi tạo ngẫu nhiên từ cấu hình: không tải gì, chạy trên CPU trong vài giây."""
+    import torch
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+
+    config = Qwen2Config(vocab_size=64, hidden_size=16, intermediate_size=32, num_hidden_layers=2,
+                         num_attention_heads=2, num_key_value_heads=1)
+    return Qwen2ForCausalLM(config).to(torch.float16)
+
+
+def test_lora_targets_same_linear_layers_as_before_on_qwen2():
+    # Kết quả Qwen2.5 cũ dùng danh sách q,k,v,o,gate,up,down; "all-linear" phải ra đúng các lớp đó.
+    from peft import get_peft_model
+
+    from vlnorm.train_lora import lora_config
+
+    model = get_peft_model(_tiny_qwen2(), lora_config(r=16, alpha=32, dropout=0.05))
+    targets = model.peft_config["default"].target_modules
+    assert len(targets) == 2 * 7  # 2 lớp × 7 phép chiếu
+    assert sorted({name.split(".")[-1] for name in targets}) == [
+        "down_proj", "gate_proj", "k_proj", "o_proj", "q_proj", "up_proj", "v_proj"]
+
+
+def test_lora_excludes_vision_and_audio_towers():
+    import re
+
+    from vlnorm.train_lora import LORA_EXCLUDE
+
+    # peft so khớp exclude_modules (chuỗi) bằng re.fullmatch với tên đầy đủ của module
+    assert re.fullmatch(LORA_EXCLUDE, "model.vision_tower.encoder.layers.0.mlp.up_proj.linear")
+    assert re.fullmatch(LORA_EXCLUDE, "model.audio_tower.layers.3.self_attn.q_proj.linear")
+    assert re.fullmatch(LORA_EXCLUDE, "model.embed_vision.embedding_projection")
+    assert not re.fullmatch(LORA_EXCLUDE, "model.language_model.layers.0.self_attn.q_proj")
+    assert not re.fullmatch(LORA_EXCLUDE, "model.layers.5.linear_attn.in_proj_qkv")
+
+
+def test_prepare_keeps_auxiliary_embeddings_in_half_precision():
+    # Gemma 4 có bảng embedding theo từng lớp (hàng tỷ tham số): ép lên fp32 thì không vừa T4.
+    import torch
+
+    from vlnorm.train_lora import prepare_kbit
+
+    model = _tiny_qwen2()
+    model.model.per_layer_embed = torch.nn.Embedding(64, 8).to(torch.float16)  # giả lập bảng phụ
+    model = prepare_kbit(model)
+    assert model.model.per_layer_embed.weight.dtype == torch.float16  # bảng phụ: giữ nguyên
+    assert model.model.embed_tokens.weight.dtype == torch.float32  # embedding đầu vào: như peft
+    assert model.model.norm.weight.dtype == torch.float32  # các tham số khác: như peft
+    assert not any(p.requires_grad for p in model.parameters())  # model gốc bị đóng băng hết
+
+
+def test_prepare_unchanged_for_qwen2_without_aux_embeddings():
+    import torch
+    from peft import prepare_model_for_kbit_training
+
+    from vlnorm.train_lora import prepare_kbit
+
+    ours, ref = prepare_kbit(_tiny_qwen2()), prepare_model_for_kbit_training(_tiny_qwen2())
+    assert [(n, p.dtype) for n, p in ours.named_parameters()] == [(n, p.dtype) for n, p in ref.named_parameters()]
+    assert all(p.dtype == torch.float32 for p in ours.parameters())

@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 import torch
+from torch import nn
 from datasets import Dataset
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import set_seed
@@ -31,8 +32,39 @@ from vlnorm.hf_utils import compute_dtype, load_causal_lm, load_tokenizer
 from vlnorm.io_utils import save_json
 from vlnorm.prompts import build_sft_example
 
-# Gắn LoRA vào mọi lớp Linear trong attention (q,k,v,o) và MLP (gate,up,down) của Qwen/Llama.
-TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+# Gắn LoRA vào MỌI lớp Linear của phần ngôn ngữ (trừ lớp đầu ra lm_head).
+# - Qwen2.5: đúng bằng q,k,v,o (attention) + gate,up,down (MLP) như các run cũ.
+# - Qwen3.5: thêm các phép chiếu của lớp linear attention (in_proj_qkv, out_proj, ...), 18/24 lớp.
+# - Gemma 4: model nạp kèm phần xử lý ảnh/âm thanh → loại trừ chúng, chỉ train phần ngôn ngữ.
+LORA_TARGETS = "all-linear"
+LORA_EXCLUDE = r".*(vision|audio).*"  # peft so khớp bằng re.fullmatch với tên đầy đủ của module
+
+
+def lora_config(r: int, alpha: int, dropout: float) -> LoraConfig:
+    return LoraConfig(r=r, lora_alpha=alpha, lora_dropout=dropout, target_modules=LORA_TARGETS,
+                      exclude_modules=LORA_EXCLUDE, task_type="CAUSAL_LM")
+
+
+def prepare_kbit(model):
+    """peft.prepare_model_for_kbit_training, trừ một điểm: bảng embedding PHỤ (mọi nn.Embedding không phải
+    embedding đầu vào) giữ nguyên fp16/bf16 thay vì bị ép lên fp32.
+
+    Hàm của peft đóng băng model, ép mọi tham số chưa lượng tử sang fp32 (cho ổn định) và bật gradient
+    checkpointing. Gemma 4 có bảng embedding theo từng lớp ~2,4–2,8 tỷ tham số: lên fp32 thì không vừa T4.
+    Bảng này chỉ để tra cứu và bị đóng băng, fp32 không giúp gì. Qwen không có bảng phụ → y hệt hàm của peft.
+    """
+    main = model.get_input_embeddings()
+    aux = [(parent, name, child) for parent in model.modules() for name, child in parent.named_children()
+           if isinstance(child, nn.Embedding) and child is not main]
+    for parent, name, _ in aux:
+        parent._modules[name] = nn.Identity()  # tạm giấu khỏi model để peft không ép kiểu
+    try:
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    finally:
+        for parent, name, emb in aux:
+            parent._modules[name] = emb
+            emb.weight.requires_grad_(False)
+    return model
 
 
 def to_prompt_completion(pair: Pair, output_format: str) -> dict:
@@ -87,15 +119,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.load_in_4bit:
         # Chuẩn bị model 4-bit để train: bật gradient checkpointing (tính lại activation thay vì lưu → tiết kiệm VRAM)
         # và giữ một số lớp nhỏ (layernorm) ở fp32 cho ổn định.
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
-    lora = LoraConfig(
-        r=args.r,
-        lora_alpha=args.alpha,
-        lora_dropout=args.dropout,
-        target_modules=TARGET_MODULES,
-        task_type="CAUSAL_LM",
-    )
-    model = get_peft_model(model, lora)  # đóng băng model gốc, chỉ ma trận LoRA A, B được train
+        model = prepare_kbit(model)
+    model = get_peft_model(model, lora_config(args.r, args.alpha, args.dropout))  # đóng băng model gốc, chỉ ma trận LoRA A, B được train
     trainable, total = model.get_nb_trainable_parameters()
     print(f"Tham số train được: {trainable:,} / {total:,} ({100 * trainable / total:.2f}%)")
 
@@ -163,6 +188,7 @@ def main(argv: list[str] | None = None) -> None:
             "resumed_from_step": int(Path(resume).name.split("-")[-1]) if resume else None,
             "n_train": len(pairs),
             "trainable_params": trainable,
+            "lora_target_modules": sorted({n.split(".")[-1] for n in model.peft_config["default"].target_modules}),
             "total_params": total,
             "loss_token_fraction": round(loss_fraction, 4),
             "first_example_target": first_target,

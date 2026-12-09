@@ -38,6 +38,16 @@ def build_conversation(original: str, shots: list[dict], output_format: str) -> 
     return [system, *shots, user]
 
 
+def stop_token_ids(model, tokenizer) -> list[int]:
+    """Token dừng sinh = token dừng trong generation_config của model ∪ token kết thúc của tokenizer.
+    Qwen3.5 không có generation_config.json, config đặt eos = <|endoftext|>, trong khi lượt trả lời trong
+    chat template kết thúc bằng <|im_end|> (= tokenizer.eos_token) → thiếu thì model sinh tràn sang lượt sau.
+    Với Qwen2.5 / Gemma 4, tập này trùng với danh sách sẵn có."""
+    ids = model.generation_config.eos_token_id
+    ids = [] if ids is None else ([ids] if isinstance(ids, int) else list(ids))
+    return sorted({*ids, tokenizer.eos_token_id})
+
+
 @torch.no_grad()
 def chat_generate(model, tokenizer, conversations: list[list[dict]], originals: list[str], batch_size: int) -> list[str]:
     """Sinh câu trả lời cho từng hội thoại, giữ nguyên thứ tự. Greedy decoding."""
@@ -57,6 +67,7 @@ def chat_generate(model, tokenizer, conversations: list[list[dict]], originals: 
             **enc,
             max_new_tokens=2 * longest + 16,
             pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=stop_token_ids(model, tokenizer),
             **GREEDY_KWARGS,  # greedy, không repetition_penalty (xem hf_utils)
         )
         new_tokens = gen[:, enc["input_ids"].shape[1] :]  # bỏ phần prompt, chỉ giữ phần model sinh thêm
