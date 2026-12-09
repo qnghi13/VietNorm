@@ -55,7 +55,7 @@ Newer model families (Qwen3.5, Gemma 4) are multimodal checkpoints; supporting t
 - `prompts.CHAT_TEMPLATE_KWARGS = {"enable_thinking": False}` goes to every `apply_chat_template` (inference, and to TRL via a per-example `chat_template_kwargs` column): Qwen3.5 ≥4B templates default to thinking ON (the 9B smoke run produced only "Thinking Process:" text); 0.8B/2B, Gemma 4 and Qwen2.5 render identically with it.
 - `infer_llm.chat_generate` regenerates, one at a time (no padding), any output that came back empty from a multi-sentence batch, and records `n_regenerated` in the config: Gemma-4-E2B returns "" for every left-padded row. No earlier run had an empty output, so older results are unaffected.
 - `infer_llm.stop_token_ids` stops generation at generation_config eos ∪ tokenizer eos: Qwen3.5 has no generation_config.json and its config eos is `<|endoftext|>`, while chat turns end with `<|im_end|>`.
-`notebooks/kaggle_smoke_new_models.ipynb` checks new models on a real T4 (fp16 overflow, linear-attention kernels, VRAM, clean outputs) before full runs.
+`notebooks/kaggle_smoke_new_models.ipynb` checks new models on a real T4 (fp16 overflow, linear-attention kernels, VRAM, clean outputs) before full runs. `notebooks/kaggle_llm_new_models.ipynb` runs the 1-seed dev screening (Qwen3.5-9B, Gemma-4-E4B, Gemma-4-E2B; same recipe as Qwen2.5). Measured on T4: Qwen3.5 trains ~4× slower per step than Qwen2.5 of similar size (linear attention), Gemma-4-E4B ≈ Qwen2.5-7B. The release demo targets free HF Spaces CPU, so a small (≤2B) model row is kept alongside the best-accuracy row.
 
 ## Compute and experiment workflow
 
