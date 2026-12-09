@@ -23,6 +23,7 @@ import torch
 from torch import nn
 from datasets import Dataset
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from peft.tuners.lora import LoraLayer
 from transformers import set_seed
 from transformers.trainer_utils import get_last_checkpoint
 from trl import SFTConfig, SFTTrainer
@@ -30,7 +31,7 @@ from trl import SFTConfig, SFTTrainer
 from vlnorm.data import Pair, load_split
 from vlnorm.hf_utils import compute_dtype, load_causal_lm, load_tokenizer
 from vlnorm.io_utils import save_json
-from vlnorm.prompts import build_sft_example
+from vlnorm.prompts import CHAT_TEMPLATE_KWARGS, build_sft_example
 
 # Gắn LoRA vào MỌI lớp Linear của phần ngôn ngữ (trừ lớp đầu ra lm_head).
 # - Qwen2.5: đúng bằng q,k,v,o (attention) + gate,up,down (MLP) như các run cũ.
@@ -43,6 +44,12 @@ LORA_EXCLUDE = r".*(vision|audio).*"  # peft so khớp bằng re.fullmatch với
 def lora_config(r: int, alpha: int, dropout: float) -> LoraConfig:
     return LoraConfig(r=r, lora_alpha=alpha, lora_dropout=dropout, target_modules=LORA_TARGETS,
                       exclude_modules=LORA_EXCLUDE, task_type="CAUSAL_LM")
+
+
+def lora_modules(model) -> list[str]:
+    """Tên ngắn các lớp THẬT SỰ được gắn LoRA. (peft_config.target_modules không dùng được: với "all-linear"
+    nó liệt kê mọi lớp Linear trước khi áp exclude_modules, kể cả tháp vision/audio của Gemma.)"""
+    return sorted({name.split(".")[-1] for name, module in model.named_modules() if isinstance(module, LoraLayer)})
 
 
 def _to_fp32(module, inputs, output):
@@ -81,7 +88,8 @@ def to_prompt_completion(pair: Pair, output_format: str) -> dict:
     """Tách hội thoại SFT thành prompt (system + user) và completion (assistant).
     Với dạng này TRL chỉ tính loss trên completion."""
     messages = build_sft_example(pair, output_format)["messages"]
-    return {"prompt": messages[:-1], "completion": messages[-1:]}
+    # TRL truyền cột "chat_template_kwargs" của từng ví dụ vào apply_chat_template
+    return {"prompt": messages[:-1], "completion": messages[-1:], "chat_template_kwargs": CHAT_TEMPLATE_KWARGS}
 
 
 def read_extra(path: Path) -> list[Pair]:
@@ -198,7 +206,7 @@ def main(argv: list[str] | None = None) -> None:
             "resumed_from_step": int(Path(resume).name.split("-")[-1]) if resume else None,
             "n_train": len(pairs),
             "trainable_params": trainable,
-            "lora_target_modules": sorted({n.split(".")[-1] for n in model.peft_config["default"].target_modules}),
+            "lora_target_modules": lora_modules(model),
             "total_params": total,
             "loss_token_fraction": round(loss_fraction, 4),
             "first_example_target": first_target,

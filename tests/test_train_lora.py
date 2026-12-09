@@ -12,6 +12,8 @@ def test_prompt_completion_split():
     row = to_prompt_completion(Pair("k biết", "không biết"), output_format="sentence")
     assert [m["role"] for m in row["prompt"]] == ["system", "user"]
     assert row["completion"] == [{"role": "assistant", "content": "không biết"}]
+    # Qwen3.5 ≥4B mặc định bật thinking; TRL truyền cột này vào apply_chat_template
+    assert row["chat_template_kwargs"] == {"enable_thinking": False}
 
 
 def test_prompt_completion_edits():
@@ -91,11 +93,13 @@ def test_lora_targets_same_linear_layers_as_before_on_qwen2():
     # Kết quả Qwen2.5 cũ dùng danh sách q,k,v,o,gate,up,down; "all-linear" phải ra đúng các lớp đó.
     from peft import get_peft_model
 
-    from vlnorm.train_lora import lora_config
+    from vlnorm.train_lora import lora_config, lora_modules
 
     model = get_peft_model(_tiny_qwen2(), lora_config(r=16, alpha=32, dropout=0.05))
     targets = model.peft_config["default"].target_modules
     assert len(targets) == 2 * 7  # 2 lớp × 7 phép chiếu
+    assert lora_modules(model) == [
+        "down_proj", "gate_proj", "k_proj", "o_proj", "q_proj", "up_proj", "v_proj"]
     assert sorted({name.split(".")[-1] for name in targets}) == [
         "down_proj", "gate_proj", "k_proj", "o_proj", "q_proj", "up_proj", "v_proj"]
 

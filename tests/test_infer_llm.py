@@ -58,3 +58,42 @@ def test_stop_tokens_include_tokenizer_end_of_turn():
     assert stop_token_ids(qwen25, SimpleNamespace(eos_token_id=151645)) == [151643, 151645]  # như cũ
     none = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=None))
     assert stop_token_ids(none, tok) == [248046]
+
+
+def test_chat_generate_regenerates_empty_outputs_without_padding():
+    # Gemma-4-E2B: mọi câu bị pad trái trong batch ra rỗng → sinh lại riêng từng câu (batch 1, không pad).
+    from vlnorm.infer_llm import chat_generate
+
+    class FakeModel:
+        def eval(self):
+            pass
+
+    calls = []
+
+    def fake_generate(model, tokenizer, conversations, originals):
+        calls.append(list(originals))
+        longest = max(len(o) for o in originals)
+        return [o.upper() if len(o) == longest else "" for o in originals]  # chỉ câu không bị pad ra chữ
+
+    originals = ["a", "bbb", "cc", "dddd", "e"]
+    outputs, regenerated = chat_generate(FakeModel(), None, [[]] * 5, originals, batch_size=3, generate=fake_generate)
+    assert outputs == ["A", "BBB", "CC", "DDDD", "E"]  # đúng thứ tự gốc
+    assert regenerated == 3  # batch [a, e, cc] → a, e sinh lại; batch [bbb, dddd] → bbb sinh lại
+    assert ["a"] in calls and ["e"] in calls and ["bbb"] in calls
+
+
+def test_chat_generate_keeps_empty_output_of_single_sentence_batch():
+    from vlnorm.infer_llm import chat_generate
+
+    class FakeModel:
+        def eval(self):
+            pass
+
+    calls = []
+
+    def fake_generate(model, tokenizer, conversations, originals):
+        calls.append(originals)
+        return [""] * len(originals)
+
+    outputs, regenerated = chat_generate(FakeModel(), None, [[]] * 2, ["a", "b"], batch_size=1, generate=fake_generate)
+    assert outputs == ["", ""] and regenerated == 0 and len(calls) == 2  # batch 1 không có pad → không sinh lại

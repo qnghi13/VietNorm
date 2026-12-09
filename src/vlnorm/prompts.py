@@ -19,6 +19,11 @@ EDIT_ARROW = " → "
 EDIT_SEP = " | "  # không dùng ";" vì dữ liệu có emoticon như ";))))"
 STRIP_PREFIXES = ("Câu chuẩn hóa:", "Câu:", "Output:")
 OUTPUT_FORMATS = ("sentence", "edits")
+# Tham số thêm cho tokenizer.apply_chat_template, dùng chung lúc train và lúc sinh. Template Qwen3.5 từ 4B trở lên
+# mặc định BẬT thinking (prompt kết thúc bằng "<think>\n" → model viết cả đoạn suy nghĩ); 0.8B/2B và Gemma 4
+# mặc định tắt. Tắt hẳn → prompt có sẵn khối think rỗng, model chỉ trả lời câu. Template không dùng biến này
+# (Qwen2.5) thì bỏ qua → prompt không đổi.
+CHAT_TEMPLATE_KWARGS = {"enable_thinking": False}
 
 
 def _check_format(output_format: str) -> None:

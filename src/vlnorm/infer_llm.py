@@ -19,7 +19,7 @@ from vlnorm.data import Pair, load_split
 from vlnorm.evaluate import evaluate_file
 from vlnorm.hf_utils import GREEDY_KWARGS, load_causal_lm, load_tokenizer
 from vlnorm.io_utils import save_json, write_preds
-from vlnorm.prompts import build_messages, build_sft_example, postprocess
+from vlnorm.prompts import CHAT_TEMPLATE_KWARGS, build_messages, build_sft_example, postprocess
 
 
 def few_shot_messages(train: list[Pair], k: int, seed: int, output_format: str) -> list[dict]:
@@ -48,32 +48,52 @@ def stop_token_ids(model, tokenizer) -> list[int]:
     return sorted({*ids, tokenizer.eos_token_id})
 
 
+def generate_batch(model, tokenizer, conversations: list[list[dict]], originals: list[str]) -> list[str]:
+    """Sinh một batch (greedy). Các prompt ngắn hơn được pad bên trái."""
+    prompts = [
+        tokenizer.apply_chat_template(conv, tokenize=False, add_generation_prompt=True, **CHAT_TEMPLATE_KWARGS)
+        for conv in conversations
+    ]
+    enc = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
+    # Output thường dài ≈ input; cho dư gấp đôi số subword của câu gốc dài nhất trong batch.
+    longest = max(len(tokenizer(o, add_special_tokens=False).input_ids) for o in originals)
+    gen = model.generate(
+        **enc,
+        max_new_tokens=2 * longest + 16,
+        pad_token_id=tokenizer.pad_token_id,
+        eos_token_id=stop_token_ids(model, tokenizer),
+        **GREEDY_KWARGS,  # greedy, không repetition_penalty (xem hf_utils)
+    )
+    new_tokens = gen[:, enc["input_ids"].shape[1] :]  # bỏ phần prompt, chỉ giữ phần model sinh thêm
+    return [text.strip() for text in tokenizer.batch_decode(new_tokens, skip_special_tokens=True)]
+
+
 @torch.no_grad()
-def chat_generate(model, tokenizer, conversations: list[list[dict]], originals: list[str], batch_size: int) -> list[str]:
-    """Sinh câu trả lời cho từng hội thoại, giữ nguyên thứ tự. Greedy decoding."""
+def chat_generate(
+    model, tokenizer, conversations: list[list[dict]], originals: list[str], batch_size: int, generate=generate_batch
+) -> tuple[list[str], int]:
+    """Sinh câu trả lời cho từng hội thoại, giữ nguyên thứ tự. Trả về (outputs, số câu phải sinh lại).
+
+    Câu nào ra rỗng trong một batch nhiều câu thì sinh lại riêng (batch 1 → không có padding): Gemma-4-E2B
+    sinh rỗng cho MỌI câu bị pad trái (smoke Kaggle 12/2026), Gemma-4-E4B thì không. Các run Qwen2.5 / seq2seq
+    cũ chưa từng ra rỗng → bước này không đổi kết quả cũ.
+    """
     model.eval()
     # Sắp theo độ dài để mỗi batch có độ dài gần nhau → ít padding, chạy nhanh hơn.
     order = sorted(range(len(conversations)), key=lambda i: len(originals[i]))
     outputs: list[str] = [""] * len(conversations)
+    regenerated = 0
     for start in range(0, len(order), batch_size):
         idx = order[start : start + batch_size]
-        prompts = [
-            tokenizer.apply_chat_template(conversations[i], tokenize=False, add_generation_prompt=True) for i in idx
-        ]
-        enc = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
-        # Output thường dài ≈ input; cho dư gấp đôi số subword của câu gốc dài nhất trong batch.
-        longest = max(len(tokenizer(originals[i], add_special_tokens=False).input_ids) for i in idx)
-        gen = model.generate(
-            **enc,
-            max_new_tokens=2 * longest + 16,
-            pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=stop_token_ids(model, tokenizer),
-            **GREEDY_KWARGS,  # greedy, không repetition_penalty (xem hf_utils)
-        )
-        new_tokens = gen[:, enc["input_ids"].shape[1] :]  # bỏ phần prompt, chỉ giữ phần model sinh thêm
-        for i, text in zip(idx, tokenizer.batch_decode(new_tokens, skip_special_tokens=True)):
-            outputs[i] = text.strip()
-    return outputs
+        texts = generate(model, tokenizer, [conversations[i] for i in idx], [originals[i] for i in idx])
+        for i, text in zip(idx, texts):
+            if not text and len(idx) > 1:
+                text = generate(model, tokenizer, [conversations[i]], [originals[i]])[0]
+                regenerated += 1
+            outputs[i] = text
+    if regenerated:
+        print(f"CẢNH BÁO: {regenerated}/{len(outputs)} câu ra rỗng khi sinh theo batch → đã sinh lại từng câu")
+    return outputs, regenerated
 
 
 def config_path(out: Path, split: str) -> Path:
@@ -120,7 +140,7 @@ def main(argv: list[str] | None = None) -> None:
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    raws = chat_generate(model, tokenizer, conversations, [p.original for p in pairs], args.batch_size)
+    raws, regenerated = chat_generate(model, tokenizer, conversations, [p.original for p in pairs], args.batch_size)
     seconds = time.time() - t0
 
     preds = [postprocess(p.original, raw, args.output_format) for p, raw in zip(pairs, raws)]
@@ -132,6 +152,7 @@ def main(argv: list[str] | None = None) -> None:
             "infer_seconds": round(seconds, 1),
             "seconds_per_sentence": round(seconds / max(len(pairs), 1), 3),
             "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if torch.cuda.is_available() else None,
+            "n_regenerated": regenerated,
         },
     )
     if args.max_eval is None:
