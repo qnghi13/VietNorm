@@ -25,6 +25,7 @@ LABELS = {
     "bo_sot": "model bỏ qua token cần sửa",
     "gold_sai": "nhãn gold sai hoặc thiếu nhất quán; pred đúng hơn",
     "dau_thanh_cu_moi": "chỉ khác vị trí dấu thanh (hoà / hòa)",
+    "loi_sinh": "model sinh bậy: lẫn chữ nước ngoài, lặp hoặc bịa thêm chữ không có trong câu",
 }
 
 
