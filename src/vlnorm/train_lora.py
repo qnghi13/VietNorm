@@ -45,25 +45,35 @@ def lora_config(r: int, alpha: int, dropout: float) -> LoraConfig:
                       exclude_modules=LORA_EXCLUDE, task_type="CAUSAL_LM")
 
 
+def _to_fp32(module, inputs, output):
+    return output.float()
+
+
 def prepare_kbit(model):
-    """peft.prepare_model_for_kbit_training, trừ một điểm: bảng embedding PHỤ (mọi nn.Embedding không phải
-    embedding đầu vào) giữ nguyên fp16/bf16 thay vì bị ép lên fp32.
+    """peft.prepare_model_for_kbit_training, trừ một điểm: các BẢNG LỚN (mọi nn.Embedding và lm_head) giữ
+    nguyên fp16/bf16 thay vì bị ép lên fp32.
 
     Hàm của peft đóng băng model, ép mọi tham số chưa lượng tử sang fp32 (cho ổn định) và bật gradient
-    checkpointing. Gemma 4 có bảng embedding theo từng lớp ~2,4–2,8 tỷ tham số: lên fp32 thì không vừa T4.
-    Bảng này chỉ để tra cứu và bị đóng băng, fp32 không giúp gì. Qwen không có bảng phụ → y hệt hàm của peft.
+    checkpointing. Các bảng lớn không vừa T4 ở fp32: embedding/lm_head của Qwen3.5-9B mỗi cái ~3,8 GiB,
+    bảng embedding theo từng lớp của Gemma 4 ~9–10 GiB (OOM thật trên Kaggle). Chúng bị đóng băng nên
+    fp32 không giúp gì, và kết quả tính toán vẫn y hệt peft:
+    - lm_head: khi train fp16/bf16, autocast ép trọng số về fp16/bf16 trước phép nhân → fp32 không đổi gì.
+    - embedding đầu vào: peft làm đầu ra của nó (dòng residual chảy qua mọi lớp) thành fp32; hook `_to_fp32`
+      ép lại y như vậy (giá trị fp16 đổi sang fp32 là chính xác, không làm tròn).
     """
     main = model.get_input_embeddings()
-    aux = [(parent, name, child) for parent in model.modules() for name, child in parent.named_children()
-           if isinstance(child, nn.Embedding) and child is not main]
-    for parent, name, _ in aux:
-        parent._modules[name] = nn.Identity()  # tạm giấu khỏi model để peft không ép kiểu
+    tables = [m for m in model.modules() if isinstance(m, nn.Embedding)]
+    if model.get_output_embeddings() is not None:
+        tables.append(model.get_output_embeddings())
+    # Tạm tháo tham số `weight` khỏi các bảng để peft không thấy (và không ép kiểu); module, hook vẫn giữ nguyên.
+    hidden = [(m, m._parameters.pop("weight")) for m in tables if m._parameters.get("weight") is not None]
     try:
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     finally:
-        for parent, name, emb in aux:
-            parent._modules[name] = emb
-            emb.weight.requires_grad_(False)
+        for module, weight in hidden:
+            module._parameters["weight"] = weight
+            weight.requires_grad_(False)
+    main.register_forward_hook(_to_fp32)
     return model
 
 

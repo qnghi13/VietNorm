@@ -113,8 +113,9 @@ def test_lora_excludes_vision_and_audio_towers():
     assert not re.fullmatch(LORA_EXCLUDE, "model.layers.5.linear_attn.in_proj_qkv")
 
 
-def test_prepare_keeps_auxiliary_embeddings_in_half_precision():
-    # Gemma 4 có bảng embedding theo từng lớp (hàng tỷ tham số): ép lên fp32 thì không vừa T4.
+def test_prepare_keeps_big_tables_in_half_precision():
+    # Gemma 4 (bảng embedding theo từng lớp) và Qwen3.5-9B (embedding/lm_head 248k từ) bị OOM trên T4 khi peft
+    # ép các bảng này lên fp32.
     import torch
 
     from vlnorm.train_lora import prepare_kbit
@@ -122,18 +123,56 @@ def test_prepare_keeps_auxiliary_embeddings_in_half_precision():
     model = _tiny_qwen2()
     model.model.per_layer_embed = torch.nn.Embedding(64, 8).to(torch.float16)  # giả lập bảng phụ
     model = prepare_kbit(model)
-    assert model.model.per_layer_embed.weight.dtype == torch.float16  # bảng phụ: giữ nguyên
-    assert model.model.embed_tokens.weight.dtype == torch.float32  # embedding đầu vào: như peft
-    assert model.model.norm.weight.dtype == torch.float32  # các tham số khác: như peft
+    assert model.model.per_layer_embed.weight.dtype == torch.float16
+    assert model.model.embed_tokens.weight.dtype == torch.float16
+    assert model.lm_head.weight.dtype == torch.float16
+    assert model.model.norm.weight.dtype == torch.float32  # các tham số nhỏ khác: như peft
     assert not any(p.requires_grad for p in model.parameters())  # model gốc bị đóng băng hết
+    out = model.get_input_embeddings()(torch.tensor([[1, 2]]))
+    assert out.dtype == torch.float32  # như peft: dòng residual chảy qua các lớp ở fp32
 
 
-def test_prepare_unchanged_for_qwen2_without_aux_embeddings():
+def test_prepare_tied_embeddings_stay_tied():
     import torch
-    from peft import prepare_model_for_kbit_training
 
     from vlnorm.train_lora import prepare_kbit
 
-    ours, ref = prepare_kbit(_tiny_qwen2()), prepare_model_for_kbit_training(_tiny_qwen2())
-    assert [(n, p.dtype) for n, p in ours.named_parameters()] == [(n, p.dtype) for n, p in ref.named_parameters()]
-    assert all(p.dtype == torch.float32 for p in ours.parameters())
+    model = _tiny_qwen2()
+    model.config.tie_word_embeddings = True
+    model.tie_weights()
+    model = prepare_kbit(model)
+    assert model.lm_head.weight is model.model.embed_tokens.weight
+    assert model.lm_head.weight.dtype == torch.float16
+
+
+def test_prepare_same_numbers_as_peft_under_autocast():
+    # Kết quả Qwen2.5 cũ train bằng hàm của peft: cách mới phải cho đúng các con số đó (logits, loss, gradient LoRA).
+    import copy
+
+    import torch
+    from peft import get_peft_model, prepare_model_for_kbit_training
+
+    from vlnorm.train_lora import lora_config, prepare_kbit
+
+    torch.manual_seed(0)
+    base = _tiny_qwen2()
+    ids = torch.randint(0, 64, (2, 7))
+    results = []
+    for prepare in (prepare_kbit, prepare_model_for_kbit_training):
+        torch.manual_seed(1)  # khởi tạo LoRA giống nhau
+        model = get_peft_model(prepare(copy.deepcopy(base)), lora_config(r=4, alpha=8, dropout=0.0))
+        with torch.no_grad():  # B = 0 lúc khởi tạo; cho khác 0 để LoRA thật sự tham gia tính toán
+            for name, p in model.named_parameters():
+                if "lora_B" in name:
+                    p.copy_(torch.randn_like(p) * 0.1)
+        model.train()
+        with torch.autocast("cpu", dtype=torch.float16):
+            out = model(input_ids=ids, labels=ids)
+        out.loss.backward()
+        grads = {n: p.grad.clone() for n, p in model.named_parameters() if p.requires_grad}
+        results.append((out.logits.detach(), out.loss.detach(), grads))
+    (logits, loss, grads), (ref_logits, ref_loss, ref_grads) = results
+    assert torch.equal(logits, ref_logits)
+    assert torch.equal(loss, ref_loss)
+    assert grads.keys() == ref_grads.keys() and len(grads) > 0
+    assert all(torch.equal(grads[n], ref_grads[n]) for n in grads)
