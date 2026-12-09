@@ -23,6 +23,8 @@ CUDA_VISIBLE_DEVICES="" pytest -m slow tests/test_train_seq2seq_smoke.py   # tin
 python -m vlnorm.evaluate --split dev --pred results/<run>/dev.jsonl
 python -m vlnorm.summary                        # rebuild results/summary.md from results/*/{dev,test}_metrics.json
 python -m vlnorm.rescore results/<run> ...      # re-apply postprocess to saved `raw` and re-score (no regeneration)
+python -m vlnorm.error_report --split dev       # error analysis → results/error_analysis/<split>_report.{md,json}
+python -m vlnorm.sample_errors --split dev --pred results/<run>/dev.jsonl --n 100 --seed 0 --out <csv>   # sentences to hand-label
 ```
 
 Training/inference entry points (`python -m vlnorm.<module> --help` for all flags): `train_seq2seq`, `infer_llm` (zero/few-shot, or `--adapter` for a LoRA), `train_lora`, `lai` (leave-as-is baseline). `infer_llm --split test` writes `test_config.json` (the dev run's `config.json` in the same run dir is kept); QLoRA test runs use `notebooks/kaggle_llm_test.ipynb` with adapters uploaded as a Kaggle Dataset. `train_lora --save_steps N` checkpoints and auto-resumes from `<out>/checkpoints/` when re-run (checkpoints deleted after training unless `--keep_ckpt`); `notebooks/colab_llm.ipynb` (1 GPU) uses this with everything stored on Google Drive so a disconnected session can just be re-run. Typical run names: `results/<model>_s<seed>` — `summary` groups runs by stripping the `_s<seed>` suffix and reports mean ± std.
@@ -51,5 +53,5 @@ HF specifics (`hf_utils.py`) — non-obvious and load-bearing:
 
 - Local GPU is an RTX 3050 Laptop with **4 GB VRAM**: only ≤1.5B models in 4-bit and smoke tests run locally. BARTpho/ViT5 full fine-tuning and 3B–8B models run on **Kaggle (2×T4)** via `notebooks/kaggle_*.ipynb`, which clone the GitHub repo, install with `-c constraints-kaggle.txt` (pins the HF stack to local versions; Kaggle's own torch is kept), and use `vlnorm.jobs.run_jobs` to run **one job per GPU** (not DataParallel, so the effective batch size matches the configured one). Jobs with an existing `done_marker` are skipped, so notebooks can be re-run after interruption.
 - `results/` is committed (predictions, metrics, configs); `outputs/` (checkpoints, adapters) and `data/` are not. `train_seq2seq` deletes its checkpoints after writing predictions unless `--keep_ckpt`.
-- Experimental rules from the plan: select configurations on **dev only**; run test once per final configuration; seeds 42/43/44 for reported rows.
+- Experimental rules from the plan: select configurations on **dev only**; run test once per final configuration; seeds 42/43/44 for reported rows. Error analysis that informs next steps (hand-labeled samples) is done on dev for the same reason; test numbers are only for the write-up.
 - Dataset and any model trained on it are **CC BY-NC-SA 4.0** (non-commercial); code is MIT.

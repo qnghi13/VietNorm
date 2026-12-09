@@ -1,0 +1,199 @@
+{
+  "split": "test",
+  "gold": {
+    "need": 2149,
+    "tone_only": 0,
+    "case_only": 2
+  },
+  "comparisons": {
+    "qwen1.5b_r16_s42": {
+      "both": 319,
+      "only_a": 81,
+      "only_b": 233
+    },
+    "vit5_s42": {
+      "both": 316,
+      "only_a": 84,
+      "only_b": 394
+    },
+    "bartpho_s42": {
+      "both": 317,
+      "only_a": 83,
+      "only_b": 486
+    }
+  },
+  "runs": {
+    "qwen7b_r16_s42": {
+      "err": 0.8138669148441134,
+      "wrong": 400,
+      "kinds": {
+        "bo_sot": 130,
+        "sua_qua_tay": 48,
+        "sua_sai": 222
+      },
+      "tone_only": 1,
+      "case_only": 11,
+      "need_errors": 352,
+      "need_familiarity": {
+        "la": 118,
+        "mo_ho": 69,
+        "quen": 165
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.83030303030303,
+          "accuracy": 0.9890710382513661
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.8594164456233422,
+          "accuracy": 0.9786160984466411
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.8365384615384615,
+          "accuracy": 0.9596199524940617
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.7380585516178736,
+          "accuracy": 0.8848238482384824
+        }
+      }
+    },
+    "qwen1.5b_r16_s42": {
+      "err": 0.7431363424848765,
+      "wrong": 552,
+      "kinds": {
+        "bo_sot": 224,
+        "sua_qua_tay": 66,
+        "sua_sai": 262
+      },
+      "tone_only": 1,
+      "case_only": 9,
+      "need_errors": 486,
+      "need_familiarity": {
+        "la": 167,
+        "mo_ho": 78,
+        "quen": 241
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.7818181818181814,
+          "accuracy": 0.9859484777517564
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.7984084880636608,
+          "accuracy": 0.9693362921121647
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.7355769230769231,
+          "accuracy": 0.9346793349168646
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.6640986132511557,
+          "accuracy": 0.8523035230352304
+        }
+      }
+    },
+    "vit5_s42": {
+      "err": 0.6696137738483012,
+      "wrong": 710,
+      "kinds": {
+        "bo_sot": 281,
+        "sua_qua_tay": 157,
+        "sua_sai": 272
+      },
+      "tone_only": 1,
+      "case_only": 9,
+      "need_errors": 553,
+      "need_familiarity": {
+        "la": 184,
+        "mo_ho": 91,
+        "quen": 278
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.6181818181818175,
+          "accuracy": 0.9754098360655737
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.7135278514588862,
+          "accuracy": 0.9564252572120234
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.737980769230769,
+          "accuracy": 0.9352731591448931
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.600924499229584,
+          "accuracy": 0.8245257452574526
+        }
+      }
+    },
+    "bartpho_s42": {
+      "err": 0.6263378315495578,
+      "wrong": 803,
+      "kinds": {
+        "bo_sot": 311,
+        "sua_qua_tay": 205,
+        "sua_sai": 287
+      },
+      "tone_only": 1,
+      "case_only": 9,
+      "need_errors": 598,
+      "need_familiarity": {
+        "la": 193,
+        "mo_ho": 99,
+        "quen": 306
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.5696969696969689,
+          "accuracy": 0.9722872755659641
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.6564986737400532,
+          "accuracy": 0.947750655638491
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.699519230769231,
+          "accuracy": 0.9257719714964371
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.5731895223420648,
+          "accuracy": 0.8123306233062331
+        }
+      }
+    }
+  }
+}
