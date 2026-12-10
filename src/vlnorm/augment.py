@@ -9,10 +9,12 @@ Thiết kế: docs/superpowers/specs/2026-12-10-deformation-augmentation-design.
 
 from __future__ import annotations
 
+import math
 import random
 import re
 import unicodedata
 from collections import Counter
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import Callable
 
@@ -241,3 +243,151 @@ def strip_diacritics(text: str, ratio: float, rng: random.Random) -> str:
             token = unicodedata.normalize("NFC", token.replace("đ", "d").replace("Đ", "D"))
         out.append(token)
     return " ".join(out)
+
+
+# ---------------------------------------------------------------- làm nhiễu câu
+
+KINDS = ("lexicon", "rule", "tone", "strip", "elongate", "split")
+DEFAULT_KIND_WEIGHTS = {"lexicon": 0.35, "rule": 0.30, "tone": 0.15, "strip": 0.10, "elongate": 0.07, "split": 0.03}
+MAX_TRIES = 5  # số lần bốc lại loại nhiễu khi loại vừa bốc không áp được cho token
+
+
+@dataclass(frozen=True)
+class NoiseConfig:
+    p_token: float = 0.15  # xác suất mỗi token đủ điều kiện bị làm nhiễu (~ tỉ lệ token cần sửa trong dữ liệu thật)
+    kind_weights: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_KIND_WEIGHTS))
+    min_matches: int = 3  # luật khớp ít hơn số cặp sửa thật này trong train thì bị loại
+    p_second_rule: float = 0.25  # xác suất áp thêm luật thứ hai, khác vị trí ("rồi" → "gồi" → "gòi")
+
+    def with_kinds(self, kinds) -> NoiseConfig:
+        """Chỉ giữ các loại nhiễu có tên trong `kinds` (trọng số các loại khác = 0)."""
+        unknown = set(kinds) - set(KINDS)
+        if unknown:
+            raise ValueError(f"Loại nhiễu không có: {sorted(unknown)}; chọn trong {KINDS}")
+        return replace(self, kind_weights={k: w if k in kinds else 0.0 for k, w in self.kind_weights.items()})
+
+
+def rule_weights(coverage: dict[str, dict], min_matches: int) -> dict[str, float]:
+    """Trọng số bốc luật = căn bậc hai số cặp khớp: luật phổ biến không lấn hết luật hiếm
+    (kiểu viết hiếm mới là cái model thiếu). Luật dưới ngưỡng bị loại."""
+    return {rule: math.sqrt(c["matches"]) for rule, c in coverage.items() if c["matches"] >= min_matches}
+
+
+def _pick_rule(word: str, weights: dict[str, float], allowed, rng: random.Random) -> tuple[str, str] | None:
+    """Bốc một luật (theo trọng số) trong số luật áp được cho `word`; trả (luật, biến thể)."""
+    options = [(rule, variants) for rule, w in weights.items() if allowed(rule) and (variants := rule_variants(word, rule))]
+    if not options:
+        return None
+    rule, variants = rng.choices(options, weights=[weights[r] for r, _ in options])[0]
+    return rule, rng.choice(variants)
+
+
+def _deform_core(core: str, kind: str, lexicon, weights, rng: random.Random, p_second_rule: float) -> str | None:
+    word = core.lower()
+    if kind == "lexicon":
+        variants = lexicon.get(word)
+        if not variants:
+            return None
+        return apply_case(core, rng.choices(list(variants), weights=list(variants.values()))[0])
+    if kind in ("rule", "tone"):
+        is_tone = kind == "tone"
+        picked = _pick_rule(word, weights, lambda r: r.startswith("thanh:") == is_tone, rng)
+        if picked is None:
+            return None
+        rule, variant = picked
+        if kind == "rule" and rng.random() < p_second_rule:  # luật thứ hai ở vị trí khác
+            group = rule.split(":")[0]
+            second = _pick_rule(variant, weights, lambda r: r.split(":")[0] != group, rng)
+            if second is not None:
+                variant = second[1]
+        return apply_case(core, variant)
+    if kind == "strip":
+        return strip_diacritics(core, 1.0, rng)
+    if kind == "elongate":
+        return core + core[-1] * rng.randint(2, 5)
+    if kind == "split":
+        return None if len(core) < 2 else rng.choice([" ", "."]).join(core)
+    raise ValueError(f"Loại nhiễu không có: {kind}")
+
+
+def deform_token(token: str, kind: str, lexicon, weights: dict[str, float], rng: random.Random,
+                 p_second_rule: float = 0.25) -> str | None:
+    """Làm nhiễu MỘT token theo loại `kind`; giữ nguyên dấu câu dính ở đầu/cuối và kiểu hoa/thường.
+    None nếu loại này không áp được hoặc không đổi gì."""
+    prefix, core, suffix = split_core(token)
+    if not core or split_syllable(core) is None:
+        return None
+    new = _deform_core(core, kind, lexicon, weights, rng, p_second_rule)
+    if not new or new == core:
+        return None
+    return prefix + new + suffix
+
+
+def _eligible(token: str, gold: str) -> bool:
+    """Token được phép làm nhiễu: gold giữ nguyên nó, không phải hashtag/@mention, phần chữ là âm tiết tiếng Việt."""
+    if gold != token or "#" in token or "@" in token:
+        return False
+    core = split_core(token)[1]
+    return bool(core) and split_syllable(core) is not None
+
+
+def _noisify(pair: Pair, config: NoiseConfig, lexicon, weights, rng: random.Random) -> tuple[Pair | None, Counter]:
+    tokens = tokenize(pair.original)
+    golds = token_outputs(pair.original, pair.normalized)
+    eligible = [i for i, (t, g) in enumerate(zip(tokens, golds)) if _eligible(t, g)]
+    kinds = [k for k in KINDS if config.kind_weights.get(k, 0) > 0]
+    used: Counter = Counter()
+    if not eligible or not kinds:
+        return None, used
+
+    def try_deform(i: int, every_kind: bool = False) -> bool:
+        if every_kind:  # thử lần lượt MỌI loại, thứ tự ngẫu nhiên theo trọng số → chắc chắn đổi được nếu có loại áp được
+            left, order = list(kinds), []
+            while left:
+                order.append(rng.choices(left, weights=[config.kind_weights[k] for k in left])[0])
+                left.remove(order[-1])
+        else:
+            order = rng.choices(kinds, weights=[config.kind_weights[k] for k in kinds], k=MAX_TRIES)
+        for kind in order:
+            new = deform_token(tokens[i], kind, lexicon, weights, rng, config.p_second_rule)
+            if new is not None:
+                tokens[i] = new
+                used[kind] += 1
+                return True
+        return False
+
+    for i in eligible:
+        if rng.random() < config.p_token:
+            try_deform(i)
+    if not used:  # câu nào cũng phải có ít nhất một chỗ nhiễu mới, không thì chỉ là bản sao câu train
+        order = eligible[:]
+        rng.shuffle(order)
+        for i in order:
+            if try_deform(i, every_kind=True):
+                break
+    if not used:
+        return None, used
+    # normalized giữ NGUYÊN của câu train: đáp án luôn đúng, kể cả khi "split" làm đổi số token
+    return Pair(" ".join(tokens), pair.normalized), used
+
+
+def noisify_pair(pair: Pair, config: NoiseConfig, lexicon, weights: dict[str, float],
+                 rng: random.Random) -> Pair | None:
+    """Một cặp tổng hợp: original bị làm nhiễu thêm ở các token gold giữ nguyên, normalized không đổi.
+    None nếu câu không có token nào làm nhiễu được."""
+    return _noisify(pair, config, lexicon, weights, rng)[0]
+
+
+def generate(pairs: list[Pair], config: NoiseConfig, seed: int) -> tuple[list[Pair], dict[str, int]]:
+    """Mỗi câu trong `pairs` (hãy truyền train) → tối đa một cặp tổng hợp. Từ điển biến thể và trọng số luật
+    cũng dựng từ chính `pairs`. Trả (các cặp, thống kê: số token bị đổi theo loại, số cặp, số câu bị bỏ)."""
+    lexicon = build_variant_lexicon(pairs)
+    weights = rule_weights(rule_coverage(pairs), config.min_matches)
+    rng = random.Random(seed)
+    out, stats = [], Counter({k: 0 for k in KINDS})
+    for pair in pairs:
+        new, used = _noisify(pair, config, lexicon, weights, rng)
+        if new is not None:
+            out.append(new)
+            stats.update(used)
+    return out, {**stats, "pairs": len(out), "skipped": len(pairs) - len(out)}

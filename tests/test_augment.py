@@ -108,3 +108,102 @@ def test_apply_case():
     assert apply_case("Rồi", "gồi") == "Gồi"
     assert apply_case("KHÔNG", "hông") == "HÔNG"
     assert apply_case("rồi", "gồi") == "gồi"
+
+
+# ---------------------------------------------------------------- Task 2: làm nhiễu cả câu
+
+from vlnorm.augment import KINDS, RULES, NoiseConfig, deform_token, generate, noisify_pair, rule_weights  # noqa: E402
+from vlnorm.metrics import score  # noqa: E402
+
+ALL_RULES = {rule: 1.0 for rule in RULES}
+
+
+def test_noisify_keeps_normalized_and_gold_edited_tokens():
+    pair = Pair("k biết tôi về rồi", "không biết tôi về rồi")
+    out = noisify_pair(pair, NoiseConfig(p_token=1.0), {}, ALL_RULES, random.Random(0))
+    assert out.normalized == pair.normalized
+    assert out.original.split()[0] == "k"  # token gold đã sửa giữ nguyên nhiễu thật của nó
+    assert out.original != pair.original
+
+
+def test_noisify_forces_one_change_when_p_token_zero():
+    pair = Pair("tôi về rồi", "tôi về rồi")
+    config = NoiseConfig(p_token=0.0).with_kinds(["rule"])  # "rule" không đổi số token → đếm được từng vị trí
+    out = noisify_pair(pair, config, {}, ALL_RULES, random.Random(0))
+    assert sum(a != b for a, b in zip(out.original.split(), pair.original.split())) == 1
+
+
+def test_noisify_skips_non_vietnamese():
+    pair = Pair("concert :))) 2024 #vui @an", "concert :))) 2024 #vui @an")
+    assert noisify_pair(pair, NoiseConfig(p_token=1.0), {}, ALL_RULES, random.Random(0)) is None
+
+
+def test_noisify_skips_when_every_token_is_gold_edited():
+    pair = Pair("k bít", "không biết")
+    assert noisify_pair(pair, NoiseConfig(p_token=1.0), {}, ALL_RULES, random.Random(0)) is None
+
+
+def test_deform_keeps_punctuation():
+    import re
+
+    for seed in range(20):
+        assert re.match(r"^rồi{3,6},$", deform_token("rồi,", "elongate", {}, ALL_RULES, random.Random(seed)))
+        out = deform_token('"Chết"', "rule", {}, ALL_RULES, random.Random(seed))
+        assert out.startswith('"') and out.endswith('"') and out[1].isupper() and out != '"Chết"'
+
+
+def test_deform_all_caps_and_lexicon():
+    lex = {"không": Counter({"k": 3, "hông": 1})}
+    for seed in range(10):
+        assert deform_token("KHÔNG", "lexicon", lex, ALL_RULES, random.Random(seed)) in {"K", "HÔNG"}
+        assert deform_token("KHÔNG", "rule", {}, ALL_RULES, random.Random(seed)).isupper()
+    assert deform_token("tôi", "lexicon", lex, ALL_RULES, random.Random(0)) is None
+
+
+def test_deform_split_and_strip():
+    assert deform_token("xác.", "split", {}, ALL_RULES, random.Random(0)) in {"x á c.", "x.á.c."}
+    assert deform_token("Được", "strip", {}, ALL_RULES, random.Random(0)) == "Duoc"
+    assert deform_token("a", "split", {}, ALL_RULES, random.Random(0)) is None
+
+
+def test_rule_weights_threshold_and_sqrt():
+    cov = {"a": {"matches": 9}, "b": {"matches": 2}, "c": {"matches": 3}}
+    assert rule_weights(cov, min_matches=3) == {"a": 3.0, "c": 3 ** 0.5}
+
+
+def test_noisify_deterministic():
+    pair = Pair("hôm nay trời đẹp quá đi chơi thôi", "hôm nay trời đẹp quá đi chơi thôi")
+    a = noisify_pair(pair, NoiseConfig(), {}, ALL_RULES, random.Random(7))
+    b = noisify_pair(pair, NoiseConfig(), {}, ALL_RULES, random.Random(7))
+    assert a == b
+
+
+TRAIN_LIKE = [
+    Pair("k biết tôi về rồi", "không biết tôi về rồi"),
+    Pair("dề nhà gòi", "về nhà rồi"),
+    Pair("hôm nay trời đẹp quá", "hôm nay trời đẹp quá"),
+    Pair("mai đi học hông", "mai đi học không"),
+] * 5
+
+
+def test_with_kinds_only_rules():
+    config = NoiseConfig(p_token=0.5).with_kinds(["rule", "tone", "elongate", "split"])
+    out, stats = generate(TRAIN_LIKE, config, seed=0)
+    assert stats["lexicon"] == stats["strip"] == 0
+    assert sum(stats[k] for k in KINDS) > 0
+    assert len(out) == stats["pairs"] == len(TRAIN_LIKE) - stats["skipped"]
+
+
+def test_generate_deterministic_and_keeps_gold():
+    a, _ = generate(TRAIN_LIKE, NoiseConfig(), seed=3)
+    b, _ = generate(TRAIN_LIKE, NoiseConfig(), seed=3)
+    assert a == b
+    assert [p.normalized for p in a] == [p.normalized for p in TRAIN_LIKE]
+
+
+def test_synthetic_split_pairs_are_scorable():
+    config = NoiseConfig(p_token=1.0, kind_weights={k: float(k == "split") for k in KINDS})
+    out, stats = generate(TRAIN_LIKE, config, seed=0)
+    assert stats["split"] > 0
+    s = score([p.original for p in out], [p.normalized for p in out], [p.normalized for p in out])
+    assert s.accuracy == 1.0 and s.lai_accuracy < 1.0
