@@ -247,3 +247,19 @@ def test_deform_nfd_token_tone_on_last_letter():
     out = deform_token(unicodedata.normalize("NFD", "có"), "elongate", {}, ALL_RULES, random.Random(0))
     assert unicodedata.is_normalized("NFC", out) and out.startswith("có") and set(out[2:]) == {"ó"}
     assert {deform_token("Hòa", "tone", {}, ALL_RULES, random.Random(s)) for s in range(10)} <= {"Hỏa", "Hõa", "Hóa", "Họa", "Hoa"}
+
+
+def test_lexicon_drops_forms_train_mostly_keeps():
+    # "là" được gold giữ nguyên 9/10 lần, chỉ 1 lần bị viết lại thành "thì" → không phải "kiểu viết nhiễu" của "thì".
+    pairs = [Pair("tôi là sv", "tôi là sinh viên")] * 9 + [Pair("là vậy", "thì vậy"), Pair("k biết", "không biết")]
+    lex = build_variant_lexicon(pairs, min_edit_rate=0.3)
+    assert "thì" not in lex
+    assert lex["không"] == Counter({"k": 1})
+    assert build_variant_lexicon(pairs)["thì"] == Counter({"là": 1})  # mặc định không lọc
+
+
+def test_generate_uses_lexicon_filter():
+    pairs = [Pair("tôi là người", "tôi là người")] * 30 + [Pair("là vậy", "thì vậy")] + [Pair("thì thôi", "thì thôi")] * 30
+    config = NoiseConfig(p_token=1.0, kind_weights={k: float(k == "lexicon") for k in KINDS})
+    out, stats = generate(pairs, config, seed=0)
+    assert stats["lexicon"] == 0  # "là" bị loại khỏi biến thể của "thì" → không còn gì để thay

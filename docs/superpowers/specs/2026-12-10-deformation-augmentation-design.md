@@ -69,7 +69,7 @@ Khi một token bị chọn, bốc **một** loại nhiễu theo trọng số r�
 
 | Loại | Ví dụ (chuẩn → nhiễu) | Nguồn |
 |---|---|---|
-| `lexicon`: kiểu viết đã gặp trong train | `không → k`, `rồi → r`, `được → đc` | Task 9: `build_variant_lexicon(train)`, đoạn 1-1 mà token gốc khác gold. Bốc theo tần suất. |
+| `lexicon`: kiểu viết đã gặp trong train | `không → k`, `rồi → r`, `được → đc` | Task 9: `build_variant_lexicon(train)`, đoạn 1-1 mà token gốc khác gold. Bốc theo tần suất. Chỉ giữ kiểu viết mà train sửa ≥30% số lần nó xuất hiện, để loại các chỗ người gán nhãn viết lại câu (`là → thì`), không phải sửa chính tả (bổ sung sau review). |
 | `rule`: luật biến dạng (bảng dưới) | `xin → sin`, `dỗi → zỗi`, `quen → wen` | Luật viết tay, lọc và đặt trọng số theo độ khớp trên train (mục 3) |
 | `tone`: đổi, bỏ hoặc đặt sai dấu thanh | `lỗi → lõi`, `có → co`, `của → cụa` | Luật |
 | `strip`: bỏ hết dấu của âm tiết | `thôi → thoi`, `đi → di` | Task 9 `strip_diacritics` |

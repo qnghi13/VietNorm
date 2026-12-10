@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> None:
         coverage = rule_coverage(train)
         weights = rule_weights(coverage, config.min_matches)
         (args.report_dir / "rule_coverage.md").write_text(
-            coverage_markdown(coverage, weights, config.min_matches, len(build_variant_lexicon(train))), encoding="utf-8")
+            coverage_markdown(coverage, weights, config.min_matches, len(build_variant_lexicon(train, config.lexicon_min_edit_rate))), encoding="utf-8")
         (args.report_dir / "samples.md").write_text(samples_markdown(train, synthetic, 30, args.seed), encoding="utf-8")
         print(f"Báo cáo → {args.report_dir}/rule_coverage.md, samples.md")
 

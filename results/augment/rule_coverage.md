@@ -1,6 +1,6 @@
 # Luật biến dạng: độ khớp với các cặp sửa thật trong train
 
-Một luật **khớp** một cặp sửa 1-1 của train khi áp luật lên từ gold ra đúng token gốc (`r→g`: `rồi` → `gồi`). Luật khớp dưới 3 cặp bị loại; luật được dùng có trọng số ∝ √(số cặp khớp). Từ điển biến thể (loại `lexicon`) có 963 từ chuẩn.
+Một luật **khớp** một cặp sửa 1-1 của train khi áp luật lên từ gold ra đúng token gốc (`r→g`: `rồi` → `gồi`). Luật khớp dưới 3 cặp bị loại; luật được dùng có trọng số ∝ √(số cặp khớp). Từ điển biến thể (loại `lexicon`) có 841 từ chuẩn.
 
 | Luật | Cặp khớp | Dùng | Tỉ lệ bốc | Ví dụ (gốc→gold) |
 |---|---:|---|---:|---|

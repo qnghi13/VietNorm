@@ -213,12 +213,30 @@ def _one_to_one_edits(pairs: list[Pair]) -> list[tuple[str, str]]:
     return edits
 
 
-def build_variant_lexicon(pairs: list[Pair]) -> dict[str, Counter[str]]:
-    """Từ chuẩn → các cách viết nhiễu đã gặp (đếm số lần), CHỈ từ các cặp được truyền vào (hãy truyền train)."""
+def build_variant_lexicon(pairs: list[Pair], min_edit_rate: float = 0.0) -> dict[str, Counter[str]]:
+    """Từ chuẩn → các cách viết nhiễu đã gặp (đếm số lần), CHỈ từ các cặp được truyền vào (hãy truyền train).
+
+    min_edit_rate: chỉ giữ cách viết mà train sửa (thành bất cứ gì) ít nhất tỉ lệ này số lần nó xuất hiện.
+    Loại được các chỗ người gán nhãn VIẾT LẠI chứ không phải sửa chính tả: "là" chỉ một lần bị đổi thành "thì",
+    còn hàng nghìn lần được giữ nguyên → dùng "là" làm nhiễu cho "thì" sẽ dạy model sửa quá tay.
+    """
     lexicon: dict[str, Counter[str]] = {}
     for co, cg in _one_to_one_edits(pairs):
         lexicon.setdefault(cg, Counter())[co] += 1
-    return lexicon
+    if min_edit_rate <= 0:
+        return lexicon
+    seen, edited = Counter(), Counter()
+    for pair in pairs:
+        for o, g in zip(tokenize(pair.original), token_outputs(pair.original, pair.normalized)):
+            core = split_core(o)[1].lower()
+            seen[core] += 1
+            edited[core] += split_core(g)[1].lower() != core
+    filtered = {}
+    for gold, variants in lexicon.items():
+        kept = Counter({v: n for v, n in variants.items() if edited[v] >= min_edit_rate * seen[v]})
+        if kept:
+            filtered[gold] = kept
+    return filtered
 
 
 def rule_coverage(pairs: list[Pair]) -> dict[str, dict]:
@@ -258,6 +276,7 @@ class NoiseConfig:
     kind_weights: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_KIND_WEIGHTS))
     min_matches: int = 3  # luật khớp ít hơn số cặp sửa thật này trong train thì bị loại
     p_second_rule: float = 0.25  # xác suất áp thêm luật thứ hai, khác vị trí ("rồi" → "gồi" → "gòi")
+    lexicon_min_edit_rate: float = 0.3  # xem build_variant_lexicon; 0.3 giữ 97% lượt dùng, 0.5 loại nhầm "dậy→vậy"
 
     def with_kinds(self, kinds) -> NoiseConfig:
         """Chỉ giữ các loại nhiễu có tên trong `kinds` (trọng số các loại khác = 0)."""
@@ -382,7 +401,7 @@ def noisify_pair(pair: Pair, config: NoiseConfig, lexicon, weights: dict[str, fl
 def generate(pairs: list[Pair], config: NoiseConfig, seed: int) -> tuple[list[Pair], dict[str, int]]:
     """Mỗi câu trong `pairs` (hãy truyền train) → tối đa một cặp tổng hợp. Từ điển biến thể và trọng số luật
     cũng dựng từ chính `pairs`. Trả (các cặp, thống kê: số token bị đổi theo loại, số cặp, số câu bị bỏ)."""
-    lexicon = build_variant_lexicon(pairs)
+    lexicon = build_variant_lexicon(pairs, config.lexicon_min_edit_rate)
     weights = rule_weights(rule_coverage(pairs), config.min_matches)
     rng = random.Random(seed)
     out, stats = [], Counter({k: 0 for k in KINDS})
