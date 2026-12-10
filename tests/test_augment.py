@@ -239,3 +239,11 @@ def test_make_synthetic_cli_kinds(tmp_path):
     main(["--seed", "1", "--out", str(out), "--kinds", "rule,tone,elongate,split", "--report_dir", str(tmp_path)])
     stats = json.loads((tmp_path / "rule.stats.json").read_text(encoding="utf-8"))
     assert stats["lexicon"] == stats["strip"] == 0 and stats["rule"] > 0
+
+
+def test_deform_nfd_token_tone_on_last_letter():
+    import unicodedata
+
+    out = deform_token(unicodedata.normalize("NFD", "có"), "elongate", {}, ALL_RULES, random.Random(0))
+    assert unicodedata.is_normalized("NFC", out) and out.startswith("có") and set(out[2:]) == {"ó"}
+    assert {deform_token("Hòa", "tone", {}, ALL_RULES, random.Random(s)) for s in range(10)} <= {"Hỏa", "Hõa", "Hóa", "Họa", "Hoa"}

@@ -314,6 +314,7 @@ def deform_token(token: str, kind: str, lexicon, weights: dict[str, float], rng:
                  p_second_rule: float = 0.25) -> str | None:
     """Làm nhiễu MỘT token theo loại `kind`; giữ nguyên dấu câu dính ở đầu/cuối và kiểu hoa/thường.
     None nếu loại này không áp được hoặc không đổi gì."""
+    token = unicodedata.normalize("NFC", token)  # dạng NFD: dấu thanh tách rời ở cuối sẽ bị coi là "dấu câu"
     prefix, core, suffix = split_core(token)
     if not core or split_syllable(core) is None:
         return None
