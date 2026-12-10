@@ -98,55 +98,15 @@ def read_extra(path: Path) -> list[Pair]:
         return [Pair(r["original"], r["normalized"]) for r in map(json.loads, f) if r]
 
 
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--r", type=int, default=16, help="rank của LoRA")
-    ap.add_argument("--alpha", type=int, default=32, help="lora_alpha; độ lớn cập nhật ∝ alpha / r")
-    ap.add_argument("--dropout", type=float, default=0.05)
-    ap.add_argument("--lr", type=float, default=2e-4)
-    ap.add_argument("--epochs", type=float, default=2)
-    ap.add_argument("--max_len", type=int, default=512, help="số token tối đa của prompt + câu trả lời")
-    ap.add_argument("--batch_size", type=int, default=8)
-    ap.add_argument("--grad_accum", type=int, default=2, help="batch hiệu dụng = batch_size × grad_accum")
-    ap.add_argument("--output_format", choices=["sentence", "edits"], default="sentence")
-    ap.add_argument("--load_in_4bit", action="store_true", help="QLoRA; bỏ cờ này = LoRA trên model bf16/fp16")
-    ap.add_argument("--max_train", type=int)
-    ap.add_argument("--extra_train", type=Path, action="append", default=[], help="JSONL dữ liệu tổng hợp (lặp lại được)")
-    ap.add_argument("--save_steps", type=int, help="lưu checkpoint mỗi N bước để train tiếp nếu bị ngắt; mặc định không lưu")
-    ap.add_argument("--keep_ckpt", action="store_true", help="giữ <out>/checkpoints/ sau khi train xong")
-    ap.add_argument("--out", type=Path, required=True)
-    return ap.parse_args(argv)
-
-
-def main(argv: list[str] | None = None) -> None:
-    args = parse_args(argv)
-    set_seed(args.seed)
-
-    pairs = load_split("train")[: args.max_train]
-    for path in args.extra_train:
-        pairs += read_extra(path)
-    dataset = Dataset.from_list([to_prompt_completion(p, args.output_format) for p in pairs])
-
-    tokenizer = load_tokenizer(args.model)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-
-    model = load_causal_lm(args.model, args.load_in_4bit)
-    if args.load_in_4bit:
-        # Chuẩn bị model 4-bit để train: bật gradient checkpointing (tính lại activation thay vì lưu → tiết kiệm VRAM)
-        # và giữ một số lớp nhỏ (layernorm) ở fp32 cho ổn định.
-        model = prepare_kbit(model)
-    model = get_peft_model(model, lora_config(args.r, args.alpha, args.dropout))  # đóng băng model gốc, chỉ ma trận LoRA A, B được train
-    trainable, total = model.get_nb_trainable_parameters()
-    print(f"Tham số train được: {trainable:,} / {total:,} ({100 * trainable / total:.2f}%)")
-
-    use_bf16 = compute_dtype() == torch.bfloat16
-    config = SFTConfig(
+def sft_config(args: argparse.Namespace, use_bf16: bool) -> SFTConfig:
+    """Cấu hình train của TRL (tách riêng để test được mà không cần model)."""
+    return SFTConfig(
         output_dir=str(args.out / "checkpoints"),
         seed=args.seed,
         num_train_epochs=args.epochs,
+        # max_steps > 0 thì Trainer bỏ qua num_train_epochs. Dùng khi thêm dữ liệu tổng hợp: giữ nguyên
+        # tổng số bước như run gốc, để chênh lệch không đến từ việc "train lâu hơn".
+        max_steps=args.max_steps or -1,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
         warmup_steps=20,
@@ -165,6 +125,56 @@ def main(argv: list[str] | None = None) -> None:
         logging_steps=10,
         report_to="none",
     )
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--r", type=int, default=16, help="rank của LoRA")
+    ap.add_argument("--alpha", type=int, default=32, help="lora_alpha; độ lớn cập nhật ∝ alpha / r")
+    ap.add_argument("--dropout", type=float, default=0.05)
+    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--epochs", type=float, default=2)
+    ap.add_argument("--max_len", type=int, default=512, help="số token tối đa của prompt + câu trả lời")
+    ap.add_argument("--batch_size", type=int, default=8)
+    ap.add_argument("--grad_accum", type=int, default=2, help="batch hiệu dụng = batch_size × grad_accum")
+    ap.add_argument("--output_format", choices=["sentence", "edits"], default="sentence")
+    ap.add_argument("--load_in_4bit", action="store_true", help="QLoRA; bỏ cờ này = LoRA trên model bf16/fp16")
+    ap.add_argument("--max_train", type=int)
+    ap.add_argument("--extra_train", type=Path, action="append", default=[], help="JSONL dữ liệu tổng hợp (lặp lại được)")
+    ap.add_argument("--max_steps", type=int, help="tổng số bước train (thay cho --epochs); giữ bằng run gốc khi thêm --extra_train")
+    ap.add_argument("--save_steps", type=int, help="lưu checkpoint mỗi N bước để train tiếp nếu bị ngắt; mặc định không lưu")
+    ap.add_argument("--keep_ckpt", action="store_true", help="giữ <out>/checkpoints/ sau khi train xong")
+    ap.add_argument("--out", type=Path, required=True)
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    set_seed(args.seed)
+
+    pairs = load_split("train")[: args.max_train]
+    n_real = len(pairs)
+    for path in args.extra_train:
+        pairs += read_extra(path)
+    dataset = Dataset.from_list([to_prompt_completion(p, args.output_format) for p in pairs])
+
+    tokenizer = load_tokenizer(args.model)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    model = load_causal_lm(args.model, args.load_in_4bit)
+    if args.load_in_4bit:
+        # Chuẩn bị model 4-bit để train: bật gradient checkpointing (tính lại activation thay vì lưu → tiết kiệm VRAM)
+        # và giữ một số lớp nhỏ (layernorm) ở fp32 cho ổn định.
+        model = prepare_kbit(model)
+    model = get_peft_model(model, lora_config(args.r, args.alpha, args.dropout))  # đóng băng model gốc, chỉ ma trận LoRA A, B được train
+    trainable, total = model.get_nb_trainable_parameters()
+    print(f"Tham số train được: {trainable:,} / {total:,} ({100 * trainable / total:.2f}%)")
+
+    use_bf16 = compute_dtype() == torch.bfloat16
+    config = sft_config(args, use_bf16)
     trainer = SFTTrainer(model=model, args=config, train_dataset=dataset, processing_class=tokenizer)
     if not use_bf16:
         # Với model lượng tử, TRL ép trọng số LoRA sang bf16 (theo paper QLoRA) bất kể ta train bf16 hay fp16.
@@ -205,6 +215,7 @@ def main(argv: list[str] | None = None) -> None:
             "adapter_dtype": str(adapter_dtype),
             "resumed_from_step": int(Path(resume).name.split("-")[-1]) if resume else None,
             "n_train": len(pairs),
+            "n_extra": len(pairs) - n_real,  # số cặp tổng hợp (--extra_train)
             "trainable_params": trainable,
             "lora_target_modules": lora_modules(model),
             "total_params": total,

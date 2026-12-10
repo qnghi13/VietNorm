@@ -180,3 +180,12 @@ def test_prepare_same_numbers_as_peft_under_autocast():
     assert torch.equal(loss, ref_loss)
     assert grads.keys() == ref_grads.keys() and len(grads) > 0
     assert all(torch.equal(grads[n], ref_grads[n]) for n in grads)
+
+
+def test_sft_config_max_steps():
+    from vlnorm.train_lora import parse_args, sft_config
+
+    base = ["--model", "x", "--out", "/tmp/x"]
+    config = sft_config(parse_args(base + ["--max_steps", "1048"]), use_bf16=False)
+    assert config.max_steps == 1048 and config.num_train_epochs == 2
+    assert sft_config(parse_args(base), use_bf16=False).max_steps == -1  # mặc định: train theo số epoch như cũ

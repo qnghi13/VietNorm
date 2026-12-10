@@ -96,6 +96,30 @@ def bootstrap_err(
     return errs[int(0.025 * (n - 1))], errs[int(0.975 * (n - 1))]
 
 
+def paired_bootstrap(
+    originals: list[str], golds: list[str], preds_a: list[str], preds_b: list[str], n: int = 2000, seed: int = 0
+) -> dict[str, float]:
+    """So hai model trên CÙNG các câu: mỗi vòng lấy mẫu lại một bộ chỉ số câu, dùng chung cho a và b, tính
+    ERR_a − ERR_b. Ghép cặp như vậy loại được độ khó riêng của từng câu, nên khoảng tin cậy hẹp hơn nhiều so
+    với so hai khoảng tin cậy riêng lẻ.
+    Trả về: diff (ERR_a − ERR_b trên toàn tập), lo/hi (CI 95%), p_le_0 (tỉ lệ vòng có hiệu ≤ 0)."""
+    counts_a = _sentence_counts(originals, golds, preds_a)
+    counts_b = _sentence_counts(originals, golds, preds_b)
+    rng = random.Random(seed)
+    diffs = []
+    for _ in range(n):
+        idx = rng.choices(range(len(counts_a)), k=len(counts_a))
+        diffs.append(_scores_from_counts([counts_a[i] for i in idx]).err
+                     - _scores_from_counts([counts_b[i] for i in idx]).err)
+    diffs.sort()
+    return {
+        "diff": _scores_from_counts(counts_a).err - _scores_from_counts(counts_b).err,
+        "lo": diffs[int(0.025 * (n - 1))],
+        "hi": diffs[int(0.975 * (n - 1))],
+        "p_le_0": sum(d <= 0 for d in diffs) / n,
+    }
+
+
 def focus_accuracy(
     originals: list[str], golds: list[str], preds: list[str], focus: set[str]
 ) -> tuple[float, int]:

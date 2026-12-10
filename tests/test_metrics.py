@@ -60,3 +60,20 @@ def test_focus_accuracy():
 
 def test_focus_accuracy_empty():
     assert focus_accuracy(["a b"], ["a b"], ["a b"], focus={"dt"}) == (0.0, 0)
+
+
+def test_paired_bootstrap_identical_preds_zero():
+    from vlnorm.metrics import paired_bootstrap
+
+    o, g = ["k biết", "dề nhà", "ok"], ["không biết", "về nhà", "ok"]
+    r = paired_bootstrap(o, g, g, g, n=200)
+    assert r["diff"] == r["lo"] == r["hi"] == 0.0
+
+
+def test_paired_bootstrap_better_model_positive():
+    from vlnorm.metrics import paired_bootstrap
+
+    o = ["k biết", "dề nhà", "hông đi"]  # câu nào cũng cần sửa, để mọi vòng lấy mẫu đều có ERR xác định
+    g = ["không biết", "về nhà", "không đi"]
+    r = paired_bootstrap(o, g, g, o, n=200)  # a đúng hết, b = để nguyên (LAI)
+    assert r["diff"] == 1.0 and r["lo"] > 0 and r["p_le_0"] == 0.0
