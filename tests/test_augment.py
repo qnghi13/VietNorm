@@ -207,3 +207,35 @@ def test_synthetic_split_pairs_are_scorable():
     assert stats["split"] > 0
     s = score([p.original for p in out], [p.normalized for p in out], [p.normalized for p in out])
     assert s.accuracy == 1.0 and s.lai_accuracy < 1.0
+
+
+# ---------------------------------------------------------------- Task 3: CLI
+
+@pytest.mark.data
+def test_make_synthetic_cli(tmp_path):
+    import json
+
+    from vlnorm.data import load_split
+    from vlnorm.make_synthetic import main
+
+    out = tmp_path / "syn.jsonl"
+    main(["--seed", "42", "--out", str(out), "--report_dir", str(tmp_path / "rep")])
+    rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) >= 8000 and len(rows) <= len(load_split("train"))
+    assert all(set(r) == {"original", "normalized"} for r in rows)
+    assert (tmp_path / "rep" / "rule_coverage.md").exists() and (tmp_path / "rep" / "samples.md").exists()
+    again = tmp_path / "again.jsonl"
+    main(["--seed", "42", "--out", str(again), "--report_dir", str(tmp_path / "rep2")])
+    assert again.read_bytes() == out.read_bytes()
+
+
+@pytest.mark.data
+def test_make_synthetic_cli_kinds(tmp_path):
+    import json
+
+    from vlnorm.make_synthetic import main
+
+    out = tmp_path / "rule.jsonl"
+    main(["--seed", "1", "--out", str(out), "--kinds", "rule,tone,elongate,split", "--report_dir", str(tmp_path)])
+    stats = json.loads((tmp_path / "rule.stats.json").read_text(encoding="utf-8"))
+    assert stats["lexicon"] == stats["strip"] == 0 and stats["rule"] > 0
