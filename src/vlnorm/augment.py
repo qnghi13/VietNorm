@@ -213,6 +213,25 @@ def _one_to_one_edits(pairs: list[Pair]) -> list[tuple[str, str]]:
     return edits
 
 
+def _form_counts(pairs: list[Pair]) -> tuple[Counter[str], Counter[str]]:
+    """Mỗi cách viết (chữ thường, bỏ dấu câu bao quanh) gặp bao nhiêu lần trong `pairs`, bị gold sửa bao nhiêu lần."""
+    seen, edited = Counter(), Counter()
+    for pair in pairs:
+        for o, g in zip(tokenize(pair.original), token_outputs(pair.original, pair.normalized)):
+            core = split_core(o)[1].lower()
+            seen[core] += 1
+            edited[core] += split_core(g)[1].lower() != core
+    return seen, edited
+
+
+def kept_forms(pairs: list[Pair], max_edit_rate: float, min_seen: int = 3) -> frozenset[str]:
+    """Các cách viết mà train (hãy truyền train) gặp ≥ min_seen lần và sửa < max_edit_rate số lần: đó là TỪ THẬT
+    ("thi" thi cử: giữ 91/92 lần), không phải kiểu viết nhiễu. Biến dạng ra một từ như vậy ("thì" → "thi") sẽ dạy
+    model sửa một từ đúng → sửa quá tay; `_noisify` dùng tập này để chặn."""
+    seen, edited = _form_counts(pairs)
+    return frozenset(f for f, n in seen.items() if f and n >= min_seen and edited[f] < max_edit_rate * n)
+
+
 def build_variant_lexicon(pairs: list[Pair], min_edit_rate: float = 0.0) -> dict[str, Counter[str]]:
     """Từ chuẩn → các cách viết nhiễu đã gặp (đếm số lần), CHỈ từ các cặp được truyền vào (hãy truyền train).
 
@@ -225,12 +244,7 @@ def build_variant_lexicon(pairs: list[Pair], min_edit_rate: float = 0.0) -> dict
         lexicon.setdefault(cg, Counter())[co] += 1
     if min_edit_rate <= 0:
         return lexicon
-    seen, edited = Counter(), Counter()
-    for pair in pairs:
-        for o, g in zip(tokenize(pair.original), token_outputs(pair.original, pair.normalized)):
-            core = split_core(o)[1].lower()
-            seen[core] += 1
-            edited[core] += split_core(g)[1].lower() != core
+    seen, edited = _form_counts(pairs)
     filtered = {}
     for gold, variants in lexicon.items():
         kept = Counter({v: n for v, n in variants.items() if edited[v] >= min_edit_rate * seen[v]})
@@ -277,6 +291,12 @@ class NoiseConfig:
     min_matches: int = 3  # luật khớp ít hơn số cặp sửa thật này trong train thì bị loại
     p_second_rule: float = 0.25  # xác suất áp thêm luật thứ hai, khác vị trí ("rồi" → "gồi" → "gòi")
     lexicon_min_edit_rate: float = 0.3  # xem build_variant_lexicon; 0.3 giữ 97% lượt dùng, 0.5 loại nhầm "dậy→vậy"
+    # v2 (mặc định TẮT → dữ liệu giống hệt bản đầu): xem kept_forms; 0.3 = cùng ngưỡng với bộ lọc từ điển
+    collision_max_edit_rate: float = 0.0
+    collision_min_seen: int = 3
+    # None: mỗi token đủ điều kiện bị làm nhiễu với xác suất p_token (bản đầu, mật độ lỗi ~31% so với 16% của câu thật).
+    # Số k: bỏ p_token, làm nhiễu đúng k token ngẫu nhiên mỗi câu (k=1 → mật độ ~24%)
+    max_noisy_tokens: int | None = None
 
     def with_kinds(self, kinds) -> NoiseConfig:
         """Chỉ giữ các loại nhiễu có tên trong `kinds` (trọng số các loại khác = 0)."""
@@ -351,7 +371,9 @@ def _eligible(token: str, gold: str) -> bool:
     return bool(core) and split_syllable(core) is not None
 
 
-def _noisify(pair: Pair, config: NoiseConfig, lexicon, weights, rng: random.Random) -> tuple[Pair | None, Counter]:
+def _noisify(pair: Pair, config: NoiseConfig, lexicon, weights, rng: random.Random,
+             blocked: frozenset[str] = frozenset()) -> tuple[Pair | None, Counter]:
+    """Trả (cặp tổng hợp hoặc None, số token bị đổi theo loại nhiễu + "blocked": số biến dạng bị chặn vì ra từ thật)."""
     tokens = tokenize(pair.original)
     golds = token_outputs(pair.original, pair.normalized)
     eligible = [i for i, (t, g) in enumerate(zip(tokens, golds)) if _eligible(t, g)]
@@ -361,6 +383,7 @@ def _noisify(pair: Pair, config: NoiseConfig, lexicon, weights, rng: random.Rand
         return None, used
 
     def try_deform(i: int, every_kind: bool = False) -> bool:
+        nonlocal rejected
         if every_kind:  # thử lần lượt MỌI loại, thứ tự ngẫu nhiên theo trọng số → chắc chắn đổi được nếu có loại áp được
             left, order = list(kinds), []
             while left:
@@ -370,32 +393,47 @@ def _noisify(pair: Pair, config: NoiseConfig, lexicon, weights, rng: random.Rand
             order = rng.choices(kinds, weights=[config.kind_weights[k] for k in kinds], k=MAX_TRIES)
         for kind in order:
             new = deform_token(tokens[i], kind, lexicon, weights, rng, config.p_second_rule)
-            if new is not None:
-                tokens[i] = new
-                used[kind] += 1
-                return True
+            if new is None:
+                continue
+            # chặn biến dạng ra một từ thật train để nguyên; "split" có dấu cách thì model học GỘP, không phải va chạm
+            if blocked and " " not in new and split_core(new)[1].lower() in blocked:
+                rejected += 1
+                continue
+            tokens[i] = new
+            used[kind] += 1
+            return True
         return False
 
-    for i in eligible:
-        if rng.random() < config.p_token:
-            try_deform(i)
-    if not used:  # câu nào cũng phải có ít nhất một chỗ nhiễu mới, không thì chỉ là bản sao câu train
+    rejected = 0
+    if config.max_noisy_tokens is None:
+        for i in eligible:
+            if rng.random() < config.p_token:
+                try_deform(i)
+        want = 0 if used else 1  # câu nào cũng phải có ít nhất một chỗ nhiễu mới, không thì chỉ là bản sao câu train
+    else:
+        want = config.max_noisy_tokens
+    if want:  # chỉ xáo khi cần: giữ nguyên chuỗi số ngẫu nhiên của bản đầu → dữ liệu mặc định không đổi
         order = eligible[:]
         rng.shuffle(order)
+        done = 0
         for i in order:
             if try_deform(i, every_kind=True):
-                break
-    if not used:
+                done += 1
+                if done == want:
+                    break
+    if rejected:
+        used["blocked"] += rejected
+    if not any(used[k] for k in KINDS):
         return None, used
     # normalized giữ NGUYÊN của câu train: đáp án luôn đúng, kể cả khi "split" làm đổi số token
     return Pair(" ".join(tokens), pair.normalized), used
 
 
 def noisify_pair(pair: Pair, config: NoiseConfig, lexicon, weights: dict[str, float],
-                 rng: random.Random) -> Pair | None:
+                 rng: random.Random, blocked: frozenset[str] = frozenset()) -> Pair | None:
     """Một cặp tổng hợp: original bị làm nhiễu thêm ở các token gold giữ nguyên, normalized không đổi.
-    None nếu câu không có token nào làm nhiễu được."""
-    return _noisify(pair, config, lexicon, weights, rng)[0]
+    None nếu câu không có token nào làm nhiễu được. `blocked`: các cách viết không được tạo ra (xem kept_forms)."""
+    return _noisify(pair, config, lexicon, weights, rng, blocked)[0]
 
 
 def generate(pairs: list[Pair], config: NoiseConfig, seed: int) -> tuple[list[Pair], dict[str, int]]:
@@ -403,10 +441,12 @@ def generate(pairs: list[Pair], config: NoiseConfig, seed: int) -> tuple[list[Pa
     cũng dựng từ chính `pairs`. Trả (các cặp, thống kê: số token bị đổi theo loại, số cặp, số câu bị bỏ)."""
     lexicon = build_variant_lexicon(pairs, config.lexicon_min_edit_rate)
     weights = rule_weights(rule_coverage(pairs), config.min_matches)
+    blocked = (kept_forms(pairs, config.collision_max_edit_rate, config.collision_min_seen)
+               if config.collision_max_edit_rate > 0 else frozenset())
     rng = random.Random(seed)
-    out, stats = [], Counter({k: 0 for k in KINDS})
+    out, stats = [], Counter({k: 0 for k in (*KINDS, "blocked")})
     for pair in pairs:
-        new, used = _noisify(pair, config, lexicon, weights, rng)
+        new, used = _noisify(pair, config, lexicon, weights, rng, blocked)
         if new is not None:
             out.append(new)
             stats.update(used)

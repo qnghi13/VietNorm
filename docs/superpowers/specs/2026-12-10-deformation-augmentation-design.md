@@ -175,3 +175,17 @@ Tên run giữ đuôi `_s<seed>` để `summary` gộp nhóm đúng.
 - **So sánh:** cùng seed và cùng số bước. Với 1048 bước × 16 = 16 768 mẫu, mỗi câu (thật hoặc tổng hợp) được thấy khoảng 1 lần, thay vì 2 lần như baseline. Nếu ERR giảm, một nguyên nhân có thể là câu thật được thấy ít lần hơn. Khi đó mới thử thêm bước (2096) để tách hai yếu tố.
 - **Nếu ERR tăng có ý nghĩa:** chạy seed 43/44 cho cấu hình đó. Sau đó áp cùng công thức lên Gemma-4-E4B. Test chỉ chạy một lần cho cấu hình cuối.
 - Seed s43/s44 của E2B (đang chạy) cho biết dao động giữa các seed, khoảng ±0.004 ở Qwen2.5-7B. Chênh lệch nhỏ hơn mức đó thì coi như không có tác dụng.
+
+## Lần 1: kết quả và bản v2 (2026-12-11)
+
+**Kết quả lần 1** (dev, s42, 1048 bước): `aug` 0.7851, `augrule` 0.7865, baseline 0.7860. Không khác biệt (bootstrap ghép cặp, CI chứa 0). Dữ liệu có tác dụng đúng hướng ở phía recall: recall 0.828 → 0.844/0.847, lỗi ở token lạ 99 → 84/87, câu `bien_dang` gán nhãn tay 38 → 47/44 trên 68 token. Nhưng precision giảm 0.851 → 0.840, sửa quá tay tăng 90 → 125/129. `augrule` (không có từ điển) cũng sửa quá tay như `aug`, nên nguyên nhân không nằm ở từ điển. Đo ra hai nguyên nhân:
+
+1. **Va chạm với từ thật:** 16,6% token nhiễu thêm vào là một cách viết mà train gặp ≥3 lần và sửa dưới 30% (`thì→thi`: "thi" được giữ 91/92 lần; `còn→con`: 516/520). Dữ liệu tổng hợp dạy sửa những từ mà dữ liệu thật giữ nguyên.
+2. **Mật độ lỗi:** câu tổng hợp có 30,7% token cần sửa, so với 16,1% ở câu thật, vì nhiễu cộng lên lỗi sẵn có. Khoảng 25 lần sửa quá tay mới rơi vào những từ mà dữ liệu tổng hợp chưa từng biến dạng, nghĩa là model nói chung sửa mạnh tay hơn.
+
+**Bản v2.** Thêm hai tham số vào `NoiseConfig`. Mặc định cả hai đều tắt, nên dữ liệu lần 1 sinh lại vẫn giống từng byte.
+
+- `collision_max_edit_rate` (v2a: 0.3, cùng ngưỡng với bộ lọc từ điển) và `collision_min_seen` (3). `kept_forms(train)` trả tập cách viết như trên. Biến dạng nào ra một cách viết trong tập này thì bị bỏ, và thử loại nhiễu hoặc lượt khác. Riêng `split` có dấu cách thì không kiểm, vì model học gộp lại chứ không học sửa một từ thật. Thống kê ghi số lần chặn ở khóa `blocked`. Va chạm còn 0%.
+- `max_noisy_tokens` (v2b: 1): bỏ xác suất `p_token`, làm nhiễu đúng k token mỗi câu. Mật độ lỗi còn 24,5%. Cái giá: số token nhiễu giảm từ khoảng 14 nghìn xuống 8 352, nên phần recall tăng có thể nhỏ hơn.
+
+Hai run `gemma4-e2b_aug2a_r16_s42` và `gemma4-e2b_aug2b_r16_s42` chạy bằng `notebooks/kaggle_augment.ipynb`, so với cả baseline lẫn `aug`. Mục tiêu: recall tăng như lần 1 trong khi sửa quá tay quay về gần 90. Nếu cả hai vẫn không tăng ERR, dừng hướng augmentation và chốt E2B r16 thường.

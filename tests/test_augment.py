@@ -263,3 +263,67 @@ def test_generate_uses_lexicon_filter():
     config = NoiseConfig(p_token=1.0, kind_weights={k: float(k == "lexicon") for k in KINDS})
     out, stats = generate(pairs, config, seed=0)
     assert stats["lexicon"] == 0  # "là" bị loại khỏi biến thể của "thì" → không còn gì để thay
+
+
+# ---------------------------------------------------------------- v2: chặn va chạm từ thật, giới hạn số token nhiễu
+
+from vlnorm.augment import kept_forms  # noqa: E402
+
+# "thi" (thi cử) được gold giữ nguyên 9/10 lần → là từ thật, không phải kiểu viết nhiễu của "thì"
+THI_PAIRS = [Pair("đi thi", "đi thi")] * 9 + [Pair("thi thôi", "thì thôi")] + [Pair("k biết", "không biết")] * 3
+
+
+def test_kept_forms():
+    kept = kept_forms(THI_PAIRS + [Pair("con mèo", "con mèo")] * 2, max_edit_rate=0.3, min_seen=3)
+    assert "thi" in kept and "đi" in kept
+    assert "k" not in kept and "biết" in kept  # train sửa "k" cả 3/3 lần
+    assert "con" not in kept and "mèo" not in kept  # gặp dưới min_seen lần → chưa đủ bằng chứng
+
+
+def _cores(text):
+    from vlnorm.augment import split_core
+
+    return [split_core(t)[1].lower() for t in text.split()]
+
+
+def test_noisify_never_produces_blocked_form():
+    pair = Pair("thì thôi về", "thì thôi về")
+    config = NoiseConfig(p_token=1.0, kind_weights={k: float(k == "tone") for k in KINDS})
+    free = {noisify_pair(pair, config, {}, ALL_RULES, random.Random(s)).original for s in range(60)}
+    assert any("thi" in _cores(o) for o in free)  # không chặn thì "thì" → "thi" có xảy ra (test có ý nghĩa)
+    for s in range(60):
+        out = noisify_pair(pair, config, {}, ALL_RULES, random.Random(s), blocked=frozenset({"thi"}))
+        assert out is None or "thi" not in _cores(out.original)
+
+
+def test_noisify_max_noisy_tokens_one():
+    pair = Pair("hôm nay trời đẹp quá đi chơi thôi", "hôm nay trời đẹp quá đi chơi thôi")
+    config = NoiseConfig(p_token=1.0, max_noisy_tokens=1).with_kinds(["rule"])
+    for s in range(20):
+        out = noisify_pair(pair, config, {}, ALL_RULES, random.Random(s))
+        assert sum(a != b for a, b in zip(out.original.split(), pair.original.split())) == 1
+
+
+def test_generate_collision_filter():
+    pairs = THI_PAIRS * 3 + [Pair("thì thôi về", "thì thôi về")] * 20
+    config = NoiseConfig(p_token=1.0, kind_weights={k: float(k == "tone") for k in KINDS}, collision_max_edit_rate=0.3)
+    kept = kept_forms(pairs, 0.3, config.collision_min_seen)
+    out, stats = generate(pairs, config, seed=0)
+    assert stats["blocked"] > 0
+    clean = [p for p in out if p.normalized == "thì thôi về"]  # bỏ các cặp có lỗi thật sẵn (thi→thì, k→không)
+    noisy = [c for p in clean for c, o in zip(_cores(p.original), _cores(p.normalized)) if c != o]
+    assert noisy and not set(noisy) & kept
+
+
+@pytest.mark.data
+def test_make_synthetic_cli_v2b(tmp_path):
+    import json
+
+    from vlnorm.make_synthetic import main
+
+    out = tmp_path / "v2b.jsonl"
+    main(["--seed", "42", "--out", str(out), "--collision_max_edit_rate", "0.3", "--max_noisy_tokens", "1"])
+    stats = json.loads((tmp_path / "v2b.stats.json").read_text(encoding="utf-8"))
+    assert stats["collision_max_edit_rate"] == 0.3 and stats["max_noisy_tokens"] == 1
+    assert stats["pairs"] >= 8000 and sum(stats[k] for k in KINDS) == stats["pairs"]  # đúng 1 token nhiễu mỗi cặp
+    assert stats["blocked"] > 0
