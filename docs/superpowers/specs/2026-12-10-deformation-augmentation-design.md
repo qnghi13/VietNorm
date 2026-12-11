@@ -189,3 +189,14 @@ Tên run giữ đuôi `_s<seed>` để `summary` gộp nhóm đúng.
 - `max_noisy_tokens` (v2b: 1): bỏ xác suất `p_token`, làm nhiễu đúng k token mỗi câu. Mật độ lỗi còn 24,5%. Cái giá: số token nhiễu giảm từ khoảng 14 nghìn xuống 8 352, nên phần recall tăng có thể nhỏ hơn.
 
 Hai run `gemma4-e2b_aug2a_r16_s42` và `gemma4-e2b_aug2b_r16_s42` chạy bằng `notebooks/kaggle_augment.ipynb`, so với cả baseline lẫn `aug`. Mục tiêu: recall tăng như lần 1 trong khi sửa quá tay quay về gần 90. Nếu cả hai vẫn không tăng ERR, dừng hướng augmentation và chốt E2B r16 thường.
+
+**Kết quả v2 (seed 42):**
+
+| | ERR | ΔERR so với baseline (CI 95%) | P | R | Sửa quá tay (baseline 90) |
+|---|---|---|---|---|---|
+| v2a | 0.7954 | +0.009 [−0.006, +0.026] | 0.850 | 0.843 | 101 |
+| v2b | 0.7935 | +0.008 | 0.858 | 0.842 | 104 |
+
+Chặn va chạm có tác dụng: số lần sửa quá tay mới rơi vào từ thật giảm từ 25 xuống 12. Giảm mật độ không thêm gì (v2a so với v2b: +0.002, CI chứa 0).
+
+**Bước tiếp:** chạy v2a ở seed 43/44 (`gemma4-e2b_aug2a_r16_s43/s44`, cùng `v2a_s42.jsonl`). Quy tắc quyết định, đặt trước khi có kết quả: chọn v2a nếu trung bình 3 seed lớn hơn trung bình baseline (0.7903) **và** v2a thắng baseline cùng seed ở cả 3 seed. Nếu không, chốt E2B r16 thường.
