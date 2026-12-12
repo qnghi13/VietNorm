@@ -1,0 +1,16 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "adapter": "/kaggle/input/datasets/quangnghpq/vlnorm-adapters-gemma/adapters_seeds/outputs/gemma4-e4b_r16_s43/adapter",
+  "split": "test",
+  "few_shot": 0,
+  "shot_seed": 0,
+  "output_format": "sentence",
+  "load_in_4bit": true,
+  "batch_size": 16,
+  "max_eval": null,
+  "out": "results/gemma4-e4b_r16_s43",
+  "infer_seconds": 355.1,
+  "seconds_per_sentence": 0.34,
+  "peak_vram_gb": 10.01,
+  "n_regenerated": 0
+}
