@@ -97,3 +97,27 @@ def test_chat_generate_keeps_empty_output_of_single_sentence_batch():
 
     outputs, regenerated = chat_generate(FakeModel(), None, [[]] * 2, ["a", "b"], batch_size=1, generate=fake_generate)
     assert outputs == ["", ""] and regenerated == 0 and len(calls) == 2  # batch 1 không có pad → không sinh lại
+
+
+def test_max_new_tokens_sentence_unchanged_edits_larger():
+    # sentence giữ đúng ngân sách cũ (kết quả cũ không đổi); edits cần nhiều hơn: "k → không | bt → biết"
+    # dài hơn cả câu gốc lẫn câu chuẩn khi gần như token nào cũng phải sửa.
+    from vlnorm.infer_llm import max_new_tokens
+
+    assert max_new_tokens(10, "sentence") == 36
+    assert max_new_tokens(10, "edits") > max_new_tokens(10, "sentence")
+
+
+@pytest.mark.data
+def test_edits_budget_fits_every_gold_answer():
+    # Đếm token bằng tokenizer Qwen2.5 (cần có trong HF cache): gold dạng edits + eos phải nằm trong ngân sách.
+    from vlnorm.data import load_split
+    from vlnorm.hf_utils import load_tokenizer
+    from vlnorm.infer_llm import max_new_tokens
+    from vlnorm.prompts import format_edits
+
+    tok = load_tokenizer("Qwen/Qwen2.5-1.5B-Instruct")
+    n_tok = lambda s: len(tok(s, add_special_tokens=False).input_ids)
+    for split in ("train", "dev"):
+        for p in load_split(split):
+            assert n_tok(format_edits(p.original, p.normalized)) + 1 <= max_new_tokens(n_tok(p.original), "edits")

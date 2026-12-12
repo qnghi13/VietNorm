@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import random
 import time
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -48,18 +49,27 @@ def stop_token_ids(model, tokenizer) -> list[int]:
     return sorted({*ids, tokenizer.eos_token_id})
 
 
-def generate_batch(model, tokenizer, conversations: list[list[dict]], originals: list[str]) -> list[str]:
+def max_new_tokens(longest: int, output_format: str) -> int:
+    """Số token tối đa được sinh, theo số subword của câu gốc dài nhất trong batch.
+    sentence: output thường dài ≈ input → cho dư gấp đôi (ngân sách của mọi run cũ, giữ nguyên).
+    edits: câu gần như token nào cũng sửa thì "k → không | bt → biết" dài hơn cả câu chuẩn → gấp ba
+    (gấp đôi cắt cụt 2 câu train và 1 câu dev). Sinh dừng ở token kết thúc, nên ngân sách lớn không làm chậm."""
+    return (3 if output_format == "edits" else 2) * longest + 16
+
+
+def generate_batch(
+    model, tokenizer, conversations: list[list[dict]], originals: list[str], output_format: str = "sentence"
+) -> list[str]:
     """Sinh một batch (greedy). Các prompt ngắn hơn được pad bên trái."""
     prompts = [
         tokenizer.apply_chat_template(conv, tokenize=False, add_generation_prompt=True, **CHAT_TEMPLATE_KWARGS)
         for conv in conversations
     ]
     enc = tokenizer(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
-    # Output thường dài ≈ input; cho dư gấp đôi số subword của câu gốc dài nhất trong batch.
     longest = max(len(tokenizer(o, add_special_tokens=False).input_ids) for o in originals)
     gen = model.generate(
         **enc,
-        max_new_tokens=2 * longest + 16,
+        max_new_tokens=max_new_tokens(longest, output_format),
         pad_token_id=tokenizer.pad_token_id,
         eos_token_id=stop_token_ids(model, tokenizer),
         **GREEDY_KWARGS,  # greedy, không repetition_penalty (xem hf_utils)
@@ -140,7 +150,10 @@ def main(argv: list[str] | None = None) -> None:
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    raws, regenerated = chat_generate(model, tokenizer, conversations, [p.original for p in pairs], args.batch_size)
+    generate = partial(generate_batch, output_format=args.output_format)
+    raws, regenerated = chat_generate(
+        model, tokenizer, conversations, [p.original for p in pairs], args.batch_size, generate=generate
+    )
     seconds = time.time() - t0
 
     preds = [postprocess(p.original, raw, args.output_format) for p, raw in zip(pairs, raws)]
