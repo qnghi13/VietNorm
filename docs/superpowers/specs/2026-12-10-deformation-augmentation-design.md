@@ -200,3 +200,18 @@ Hai run `gemma4-e2b_aug2a_r16_s42` và `gemma4-e2b_aug2b_r16_s42` chạy bằng 
 Chặn va chạm có tác dụng: số lần sửa quá tay mới rơi vào từ thật giảm từ 25 xuống 12. Giảm mật độ không thêm gì (v2a so với v2b: +0.002, CI chứa 0).
 
 **Bước tiếp:** chạy v2a ở seed 43/44 (`gemma4-e2b_aug2a_r16_s43/s44`, cùng `v2a_s42.jsonl`). Quy tắc quyết định, đặt trước khi có kết quả: chọn v2a nếu trung bình 3 seed lớn hơn trung bình baseline (0.7903) **và** v2a thắng baseline cùng seed ở cả 3 seed. Nếu không, chốt E2B r16 thường.
+
+## Kết luận (2026-12-12): không dùng augmentation
+
+v2a ở 3 seed có ERR 0.7915 ± 0.0035, baseline 0.7903 ± 0.0094 (Δ +0.0012). v2a thắng ở s42 và s43, thua ở s44 (−0.012). Theo quy tắc đặt trước, **không chọn**; cấu hình cuối của E2B là r16 thường.
+
+Tác dụng thật, lặp lại ở cả 3 seed, nhưng bù trừ nhau:
+
+| | Baseline (3 seed) | v2a (3 seed) |
+|---|---|---|
+| Recall | 0.828–0.842 | 0.843 ở cả 3 seed |
+| Lỗi ở token lạ | 92–99 | 82–84 |
+| Precision | 0.850–0.864 | 0.842–0.850 |
+| Sửa quá tay | 87–98 | 101–116 |
+
+v2a cũng ít dao động giữa các seed hơn. Mức tăng `bien_dang` 38 → 47 ở s42 là do baseline s42 thấp (s43/s44 đạt 46–47/68), không phải nhờ augmentation.
