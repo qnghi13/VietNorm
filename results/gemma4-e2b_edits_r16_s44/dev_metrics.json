@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.964981684981685,
+  "lai_accuracy": 0.8435164835164836,
+  "err": 0.7762172284644197,
+  "precision": 0.8414750957854407,
+  "recall": 0.822565543071161,
+  "n_tokens": 13650,
+  "err_ci": [
+    0.7543780871127079,
+    0.7964601769911506
+  ],
+  "split": "dev",
+  "pred_file": "results/gemma4-e2b_edits_r16_s44/dev.jsonl"
+}
