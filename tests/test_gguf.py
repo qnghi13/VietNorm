@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from vlnorm.gguf import (
@@ -8,6 +10,7 @@ from vlnorm.gguf import (
     n_predict,
     parse_completion,
     prompt_ids,
+    server_cmd,
 )
 from vlnorm.infer_llm import build_conversation
 from vlnorm.prompts import CHAT_TEMPLATE_KWARGS
@@ -102,3 +105,12 @@ def test_decide_close_err_faster_wins():
 def test_decide_none_eligible():
     r = decide([cand("A", "Q4_K_M", 0.78, 0.786, 3.5), cand("B", "Q8_0", 0.73, 0.734, 3.5)])
     assert r["choice"] is None and r["eligible"] == []
+
+
+def test_server_cmd():
+    cmd = server_cmd(Path("/b/llama-server"), Path("m.gguf"), 2, 0, 8081)
+    assert cmd == [
+        "/b/llama-server", "-m", "m.gguf", "-c", "2048", "-np", "1", "-t", "2", "-tb", "2", "-ngl", "0",
+        "-cram", "0",  # tắt cache prompt trong RAM (mặc định 8 GiB): không tái dùng prompt, không làm phình RSS
+        "--host", "127.0.0.1", "--port", "8081",
+    ]

@@ -13,12 +13,27 @@ Hai điều quyết định kết quả có so được với hàng HF hay khôn
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
 import math
+import os
+import shutil
 import statistics
-from dataclasses import dataclass
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
+from vlnorm.data import load_split
+from vlnorm.evaluate import evaluate_file
+from vlnorm.hf_utils import load_tokenizer
 from vlnorm.infer_llm import build_conversation, max_new_tokens
-from vlnorm.prompts import CHAT_TEMPLATE_KWARGS
+from vlnorm.io_utils import save_json, write_preds
+from vlnorm.prompts import CHAT_TEMPLATE_KWARGS, postprocess
 
 GREEDY_PAYLOAD = {
     "temperature": 0,
@@ -46,14 +61,17 @@ class Completion:
     wall_s: float  # thời gian người dùng chờ (đo phía client, gồm cả HTTP)
 
 
-def prompt_ids(tokenizer, original: str, output_format: str) -> list[int]:
-    """Token id của prompt zero-shot, dựng y như infer_llm.generate_batch (chat template rồi tokenize không thêm
-    token đặc biệt, vì template đã có sẵn)."""
-    text = tokenizer.apply_chat_template(
+def prompt_text(tokenizer, original: str, output_format: str) -> str:
+    """Chuỗi prompt zero-shot sau chat template, y như infer_llm.generate_batch."""
+    return tokenizer.apply_chat_template(
         build_conversation(original, [], output_format), tokenize=False, add_generation_prompt=True,
         **CHAT_TEMPLATE_KWARGS,
     )
-    return tokenizer(text, add_special_tokens=False).input_ids
+
+
+def prompt_ids(tokenizer, original: str, output_format: str) -> list[int]:
+    """Token id của prompt: tokenize không thêm token đặc biệt, vì template đã có sẵn (vd `<bos>` của Gemma)."""
+    return tokenizer(prompt_text(tokenizer, original, output_format), add_special_tokens=False).input_ids
 
 
 def n_predict(tokenizer, original: str, output_format: str) -> int:
@@ -117,3 +135,227 @@ def decide(cands: list[dict], max_drop: float = 0.010, max_median_s: float = 3.0
         " cái nhanh hơn"
     )
     return {"eligible": eligible, "per_model": per_model, "choice": choice, "rule": rule}
+
+
+def server_cmd(binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: int, ctx: int = 2048) -> list[str]:
+    """Lệnh chạy llama-server: một slot (một người dùng), context 2048 (prompt dài nhất dev ~230 token + ngân sách
+    sinh), tắt cache prompt trong RAM (`-cram 0`; mặc định 8 GiB, làm phình RSS đo được)."""
+    return [
+        str(binary), "-m", str(gguf), "-c", str(ctx), "-np", "1", "-t", str(threads), "-tb", str(threads),
+        "-ngl", str(n_gpu_layers), "-cram", "0", "--host", "127.0.0.1", "--port", str(port),
+    ]
+
+
+class LlamaServer:
+    """Chạy llama-server trong tiến trình con và gọi qua HTTP. Dùng: `with LlamaServer(...) as srv: srv.complete(...)`."""
+
+    def __init__(self, binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: int,
+                 env: dict | None = None, log: Path | None = None, timeout_s: float = 600):
+        self.cmd = server_cmd(binary, gguf, threads, n_gpu_layers, port)
+        self.url = f"http://127.0.0.1:{port}"
+        self.env = {**os.environ, **(env or {})}
+        self.log = Path(log) if log else Path(tempfile.mkstemp(suffix=".log", prefix="llama-server-")[1])
+        self.timeout_s = timeout_s
+        self.proc: subprocess.Popen | None = None
+        self.load_s = 0.0
+
+    def __enter__(self) -> "LlamaServer":
+        self.log.parent.mkdir(parents=True, exist_ok=True)
+        t0 = time.perf_counter()
+        with open(self.log, "w") as f:
+            self.proc = subprocess.Popen(self.cmd, stdout=f, stderr=subprocess.STDOUT, env=self.env)
+        while True:
+            if self.proc.poll() is not None:
+                raise RuntimeError(f"llama-server thoát (code {self.proc.returncode}):\n{self._log_tail()}")
+            try:
+                with urllib.request.urlopen(self.url + "/health", timeout=5) as r:
+                    if r.status == 200:
+                        break
+            except (urllib.error.URLError, ConnectionError, TimeoutError):
+                pass  # đang nạp model (503) hoặc chưa mở cổng
+            if time.perf_counter() - t0 > self.timeout_s:
+                self.__exit__(None, None, None)
+                raise TimeoutError(f"llama-server chưa sẵn sàng sau {self.timeout_s}s:\n{self._log_tail()}")
+            time.sleep(0.5)
+        self.load_s = time.perf_counter() - t0
+        return self
+
+    def __exit__(self, *exc) -> None:
+        if self.proc is not None and self.proc.poll() is None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait()
+
+    def _log_tail(self, n: int = 40) -> str:
+        return "\n".join(self.log.read_text(errors="replace").splitlines()[-n:])
+
+    def _post(self, path: str, body: dict) -> dict:
+        req = urllib.request.Request(self.url + path, data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.loads(r.read())
+
+    def complete(self, ids: list[int], n_predict: int) -> Completion:
+        t = time.perf_counter()
+        resp = self._post("/completion", completion_payload(ids, n_predict))
+        return parse_completion(resp, time.perf_counter() - t)
+
+    def tokenize(self, text: str) -> list[int]:
+        return self._post("/tokenize", {"content": text, "add_special": False, "parse_special": True})["tokens"]
+
+    def peak_rss_mb(self) -> float:
+        """RAM tối đa tiến trình server đã dùng (VmHWM, Linux)."""
+        for line in Path(f"/proc/{self.proc.pid}/status").read_text().splitlines():
+            if line.startswith("VmHWM:"):
+                return int(line.split()[1]) / 1024
+        return float("nan")
+
+
+def merge_adapter(base: str, adapter: Path, out: Path) -> None:
+    """Gộp LoRA vào base (bf16, CPU) rồi lưu checkpoint HF đầy đủ cho convert_hf_to_gguf.py.
+    Chép thêm mọi file không phải trọng số của base còn thiếu (template, processor config của Gemma 4...)."""
+    import torch
+    from huggingface_hub import snapshot_download
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM
+
+    model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16)  # CPU: gộp không cần GPU
+    model = PeftModel.from_pretrained(model, str(adapter)).merge_and_unload()  # W ← W + (alpha/r)·B·A
+    out = Path(out)
+    model.save_pretrained(out)
+    load_tokenizer(base).save_pretrained(out)
+    snap = Path(snapshot_download(base, allow_patterns=["*.json", "*.jinja", "*.model", "*.txt"]))
+    for f in snap.iterdir():
+        if f.is_file() and not (out / f.name).exists() and not f.name.endswith(".index.json"):
+            shutil.copy(f, out / f.name)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _score(args) -> None:
+    tok = load_tokenizer(args.base)
+    pairs = load_split(args.split)[: args.max_eval]
+    # log server để ở file tạm (không lẫn vào results/); khi server lỗi, đuôi log nằm trong thông báo lỗi
+    with LlamaServer(args.server_bin, args.gguf, args.threads, args.n_gpu_layers, args.port) as srv:
+        # Từ điển của GGUF phải khớp tokenizer HF: ta gửi id HF, nên lệch id là model nhận prompt khác.
+        mismatch = sum(
+            srv.tokenize(prompt_text(tok, p.original, args.format)) != prompt_ids(tok, p.original, args.format)
+            for p in pairs[:20]
+        )
+        t0 = time.time()
+        comps = [srv.complete(prompt_ids(tok, p.original, args.format), n_predict(tok, p.original, args.format))
+                 for p in pairs]
+        seconds = time.time() - t0
+    raws = [c.text for c in comps]
+    preds = [postprocess(p.original, raw, args.format) for p, raw in zip(pairs, raws)]
+    write_preds(args.out / f"{args.split}.jsonl", preds, raws=raws)
+    save_json(args.out / "config.json", {
+        **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "func"},
+        "gguf_sha256": sha256(args.gguf),
+        "gguf_mb": round(args.gguf.stat().st_size / 2**20, 1),
+        "llama_cpp": args.llama_tag,
+        "seconds_per_sentence": round(seconds / max(len(pairs), 1), 3),
+        "n_hit_limit": sum(c.stop_type == "limit" for c in comps),
+        "n_marker_leak": sum(any(m in c.text for m in MARKERS) for c in comps),
+        "n_empty": sum(not c.text for c in comps),
+        "tokenize_mismatch": mismatch,
+    })
+    if args.max_eval is None:
+        metrics = evaluate_file(args.split, args.out / f"{args.split}.jsonl")
+        save_json(args.out / f"{args.split}_metrics.json", metrics)
+        print(f"{args.split}: ERR={metrics['err']:.4f} P={metrics['precision']:.4f} R={metrics['recall']:.4f}")
+
+
+def _cpu_name() -> str:
+    for line in Path("/proc/cpuinfo").read_text().splitlines():
+        if line.startswith("model name"):
+            return line.split(":", 1)[1].strip()
+    return ""
+
+
+def _bench(args) -> None:
+    tok = load_tokenizer(args.base)
+    dev = load_split("dev")
+    ids = json.loads(Path(args.ids_from).read_text())["ids"]
+    # CPU thật: binary build không CUDA + ẩn GPU (bản CUDA với -ngl 0 vẫn có thể đẩy prompt lớn lên GPU).
+    with LlamaServer(args.server_bin, args.gguf, args.threads, 0, args.port, env={"CUDA_VISIBLE_DEVICES": ""}) as srv:
+        def run(i: int) -> Completion:
+            o = dev[i].original
+            return srv.complete(prompt_ids(tok, o, args.format), n_predict(tok, o, args.format))
+
+        for i in ids[: args.warmup]:
+            run(i)  # khởi động: không tính
+        comps = [run(i) for i in ids]
+        rss = srv.peak_rss_mb()
+    per = [{"id": i, **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type")}} for i, c in zip(ids, comps)]
+    save_json(Path(args.out), {
+        "gguf": str(args.gguf),
+        "gguf_mb": round(args.gguf.stat().st_size / 2**20, 1),
+        "format": args.format,
+        "threads": args.threads,
+        "cpu": _cpu_name(),
+        "llama_cpp": args.llama_tag,
+        "warmup": args.warmup,
+        "load_s": round(srv.load_s, 2),
+        "peak_rss_mb": round(rss, 1),
+        **latency_summary(comps),
+        "per_sentence": per,
+    })
+    s = latency_summary(comps)
+    print(f"{args.gguf.name}: median {s['median_s']:.2f}s p90 {s['p90_s']:.2f}s TTFT {s['median_ttft_s']:.2f}s"
+          f" decode {s['decode_tok_s']:.1f} tok/s RSS {rss:.0f} MB")
+
+
+def _merge(args) -> None:
+    merge_adapter(args.base, args.adapter, args.out)
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    m = sub.add_parser("merge", help="gộp adapter LoRA vào base → checkpoint HF")
+    m.add_argument("--base", required=True)
+    m.add_argument("--adapter", type=Path, required=True)
+    m.add_argument("--out", type=Path, required=True)
+    m.set_defaults(func=_merge)
+
+    for name, func, help_ in (("score", _score, "sinh + chấm một split"), ("bench", _bench, "đo độ trễ CPU")):
+        p = sub.add_parser(name, help=help_)
+        p.add_argument("--gguf", type=Path, required=True)
+        p.add_argument("--base", required=True, help="model HF gốc (lấy tokenizer + chat template)")
+        p.add_argument("--format", choices=("sentence", "edits"), required=True)
+        p.add_argument("--server_bin", type=Path, required=True)
+        p.add_argument("--port", type=int, default=8080)
+        p.add_argument("--llama_tag", default="")
+        p.set_defaults(func=func)
+        if name == "score":
+            p.add_argument("--split", default="dev")
+            p.add_argument("--out", type=Path, required=True)
+            p.add_argument("--n_gpu_layers", type=int, default=99)
+            p.add_argument("--threads", type=int, default=os.cpu_count())
+            p.add_argument("--max_eval", type=int, default=None)
+        else:
+            p.add_argument("--threads", type=int, default=2)
+            p.add_argument("--ids_from", type=Path, default=Path("results/edits_benchmark/latency_t4.json"))
+            p.add_argument("--warmup", type=int, default=3)
+            p.add_argument("--out", type=Path, required=True, help="file JSON kết quả")
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
