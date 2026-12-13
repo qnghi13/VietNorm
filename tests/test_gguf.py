@@ -1,6 +1,14 @@
 import pytest
 
-from vlnorm.gguf import Completion, completion_payload, n_predict, parse_completion, prompt_ids
+from vlnorm.gguf import (
+    Completion,
+    completion_payload,
+    decide,
+    latency_summary,
+    n_predict,
+    parse_completion,
+    prompt_ids,
+)
 from vlnorm.infer_llm import build_conversation
 from vlnorm.prompts import CHAT_TEMPLATE_KWARGS
 
@@ -46,3 +54,51 @@ def test_parse_completion():
         "timings": {"prompt_n": 80, "prompt_ms": 400.0, "predicted_n": 10, "predicted_ms": 1000.0},
     }
     assert parse_completion(resp, wall_s=1.5) == Completion("vậy anh", "eos", 80, 400.0, 10, 1000.0, 1.5)
+
+
+def test_latency_summary():
+    comps = [Completion("x", "eos", 100, 500.0, 10, 1000.0, float(w)) for w in range(1, 11)]
+    s = latency_summary(comps)
+    assert s["n"] == 10
+    assert s["median_s"] == 5.5
+    assert s["p90_s"] == 9  # nearest-rank: phần tử thứ ceil(0.9·10) = 9
+    assert s["median_ttft_s"] == pytest.approx(0.6)  # 500 ms đọc prompt + 1000/10 ms cho token đầu
+    assert s["prefill_tok_s"] == pytest.approx(200)
+    assert s["decode_tok_s"] == pytest.approx(10)
+    assert s["median_prompt_n"] == 100 and s["median_predicted_n"] == 10
+
+
+def cand(model, quant, err, hf_err, median_s):
+    return {"model": model, "quant": quant, "err": err, "hf_err": hf_err, "median_s": median_s}
+
+
+def test_decide_smallest_eligible_quant():
+    r = decide([cand("A", "Q4_K_M", 0.78, 0.786, 2.0), cand("A", "Q8_0", 0.786, 0.786, 2.8)])
+    assert r["per_model"]["A"]["quant"] == "Q4_K_M"
+
+
+def test_decide_drop_too_large_falls_back_to_q8():
+    r = decide([cand("A", "Q4_K_M", 0.770, 0.786, 2.0), cand("A", "Q8_0", 0.784, 0.786, 2.8)])
+    assert r["per_model"]["A"]["quant"] == "Q8_0"
+    assert [c["quant"] for c in r["eligible"]] == ["Q8_0"]
+
+
+def test_decide_too_slow_excluded():
+    r = decide([cand("A", "Q4_K_M", 0.786, 0.786, 3.2), cand("A", "Q8_0", 0.786, 0.786, 4.0)])
+    assert "A" not in r["per_model"]
+    assert r["choice"] is None
+
+
+def test_decide_higher_err_wins():
+    r = decide([cand("A", "Q4_K_M", 0.78, 0.786, 2.5), cand("B", "Q4_K_M", 0.73, 0.734, 1.2)])
+    assert r["choice"]["model"] == "A"
+
+
+def test_decide_close_err_faster_wins():
+    r = decide([cand("A", "Q4_K_M", 0.738, 0.74, 2.5), cand("B", "Q4_K_M", 0.731, 0.734, 1.2)])
+    assert r["choice"]["model"] == "B"
+
+
+def test_decide_none_eligible():
+    r = decide([cand("A", "Q4_K_M", 0.78, 0.786, 3.5), cand("B", "Q8_0", 0.73, 0.734, 3.5)])
+    assert r["choice"] is None and r["eligible"] == []

@@ -13,6 +13,8 @@ Hai điều quyết định kết quả có so được với hàng HF hay khôn
 
 from __future__ import annotations
 
+import math
+import statistics
 from dataclasses import dataclass
 
 from vlnorm.infer_llm import build_conversation, max_new_tokens
@@ -28,6 +30,7 @@ GREEDY_PAYLOAD = {
     "cache_prompt": False,  # không dùng lại prefix của câu trước → đo đủ thời gian đọc prompt
     "seed": 0,
 }
+QUANT_ORDER = ("Q4_K_M", "Q8_0")  # nhỏ → lớn: mỗi model lấy quant nhỏ nhất đủ điều kiện
 # Thẻ chat (Qwen, Gemma cũ, Gemma 4): xuất hiện trong output nghĩa là model sinh tràn sang lượt sau.
 MARKERS = ("<|im_start|>", "<|im_end|>", "<start_of_turn>", "<end_of_turn>", "<turn|>", "<|turn>")
 
@@ -74,3 +77,43 @@ def parse_completion(resp: dict, wall_s: float) -> Completion:
         predicted_ms=t["predicted_ms"],
         wall_s=wall_s,
     )
+
+
+def latency_summary(comps: list[Completion]) -> dict:
+    """Tóm tắt độ trễ. median_s / p90_s là thời gian chờ thật (wall); TTFT ≈ đọc prompt + một bước sinh.
+    prefill/decode tok/s tính gộp (tổng token / tổng thời gian) → ước được độ trễ cho câu dài bất kỳ."""
+    walls = sorted(c.wall_s for c in comps)
+    ttft = [(c.prompt_ms + c.predicted_ms / max(c.predicted_n, 1)) / 1000 for c in comps]
+    return {
+        "n": len(comps),
+        "median_s": statistics.median(walls),
+        "p90_s": walls[math.ceil(0.9 * len(walls)) - 1],  # nearest-rank
+        "median_ttft_s": statistics.median(ttft),
+        "prefill_tok_s": sum(c.prompt_n for c in comps) / sum(c.prompt_ms for c in comps) * 1000,
+        "decode_tok_s": sum(c.predicted_n for c in comps) / sum(c.predicted_ms for c in comps) * 1000,
+        "median_prompt_n": statistics.median(c.prompt_n for c in comps),
+        "median_predicted_n": statistics.median(c.predicted_n for c in comps),
+    }
+
+
+def decide(cands: list[dict], max_drop: float = 0.010, max_median_s: float = 3.0) -> dict:
+    """Luật chọn model demo, đặt trước khi chạy (xem spec). Mỗi cand: model, quant, err (dev ERR của GGUF),
+    hf_err (dev ERR của hàng HF cùng seed), median_s (trung vị độ trễ CPU 2 luồng)."""
+    eps = 1e-9  # so sánh số thực ở đúng ngưỡng (vd 0.786 − 0.010)
+    eligible = [c for c in cands if c["err"] >= c["hf_err"] - max_drop - eps and c["median_s"] <= max_median_s + eps]
+    per_model: dict[str, dict] = {}
+    for quant in reversed(QUANT_ORDER):  # duyệt lớn → nhỏ, quant nhỏ hơn ghi đè
+        for c in eligible:
+            if c["quant"] == quant:
+                per_model[c["model"]] = c
+    picks = sorted(per_model.values(), key=lambda c: -c["err"])
+    choice = None
+    if picks:
+        close = [c for c in picks if picks[0]["err"] - c["err"] < max_drop - eps]  # ERR chênh < 0.010 → coi như ngang
+        choice = min(close, key=lambda c: c["median_s"])
+    rule = (
+        f"đủ điều kiện: err ≥ hf_err − {max_drop} và median_s ≤ {max_median_s}; mỗi model lấy quant nhỏ nhất"
+        f" đủ điều kiện ({' < '.join(QUANT_ORDER)}); giữa các model lấy ERR cao nhất, chênh < {max_drop} thì lấy"
+        " cái nhanh hơn"
+    )
+    return {"eligible": eligible, "per_model": per_model, "choice": choice, "rule": rule}
