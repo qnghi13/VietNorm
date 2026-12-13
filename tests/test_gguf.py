@@ -8,7 +8,10 @@ from vlnorm.gguf import (
     decide,
     latency_summary,
     n_predict,
+    parse_args,
     parse_completion,
+    special_ids,
+    special_leak,
     prompt_ids,
     server_cmd,
 )
@@ -48,6 +51,7 @@ def test_payload_is_greedy_and_uncached():
     assert p["repeat_penalty"] == 1.0  # llama.cpp mặc định 1.1: phạt việc chép token của câu gốc
     assert p["repeat_last_n"] == 0
     assert p["cache_prompt"] is False  # cache prefix làm phần đọc prompt nhanh giả khi đo độ trễ
+    assert p["return_tokens"] is True  # token đặc biệt không hiện trong content → kiểm tra sinh tràn bằng token id
 
 
 def test_parse_completion():
@@ -114,3 +118,27 @@ def test_server_cmd():
         "-cram", "0",  # tắt cache prompt trong RAM (mặc định 8 GiB): không tái dùng prompt, không làm phình RSS
         "--host", "127.0.0.1", "--port", "8081",
     ]
+
+
+def test_parse_completion_keeps_tokens():
+    resp = {"content": "a", "stop_type": "eos", "tokens": [5, 6, 7],
+            "timings": {"prompt_n": 1, "prompt_ms": 1.0, "predicted_n": 3, "predicted_ms": 3.0}}
+    assert parse_completion(resp, wall_s=0.1).tokens == [5, 6, 7]
+
+
+def test_special_leak_ignores_final_stop_token(qwen_tok):
+    sp = special_ids(qwen_tok)
+    im_end = qwen_tok.convert_tokens_to_ids("<|im_end|>")
+    word = qwen_tok("vậy", add_special_tokens=False).input_ids
+    assert im_end in sp and not set(word) & sp
+    ok = Completion("vậy", "eos", 1, 1.0, 2, 1.0, 0.1, tokens=[*word, im_end])
+    runon = Completion("vậy", "eos", 1, 1.0, 4, 1.0, 0.1, tokens=[*word, im_end, *word, im_end])
+    assert not special_leak(ok, sp)
+    assert special_leak(runon, sp)  # model sinh tiếp sang lượt sau: content không hiện thẻ, nhưng token id thì có
+
+
+def test_score_config_uses_output_format_key():
+    # vlnorm.rescore đọc config["output_format"]: thiếu khóa này thì run edits bị chấm lại như sentence
+    args = parse_args(["score", "--gguf", "m.gguf", "--base", "b", "--format", "edits", "--server_bin", "s",
+                       "--out", "o"])
+    assert args.output_format == "edits"

@@ -25,7 +25,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from vlnorm.data import load_split
@@ -46,8 +46,6 @@ GREEDY_PAYLOAD = {
     "seed": 0,
 }
 QUANT_ORDER = ("Q4_K_M", "Q8_0")  # nhỏ → lớn: mỗi model lấy quant nhỏ nhất đủ điều kiện
-# Thẻ chat (Qwen, Gemma cũ, Gemma 4): xuất hiện trong output nghĩa là model sinh tràn sang lượt sau.
-MARKERS = ("<|im_start|>", "<|im_end|>", "<start_of_turn>", "<end_of_turn>", "<turn|>", "<|turn>")
 
 
 @dataclass
@@ -59,6 +57,7 @@ class Completion:
     predicted_n: int  # số token sinh ra
     predicted_ms: float  # thời gian sinh (decode)
     wall_s: float  # thời gian người dùng chờ (đo phía client, gồm cả HTTP)
+    tokens: list[int] = field(default_factory=list)  # id các token đã sinh, gồm cả token dừng cuối cùng
 
 
 def prompt_text(tokenizer, original: str, output_format: str) -> str:
@@ -81,7 +80,8 @@ def n_predict(tokenizer, original: str, output_format: str) -> int:
 
 def completion_payload(ids: list[int], n_predict: int) -> dict:
     """Body của POST /completion."""
-    return {"prompt": ids, "n_predict": n_predict, **GREEDY_PAYLOAD}
+    # return_tokens: server không in token đặc biệt (thẻ chat) vào content, nên kiểm tra sinh tràn phải dựa vào id
+    return {"prompt": ids, "n_predict": n_predict, **GREEDY_PAYLOAD, "return_tokens": True}
 
 
 def parse_completion(resp: dict, wall_s: float) -> Completion:
@@ -94,7 +94,19 @@ def parse_completion(resp: dict, wall_s: float) -> Completion:
         predicted_n=t["predicted_n"],
         predicted_ms=t["predicted_ms"],
         wall_s=wall_s,
+        tokens=list(resp.get("tokens", [])),
     )
+
+
+def special_ids(tokenizer) -> set[int]:
+    """Id mọi token đặc biệt của tokenizer HF (thẻ chat, eos, ...)."""
+    return {i for i, t in tokenizer.added_tokens_decoder.items() if t.special} | set(tokenizer.all_special_ids)
+
+
+def special_leak(comp: Completion, specials: set[int]) -> bool:
+    """Có token đặc biệt nằm trước token cuối → model không dừng ở cuối lượt mà sinh tiếp (vd sang lượt user).
+    Token cuối được bỏ qua vì đó là token dừng bình thường."""
+    return any(t in specials for t in comp.tokens[:-1])
 
 
 def latency_summary(comps: list[Completion]) -> dict:
@@ -206,6 +218,9 @@ class LlamaServer:
     def tokenize(self, text: str) -> list[int]:
         return self._post("/tokenize", {"content": text, "add_special": False, "parse_special": True})["tokens"]
 
+    def detokenize(self, ids: list[int]) -> str:
+        return self._post("/detokenize", {"tokens": ids})["content"]
+
     def peak_rss_mb(self) -> float:
         """RAM tối đa tiến trình server đã dùng (VmHWM, Linux)."""
         for line in Path(f"/proc/{self.proc.pid}/status").read_text().splitlines():
@@ -246,17 +261,25 @@ def _score(args) -> None:
     pairs = load_split(args.split)[: args.max_eval]
     # log server để ở file tạm (không lẫn vào results/); khi server lỗi, đuôi log nằm trong thông báo lỗi
     with LlamaServer(args.server_bin, args.gguf, args.threads, args.n_gpu_layers, args.port) as srv:
-        # Từ điển của GGUF phải khớp tokenizer HF: ta gửi id HF, nên lệch id là model nhận prompt khác.
+        # Ta gửi id HF → điều bắt buộc là mỗi id mang đúng chuỗi đó trong từ điển GGUF (detokenize khớp).
+        # tokenize khớp (llama.cpp tự tách chuỗi giống HF) chỉ để tham khảo: cần khi demo gửi chuỗi thay vì id.
+        detok_mismatch = sum(
+            srv.detokenize(prompt_ids(tok, p.original, args.output_format))
+            != prompt_text(tok, p.original, args.output_format)
+            for p in pairs[:20]
+        )
         mismatch = sum(
-            srv.tokenize(prompt_text(tok, p.original, args.format)) != prompt_ids(tok, p.original, args.format)
+            srv.tokenize(prompt_text(tok, p.original, args.output_format))
+            != prompt_ids(tok, p.original, args.output_format)
             for p in pairs[:20]
         )
         t0 = time.time()
-        comps = [srv.complete(prompt_ids(tok, p.original, args.format), n_predict(tok, p.original, args.format))
-                 for p in pairs]
+        fmt = args.output_format
+        comps = [srv.complete(prompt_ids(tok, p.original, fmt), n_predict(tok, p.original, fmt)) for p in pairs]
         seconds = time.time() - t0
     raws = [c.text for c in comps]
-    preds = [postprocess(p.original, raw, args.format) for p, raw in zip(pairs, raws)]
+    specials = special_ids(tok)
+    preds = [postprocess(p.original, raw, args.output_format) for p, raw in zip(pairs, raws)]
     write_preds(args.out / f"{args.split}.jsonl", preds, raws=raws)
     save_json(args.out / "config.json", {
         **{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "func"},
@@ -265,8 +288,9 @@ def _score(args) -> None:
         "llama_cpp": args.llama_tag,
         "seconds_per_sentence": round(seconds / max(len(pairs), 1), 3),
         "n_hit_limit": sum(c.stop_type == "limit" for c in comps),
-        "n_marker_leak": sum(any(m in c.text for m in MARKERS) for c in comps),
+        "n_special_leak": sum(special_leak(c, specials) for c in comps),
         "n_empty": sum(not c.text for c in comps),
+        "detokenize_mismatch": detok_mismatch,
         "tokenize_mismatch": mismatch,
     })
     if args.max_eval is None:
@@ -290,17 +314,17 @@ def _bench(args) -> None:
     with LlamaServer(args.server_bin, args.gguf, args.threads, 0, args.port, env={"CUDA_VISIBLE_DEVICES": ""}) as srv:
         def run(i: int) -> Completion:
             o = dev[i].original
-            return srv.complete(prompt_ids(tok, o, args.format), n_predict(tok, o, args.format))
+            return srv.complete(prompt_ids(tok, o, args.output_format), n_predict(tok, o, args.output_format))
 
         for i in ids[: args.warmup]:
             run(i)  # khởi động: không tính
         comps = [run(i) for i in ids]
         rss = srv.peak_rss_mb()
-    per = [{"id": i, **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type")}} for i, c in zip(ids, comps)]
+    per = [{"id": i, **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type", "tokens")}} for i, c in zip(ids, comps)]
     save_json(Path(args.out), {
         "gguf": str(args.gguf),
         "gguf_mb": round(args.gguf.stat().st_size / 2**20, 1),
-        "format": args.format,
+        "output_format": args.output_format,
         "threads": args.threads,
         "cpu": _cpu_name(),
         "llama_cpp": args.llama_tag,
@@ -333,7 +357,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         p = sub.add_parser(name, help=help_)
         p.add_argument("--gguf", type=Path, required=True)
         p.add_argument("--base", required=True, help="model HF gốc (lấy tokenizer + chat template)")
-        p.add_argument("--format", choices=("sentence", "edits"), required=True)
+        # dest output_format: cùng khóa config với infer_llm (vlnorm.rescore đọc config["output_format"])
+        p.add_argument("--format", dest="output_format", choices=("sentence", "edits"), required=True)
         p.add_argument("--server_bin", type=Path, required=True)
         p.add_argument("--port", type=int, default=8080)
         p.add_argument("--llama_tag", default="")

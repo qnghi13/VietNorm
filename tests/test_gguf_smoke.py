@@ -94,7 +94,9 @@ def test_score_cli_end_to_end(artifacts, tmp_path):
           "--port", "8094", "--max_eval", "5", "--llama_tag", "local"])
     assert len(read_records(out / "dev.jsonl", 5)) == 5
     cfg = json.loads((out / "config.json").read_text())
-    assert cfg["n_marker_leak"] == 0 and cfg["tokenize_mismatch"] == 0 and cfg["llama_cpp"] == "local"
+    assert cfg["n_special_leak"] == 0 and cfg["tokenize_mismatch"] == 0 and cfg["llama_cpp"] == "local"
+    assert cfg["detokenize_mismatch"] == 0  # id HF → chuỗi của GGUF phải ra đúng prompt (điều kiện cứng)
+    assert cfg["output_format"] == "sentence"
 
 
 def test_bench_cli(artifacts, tmp_path):
