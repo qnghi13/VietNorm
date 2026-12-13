@@ -1,0 +1,1045 @@
+{"id": 0, "pred": "Không nên bới đồ ăn thật nhưng cũng nên đổi người yêu, nếu là người yêu mình thì anh ấy sẽ tự lấy phần nạc cho mày rồi, mày cũng không ăn đồ mỡ nè", "raw": "K → Không | ng → người | a → anh | m → mày | m → mày | k → không"}
+{"id": 1, "pred": "Tay này gọt được không", "raw": "đc → được | k → không"}
+{"id": 2, "pred": "giống khẩu phần hồi covid của tôi à mày à", "raw": "t → tôi | ha → à | m → mày | ha → à"}
+{"id": 3, "pred": "Trong gia đình vợ chồng mà làm vậy đã thấy khó chịu rồi, đằng này còn ra mắt nhà người yêu lần đầu", "raw": "vk → vợ | ck → chồng | ny → người yêu"}
+{"id": 4, "pred": "Bộ học sinh viên rõ thì phải luôn thân thiện còn học sinh viên trưc biết thì xấu xa à?", "raw": "sjnk → sinh viên | dỏi → rõ | lun → luôn | sjnk → sinh viên | truq → trưc | bìk → biết"}
+{"id": 5, "pred": "các founder có nhận fb không", "raw": "ko → không"}
+{"id": 6, "pred": "Sinh viên đại học gia đình chưa cho đi làm:))", "raw": "Sv đh → Sinh viên đại học"}
+{"id": 7, "pred": "đảm bảo dáng ngon, giảm cân cấp tốc là đây chứ không phải trà hay ăn sữa chua yến mạch gì đâu", "raw": "ngol, → ngon, | k → không"}
+{"id": 8, "pred": "giống từ móng tay móng chân,mũi to như bố,da trăng cũng y hệt,giống cả mùi mồ hôi và hahahhaha tôi mới phát hiện nó có tóc bạc y bố nó,tôi hơn nó 30t mà tôi còn chưa có", "raw": "trăng → trăng"}
+{"id": 9, "pred": "bộ này vui với hài ghê mày mốt mua ik t vs mày mặc chug ké nhau vậy á", "raw": "vs → với | m → mày | m → mày | ik → đi | t → tao | vs → với | m → mày | z → vậy | ă → á"}
+{"id": 10, "pred": "Liệu tết này có còn được về quê?", "raw": "dc → được"}
+{"id": 11, "pred": "Cùng thuyền với bác cháu mình à?", "raw": "àh? → à?"}
+{"id": 12, "pred": "Nè, lấy học liệu tiếp đón khách :((", "raw": "Nèk, → Nè,"}
+{"id": 13, "pred": "sao em công nghiệp vậy =)))", "raw": "e → em"}
+{"id": 14, "pred": "má lần nào đọc cũng cười sặc =)))", "raw": "móa → má"}
+{"id": 15, "pred": "Phàm những người phụ nữ không biết đòi hỏi, không này không nọ với ông chồng nên các ông mặc định để cho vợ gánh", "raw": "ko → không | ko → không | ko → không"}
+{"id": 16, "pred": "đang ở tiệt vũ quốc mà ăn nội kiểu vậy ha", "raw": "dang → đang | o → ở | tieu → tiệt | vuong → vũ | quoc → quốc | ma → mà | an → ăn | noi → nội | kieu → kiểu | day → vậy"}
+{"id": 17, "pred": "thôi đi có được không :))", "raw": "dc → được | ko → không"}
+{"id": 18, "pred": "sao mệt mỏi quá vậy", "raw": "z → vậy"}
+{"id": 19, "pred": "thì ảnh hưởng đéo gì ?", "raw": "đ → đéo"}
+{"id": 20, "pred": "Cũng sợ người ta giận mà nhớ ra mình có tiền đâu mà cho người ta vay :((", "raw": "ngta → người ta | ngta → người ta"}
+{"id": 21, "pred": "bỏ mẹ lại nhớ đến chị rột cùng nốt ruồi son rồi", "raw": "guột → rột"}
+{"id": 22, "pred": "con mắm này nó dễ thương quá trời á", "raw": "dth qué chời → dễ thương quá trời"}
+{"id": 23, "pred": "Không ngờ workreform vẫn còn sống sau cái vụ antiwork mod và adm phá, cố ý ban sub này sau drama đó thì antiwork đáng bị ban hơn.", "raw": "K → Không"}
+{"id": 24, "pred": "kêu là anh ta mới là người cô yêu anh ta tốt với cô..", "raw": "a → anh | a → anh"}
+{"id": 25, "pred": "nhiều cái đỡ không nỏ", "raw": "hỏng → không | nỏiii → nỏ"}
+{"id": 26, "pred": "Hình này Đặng Siêu mới chụp hôm qua đó", "raw": "ó → đó"}
+{"id": 27, "pred": "Chắc em nay sinh nhật 2005", "raw": "Chăc → Chắc | e → em | sn → sinh nhật"}
+{"id": 28, "pred": "cậu phải dư này này", "raw": "lày → này | lày → này"}
+{"id": 29, "pred": "không biết 2 bà tới trình độ nhưng chưa", "raw": "khôm → không | bít → biết | vày → nhưng | ch → chưa"}
+{"id": 30, "pred": "Còn phải nói nhỏ nhẹ kiểu nhờ vả để nó trả mà nó còn không thèm trả", "raw": "k → không"}
+{"id": 31, "pred": "Huhu hqua đang đọc dở phòng khách sạn 371 cái bị văng ra, quay lại thì bài đó bay màu luôn vậy ad", "raw": "Hqua → Hôm qua | ks → khách sạn | zị → vậy"}
+{"id": 32, "pred": "Nhìn này lại nghĩ đến con ngỗng nhà tôi", "raw": "nóa → này | toy → tôi"}
+{"id": 33, "pred": "khoang thắc mắc lúc chạy đuổi theo giả bộ như nào để ông chủ không biết chứ xe máy thì sao chạy thua chạy bộ được", "raw": "k → không | s → sao | đc → được"}
+{"id": 34, "pred": "bạn xem có thực sự muốn giữ gìn cuộc hạnh phúc này chưa rồi tính", "raw": "bn → bạn | hn → hạnh phúc"}
+{"id": 35, "pred": "có khi người yêu bạn đang trong bụng mẹ", "raw": "ny → người yêu"}
+{"id": 36, "pred": "người bạn duy nhất nhớ sinh nhật mình khi mình ẩn hết đi.", "raw": "SN → sinh nhật"}
+{"id": 37, "pred": "Nhiều lúc xem tin tuyển dụng thấy yêu cầu phức tạp, nhiều cái không biết mà nản luôn.", "raw": "ko → không"}
+{"id": 38, "pred": "Ánh hào quan rực rỡ đây mới đúng sự thật", "raw": "ms → mới"}
+{"id": 39, "pred": "Game như hạch, bị dụ chơi cho đỡ stress, tải về chơi còn trầm cả:m hơn", "raw": "tr:ầm → trầm"}
+{"id": 40, "pred": "Quan trọng là người ta nét nào ra nét đấy, mặt xinh, bắp tay nhỏ", "raw": "ng → người"}
+{"id": 41, "pred": "trong tù không ai lấy nồi của bạn để kho cá cả :)))", "raw": "k → không | b → bạn"}
+{"id": 42, "pred": "ủa là chị nói thiệt hả em tưởng vậy", "raw": "e → em | dỡn → vậy"}
+{"id": 43, "pred": "Ai không xem trận này phí lắm", "raw": "k → không"}
+{"id": 44, "pred": "nếu không quan trọng thì thả tim giúp tôi nhé", "raw": "k qtam → không quan trọng | tym → tim | t → tôi"}
+{"id": 45, "pred": "Nhờ video này tôi mới biết nguyên liệu làm mì căn ăn được mấy chục năm rồi", "raw": "t → tôi | dc → được | r → rồi"}
+{"id": 46, "pred": "Đến ảnh này thì không thể nhịn cười được rồi", "raw": "k → không | đc → được | r → rồi"}
+{"id": 47, "pred": "Nhìn giống Lee Bo Jin ghê á", "raw": "ák → á"}
+{"id": 48, "pred": "mày nhìn em nhà người ta đi", "raw": "m → mày | ngta → người ta"}
+{"id": 49, "pred": "Phim rất bình thường, chỉ có những người trẻ tuổi xấu xí cho rằng lớp trung niên là không thể yêu đương lãng mạn hường phấn là không bình thường thôi.", "raw": "ko → không | ko → không"}
+{"id": 50, "pred": "Ở nhà ăn mà bới bới bố mẹ tôi cho nhịn đói luôn chứ ở đó mà tự nhiên", "raw": "t → tôi"}
+{"id": 51, "pred": "về trang điểm cho tui bà ơi", "raw": "dề → về | ưi → ơi"}
+{"id": 52, "pred": "nhớ hoài cái cảnh khóc trong khách sạn á trời :))", "raw": "quài → hoài"}
+{"id": 53, "pred": "nhiều khi tao tưởng con mèo nó biết nói thật ạ", "raw": "nhìu → nhiều | teo → tao"}
+{"id": 54, "pred": "Coi ở đâu có sub vậy mọi người", "raw": "mn → mọi người"}
+{"id": 55, "pred": "cỡ nào dữ vậy =)))", "raw": "dị → vậy"}
+{"id": 56, "pred": "Ông bé coi mà biết trừ", "raw": "Kon → Ông | pé → bé | koi → coi | píc → biết | trừnk → trừ"}
+{"id": 57, "pred": "mẹ ăn ké bánh chứ mẹ không có uống sữa đâu nhé", "raw": "chớ → chứ | hong → không | nghen → nhé"}
+{"id": 58, "pred": "Vãi chưởng chứ thấy diễn viên nữ nào đẹp đẹp là chồng có bồ ta", "raw": "dv → diễn viên | ck → chồng | pồ → bồ"}
+{"id": 59, "pred": "chuyên gia xạc xong không rút điện thoại", "raw": "k → không | đt → điện thoại"}
+{"id": 60, "pred": "Cháu nhà tôi hôm nay đi học sớm nắm ba ạ .", "raw": "bác → ba"}
+{"id": 61, "pred": "chi pu hú 1 cái cười banh lồn", "raw": "l → lồn"}
+{"id": 62, "pred": "đi mát xa không cậu", "raw": "khum → không"}
+{"id": 63, "pred": "Anh ấy 10 ngày, không có nhưng :))", "raw": "10d, → 10 ngày,"}
+{"id": 64, "pred": "Xin lỗi nhưng mà song tử vô tâm thứ 2 không ai thứ nhất", "raw": "lõi nhma song → lỗi nhưng mà song | khom → không"}
+{"id": 65, "pred": "rồi thế là xong, dắt tầu lá chuối trả về nơi sản xuất luôn chứ còn gì nữa, con dâu gì lá,o nháo quá vậy", "raw": "lái,o → lại,à"}
+{"id": 66, "pred": "chồng tôi bế con bé,thay vì rơi nước mắt xúc động này kia như phim thì ổng bảo: ôi sao nó xấu thế này em ơi?", "raw": "ck → chồng | ui → ôi"}
+{"id": 67, "pred": "hôm nay có mấy đứa nó chơi ném bóng nước thế là lớp tôi bị phạt 200 với bị bắt trực sân hôm khai giảng", "raw": "nc → nước"}
+{"id": 68, "pred": "Ở Việt Nam làm lương 5 triệu mà có dịch vụ này xác định ăn mì cả tháng -.-", "raw": "chẹo → triệu"}
+{"id": 69, "pred": "Xả quen rồi nhìn nước bồn cầu trắng không quen nha", "raw": "r → rồi | khum → không"}
+{"id": 70, "pred": "chill đi ai rồi cũng chết", "raw": "ik → đi"}
+{"id": 71, "pred": "khổ chịu khó tý rồi cho ăn", "raw": "r → rồi"}
+{"id": 72, "pred": "Gì chứ đấm nhau thì anh chưa ngán ai bao giờ", "raw": "a → anh"}
+{"id": 73, "pred": "khâu có 5 mũi thôi mà chỉ khâu xuyên qua như thế nào cảm giác được hết, rạch mổ gì cũng biết mỗi cái không thấy đau =))))))))))", "raw": "dc → được | ko → không"}
+{"id": 74, "pred": "tưởng mấy anh tây yêu thương dữ lắm", "raw": "a → anh | iu → yêu"}
+{"id": 75, "pred": "Mẹ tôi bảo : Bun ăn nhanh lên không mẹ mày ăn hết giờ", "raw": "t → tôi | k → không | m → mày"}
+{"id": 76, "pred": "Chị trả lời chí mạng vậy chị gái ơi", "raw": "z → vậy"}
+{"id": 77, "pred": "biết phải làm gì chưa", "raw": "lm → làm"}
+{"id": 78, "pred": "Mọi người cho mình hỏi trước giờ Việt Nam mình thấy tiếp xúc cũng nhiều nhưng có nghệ sĩ nào có danh phận với luxury brand trước ST chưa ạ?", "raw": "Mn → Mọi người"}
+{"id": 79, "pred": "tôi không khóc tôi viết đơn hả", "raw": "hẻ → hả"}
+{"id": 80, "pred": "Cái bao giờ tinh thần chưa bà ơi", "raw": "Cbi → Cái bao giờ | pà → bà | ui → ơi"}
+{"id": 81, "pred": "xin lỗi cả nhà vì con đã từng có suy nghĩ ích kỷ như vậy nhé", "raw": "snghi → suy nghĩ | nvay → như vậy"}
+{"id": 82, "pred": "hàng hiệu đó lấy không không may cho cái đi học", "raw": "ko → không | o → không"}
+{"id": 83, "pred": "trấn an mình vậy đi", "raw": "z → vậy"}
+{"id": 84, "pred": "thường thì khả năng tái tạo chỉ tồn tại trên các động vật có tuổi thọ thấp", "raw": "đv → động vật"}
+{"id": 85, "pred": "Ủa vậy này hôm bữa thấy lên tin tức nói nữ sinh tự tạo nick ảo rồi tự tung tin mà sao giờ tin ảo thành thật rồi", "raw": "zụ → vậy"}
+{"id": 86, "pred": "ba tôi thấy cái giỏ của tôi mà tưởng đâu cái thùng rác không", "raw": "t → tôi | t → tôi | k → không"}
+{"id": 87, "pred": "Sinh viên năm 2 nhưng không dám kể vì ba mẹ cấm đi làm", "raw": "Svien → Sinh viên | nhg → nhưng | ko → không | bm → ba mẹ"}
+{"id": 88, "pred": "Chắc mai phải làm vậy quá", "raw": "phãi → phải | z → vậy | wa → quá"}
+{"id": 89, "pred": "Em bị mắng là vô duyên là vì em có hành động bới đồ ăn chứ không phải là do em k ăn được thịt mỡ đâu e.", "raw": "E → Em | e → em | k → không | e → em | đc → được"}
+{"id": 90, "pred": "Không những thế còn xin ăn ké bim bim với con nữa cơ , hết chồng cho tiền bảo con gái mua cho cả mẹ ăn nữa", "raw": "K → Không | ck → chồng"}
+{"id": 91, "pred": "bữa đi đầm sen với trường thấy nguyên miếng bao nhiêu trôi theo dòng nước=))))", "raw": "vs → với | bvs → bao nhiêu | nc=)))) → nước=))))"}
+{"id": 92, "pred": "dùng không chị làm cho cái gởi sang bển", "raw": "ko → không | c → chị"}
+{"id": 93, "pred": "Nhìn cũng đáng yêu ghê", "raw": "eo → yêu"}
+{"id": 94, "pred": "Dù cho lòi triệu hhhhhkkkk", "raw": "truỹ → triệu"}
+{"id": 95, "pred": "lỡ cắt tóc mẹ rồi giờ quay không được", "raw": "rầu → rồi | hong → không"}
+{"id": 96, "pred": "Cảm ơn cuộc đời gì giờ này tôi duyên độc thân :)))", "raw": "zì → gì | zờ → giờ | nài → này | zẫn → duyên"}
+{"id": 97, "pred": "không hiểu kiểu gì luôn", "raw": "k → không"}
+{"id": 98, "pred": "đời xỉu vô mệt vậy :))", "raw": "doi → đời | xiu → xỉu | zo → vô | mood → mệt | da → vậy"}
+{"id": 99, "pred": "sống để bụng chết thì thôi", "raw": "chếc → chết | thui → thôi"}
+{"id": 100, "pred": "casting đi bà lỡ đâu được đóng vai quan tử:))", "raw": "pà → bà | dc → được | quằng → quan"}
+{"id": 101, "pred": "đi casting chuẩn bị làm phù thuỷ", "raw": "cbi → chuẩn bị"}
+{"id": 102, "pred": "Chúc cả nhà buồn tối vui vẻ", "raw": "bủi → buồn | dui → vui | dẻ → vẻ"}
+{"id": 103, "pred": "Xem The Boys, Invincible, EEAAO đi ạ", "raw": "ah → ạ"}
+{"id": 104, "pred": "Bây giờ bay thì gọi tôi dậy", "raw": "Bh → Bây giờ | t → tôi"}
+{"id": 105, "pred": "bất ngờ chưa bà già=)))))", "raw": "dà=))))) → già=)))))"}
+{"id": 106, "pred": "Đúng là chả biết gì, bầy đặt lớn tiếng, con không ăn thì mẹ nó ăn chứ chả lẽ cho bố nó ăn", "raw": "ko → không | nhẽ → lẽ"}
+{"id": 107, "pred": "cứ thử rơi vào em xem, em diễn cho tụi nó không bao giờ dám manh động luôn ấy chứ", "raw": "e → em | e → em | ko → không"}
+{"id": 108, "pred": "Chắc ổn không : ổn", "raw": "hok → không | ổn't → ổn"}
+{"id": 109, "pred": "ở Vn mà có trai đẹp ntn thì em cũng đi mát xa quá", "raw": "zai → trai | e → em | cx → cũng"}
+{"id": 110, "pred": "Up ảnh thẻ cũng được, càng nhiều góc chụp càng tốt", "raw": "đc, → được,"}
+{"id": 111, "pred": "Kể cho mọi người nghe, đợt đó em đi coi bói thì anh đó bảo em là người yêu lúc đó sẽ cắm sừng em, không bền đâu.", "raw": "mng → mọi người"}
+{"id": 112, "pred": "Cấp 1 chưa dậy thì, răng lại sún nhiều nên chúng nó không thèm chua", "raw": "k → không"}
+{"id": 113, "pred": "Vì vốn dĩ người che ô cũng là người mang mưa đến phải không", "raw": "khum → không"}
+{"id": 114, "pred": "mốt mở quán trà sữa dán bảng vậy :))))", "raw": "ts → trà sữa"}
+{"id": 115, "pred": "Kiếm được nhưng nợ cũng một đống", "raw": "đc → được"}
+{"id": 116, "pred": "rồi tao xin lỗi may được chưa", "raw": "gòi → rồi | syn → xin | lõi → lỗi"}
+{"id": 117, "pred": "nói như đúng rồi xong bảo kệ không quan tâm", "raw": "ko qtam → không quan tâm"}
+{"id": 118, "pred": "phòng mình chưa tuổi gì luôn =))))", "raw": "dì → gì"}
+{"id": 119, "pred": "Đùi không quan trọng lắm", "raw": "k → không"}
+{"id": 120, "pred": "Kinda person chụp ảnh mèo sờ mèo lưu meme mèo rồi gửi người yêu anywhere anytime", "raw": "ngừi → người | eo → yêu"}
+{"id": 121, "pred": "tự dưng bể bóng cái đùng :))", "raw": "bónk → bóng"}
+{"id": 122, "pred": "chuẩn bị đi tương lai ông tối rồi đấy", "raw": "đê → đi | u → ông | r → rồi"}
+{"id": 123, "pred": "nhiều khi cười cho mày vui lòng vậy đó :))", "raw": "nhìu → nhiều | cừi → cười | m → mày | zui → vui | zị → vậy"}
+{"id": 124, "pred": "mày chơi gì ack vậy", "raw": "m → mày | ack → ack | dị → vậy"}
+{"id": 125, "pred": "chưa thấy cái chương trình nào hát vậy như cái con tin này", "raw": "zở → vậy | ct nài → con tin này"}
+{"id": 126, "pred": "Thi đại học tôi cũng ngủ quên 15p đầu môn toán", "raw": "đh → đại học | t → tôi"}
+{"id": 127, "pred": "uầy, mong vũ trụ gửi cho mình 1 anh giống vậy", "raw": "dũ → vũ | dị → vậy"}
+{"id": 128, "pred": "Cho hai ly trời thái", "raw": "hưa → hai | trờ → trời | téc → thái"}
+{"id": 129, "pred": "Quê lương 7-8 triệu nó đẻ 7-8 lứa rồi kìa, tôi thì còn chưa biết yêu đương là gì", "raw": "r → rồi | t → tôi"}
+{"id": 130, "pred": "Bạn Công An này thật tuyệt vời", "raw": "CA → Công An"}
+{"id": 131, "pred": "Tại chưa cao thôi chứ cao với đến là cuối bứt rồi đó hầy.", "raw": "cụng → cuối"}
+{"id": 132, "pred": "lấy chồng kiếm 10tr/tháng thì phải cưới 30 chồng à", "raw": "ck → chồng"}
+{"id": 133, "pred": "Mình không ăn thịt mỡ thì mộng chè ngồi tách mỡ trong miếng thịt ra cho mình ăn phần nạt", "raw": "khum → không"}
+{"id": 134, "pred": "mốt không có hỏi vậy nữa nghe", "raw": "hỏng → không | z → vậy"}
+{"id": 135, "pred": "má hóng quá, khi nào có mọi người bảo em với nha", "raw": "mă → má"}
+{"id": 136, "pred": "Chẳng phải lúc đầu 2 bác nói cứ tự nhiên như ở nhà rồi người ta bới có tí đồ ăn tìm thịt nạc thôi mà làm gì căng ỉa", "raw": "ngta → người ta | ẻ → ỉa"}
+{"id": 137, "pred": "Em này không nuôi nổi con hay sao mà lại không đủ quyền nuôi con?", "raw": "k → không | k → không"}
+{"id": 138, "pred": "Lại còn hay giấu mô hình của người ta", "raw": "ngta → người ta"}
+{"id": 139, "pred": "thật buồn vì tụi mình đang yêu xa ạ", "raw": "pùn → buồn | zì → vì | mềnh → mình | đag → đang | iu → yêu | xa → xa | ạk → ạ"}
+{"id": 140, "pred": "Không có thích sân xỉ soi mới ai hết á", "raw": "Hông → Không | si → xỉ | mói → mới"}
+{"id": 141, "pred": "vừa vô tri vừa đéo chịu đeo kính:))", "raw": "dô → vô | đ → đéo"}
+{"id": 142, "pred": "mày khỏi trân trọng gọi tên những con người chuyên cap màn hình", "raw": "m → mày"}
+{"id": 143, "pred": "Cái này điện thoại rủ nhậu mà vợ không cho đi nề haha nhờ vậy mới đi được", "raw": "dt → điện thoại | ko → không | dc → được"}
+{"id": 144, "pred": "Vn nói \" hết trai Tao Đợi mày ơ Sân Bay\"", "raw": "giai → trai"}
+{"id": 145, "pred": "chữa lành cho bạn lắm đúng không", "raw": "b → bạn | k → không"}
+{"id": 146, "pred": "khóc trong nổi không nói ra mới xót xa", "raw": "khók → khóc | nòng → nổi | k → không | lói → nói"}
+{"id": 147, "pred": "Không ăn được thì thôi bỏ đi đừng ăn thịt nữa", "raw": "Ko → Không | đc → được"}
+{"id": 148, "pred": "Bao giờ cho xã mê linh làm được như thế nhỉ", "raw": "đc → được"}
+{"id": 149, "pred": "Đây có được coi là tính cách \"Hải Phòng là không lòng vòng\" không mọi người? :-))", "raw": "ko → không | ko → không"}
+{"id": 150, "pred": "không nhiều, nhưng mà tui cũng duy trì thói quen này được hơn 1 năm rồi á, bữa nhảy việc, stress quá quên mất không thanh toán wifi, mẹ gọi lên hỏi mới biết mình nộp mỗi điện kk", "raw": "nma → nhưng mà | rùi → rồi | khum → không"}
+{"id": 151, "pred": "Đây là con dâu cho bố mẹ chồng ra ở riêng chứ đâu phải vợ chồng con dâu ra oải riêng", "raw": "oét → oải"}
+{"id": 152, "pred": "tắt điện thoại bà ơi điện thoại sập nguồn đó", "raw": "đt → điện thoại | oi → ơi | đt → điện thoại | đoá → đó"}
+{"id": 153, "pred": "mua về xong mới nghĩ ra muốn ăn gì", "raw": "dề → về | xoq → xong | j → gì"}
+{"id": 154, "pred": "Kể ra thì người ta dùng túi này đi siêu thị đựng đồ thay cho túi nilong hay mà nhỉ, mà túi này thì bền, sử dụng được lâu dài", "raw": "ngta → người ta"}
+{"id": 155, "pred": "Mình gửi lại tiền thì anh không nhận", "raw": "kh → không"}
+{"id": 156, "pred": "Bạn Yu Minh đâu rồi, đang nhắn tin vui mà", "raw": "nt → nhắn tin"}
+{"id": 157, "pred": "Trong F04 sút từ giữa sân vào thì mấy thằng mất não bảo rùa:))", "raw": "thg → thằng"}
+{"id": 158, "pred": "biết thế phải mua gấp đôi lên không con nó đói lại còn hỏi nhiều", "raw": "Bt → biết | ko → không"}
+{"id": 159, "pred": "đọc này đi mắc cười lắm", "raw": "ik → đi | cừi → cười"}
+{"id": 160, "pred": "đùa không vui, anh đã căng", "raw": "k → không | a → anh"}
+{"id": 161, "pred": "À vậy để tập làm mấy thằng khốn nạn", "raw": "dị → vậy"}
+{"id": 162, "pred": "yêu quá bác ơi, tui có tận 3 con cá heo bông luôn =)))", "raw": "Iu → yêu | ôi, → ơi, | lunnn → luôn"}
+{"id": 163, "pred": "Bị thao túng rồi 🫨", "raw": "ròii → rồi"}
+{"id": 164, "pred": "Nghĩ mình mà đi không chỉ mẹ mà gia đình bạn bè mình chắc không trụ nổi, và mình còn nhiều thứ tươi đẹp chưa được trải nghiệm mà phải cùng những người mình yêu quý trải nghiệm chứ đúng không", "raw": "hông → không | hông → không | nhìu → nhiều | hông → không"}
+{"id": 165, "pred": "Tới tuổi làm cha rồi mà còn ngu như chó nữa :)))) dắt tay thằng nhỏ cái bị tám tai ha gì mà không dám dắt", "raw": "nguu → ngu | tam → tám | hông → không"}
+{"id": 166, "pred": "Nhìn là biết sau này đem lại hạnh phúc cho vợ rồi nhưng mà là hạnh phúc sau khi ly dị", "raw": "ph → phúc | nhm → nhưng mà"}
+{"id": 167, "pred": "xem tao dắt mày đi chơi nè", "raw": "t → tao | m → mày"}
+{"id": 168, "pred": "mình nghĩ là tuỳ quan điểm thôi có người thấy cuti có người thấy bị kiểm soát =)))", "raw": "thui → thôi | ng → người"}
+{"id": 169, "pred": "Bình yên trước cơn bão à", "raw": "trc → trước"}
+{"id": 170, "pred": "\"Ko ấy thay tôi bằng con vịt được không\" Gà said", "raw": "Ko → Không | t → tôi | ko\" → không\""}
+{"id": 171, "pred": "may quá chưa đi bệnh viện :))))", "raw": "bv → bệnh viện"}
+{"id": 172, "pred": "trung niên không dc sến sẩm à", "raw": "k → không"}
+{"id": 173, "pred": "Có anh em còn ăn nữa là đồ ăn của con :))", "raw": "e → em"}
+{"id": 174, "pred": "Chơi chung với thằng bạn gần chục năm , lỡ yêu đương với nó được 1 tháng nghĩ chơi mày luôn", "raw": "zdí → với | iu → yêu | zdí → với | m* → mày"}
+{"id": 175, "pred": "Đây là cả cười cùng nói cơ.", "raw": "cđm → cười | ns → nói"}
+{"id": 176, "pred": "Trường tôi cũng tăng nghỉ học lấy chồng thôi", "raw": "tôy → tôi | thoai → thôi"}
+{"id": 177, "pred": "này là thái tuế rồi chứ tam tai gì nữa", "raw": "tam → tam | j → gì"}
+{"id": 178, "pred": "Mình nghĩ chuẩn nhận vay thì chuẩn nhân trả, chứ muốn vay xong , không trả thì có thần thánh cũng phải nổi nóng, khi vay hay mua đồ trả góp thì nhân viên cũng tư vấn rõ ràng lãi suất, và mỗi tháng đóng bao nhiêu và đóng bao nhiêu tháng, và có giải thích rõ ràng là đóng hết hạn sẽ bị phạt , và nói rõ ràng khi chuyển qua nợ xâu là bên ngân hàng sẽ chuyển qua nợ quá bên thứ 3 để làm việc, trước kia mình cũng vay và nhân viên làm hồ sơ ký hợp đồng nói rõ ràng mình đồng ý thì mình ký hợp đồng và nhận tiền, chứ đâu ai kề dao vô cổ bắt mình ký mình vay đâu", "raw": "châp → chuẩn | châp → chuẩn | ko → không | trể → hết"}
+{"id": 179, "pred": "Tôi phải bảo vệ nhan sắc chồng tôi thôi", "raw": "ck → chồng"}
+{"id": 180, "pred": "Sếp tôi cũng lật mặt nhanh lắm, xong cái cho cả lũ kia nghỉ vì nói xấu công ty :))", "raw": "cty → công ty"}
+{"id": 181, "pred": "Hông liên quan lắm nhưng bọt rửa bát bị dính lên áo anh trai kìa", "raw": "zai → trai"}
+{"id": 182, "pred": "uầy, sinh viên giờ chất vãi", "raw": "sv → sinh viên | vãiiu → vãi"}
+{"id": 183, "pred": "nhân văn quá nên là yêu đương cho đỡ lão hóa không bạn ơi cái gì vui thì mình ưu tiên xem nào", "raw": "iu → yêu | khom → không"}
+{"id": 184, "pred": "mình chỉ yêu mỗi một anh thôi", "raw": "iu → yêu | mụt → một | thui → thôi"}
+{"id": 185, "pred": "chắc là chiếc tíu đáng yêu nhất trong lịch sử phải chuẩn bị tinh thần cho ngày mai rồi lol", "raw": "tifu → tíu | iu → yêu"}
+{"id": 186, "pred": "có khi nào bức starry night vẽ lúc có mây vầy không ta", "raw": "k → không"}
+{"id": 187, "pred": "áp dụngggg liền trời ơi", "raw": "appliedggg → applied | tr → trời | oiii → ơi"}
+{"id": 188, "pred": "Ủa sao vậy bà, bữa tôi không kiếm được cái hồ đó nên không biết", "raw": "dị → vậy | t → tôi | ko → không | đc → được | khum → không | bít → biết"}
+{"id": 189, "pred": "coi này mới thấy bên stage trinh nước ngoài đỉnh, sân khấu sáng, makeup các thứ với quay đẹp", "raw": "ctrinh → trinh"}
+{"id": 190, "pred": "Trời này mà thiếu nha đầu ngốc là sai sót lớn đó :))))", "raw": "Trùo → Trời"}
+{"id": 191, "pred": "Má thì ra đó giờ xem sai cách =))))", "raw": "h → giờ"}
+{"id": 192, "pred": "Có cơm ăn, nhà ở, được đào tạo nghề, không tốn tiền bạc mà được thêm tiền án, quá hời", "raw": "dc → được | ko → không | dc → được"}
+{"id": 193, "pred": "sút quả fifa cũng không sút được như thế thì bắt kiểu gì", "raw": "ko → không | dc → được | j → gì"}
+{"id": 194, "pred": "cô thu vé mắng tui nói tui muốn đi miễn phí nên mới đưa tờ tiền như vậy, tui muốn khóc luôn á", "raw": "z, → vậy, | mún → muốn | lun → luôn | áaaa → á"}
+{"id": 195, "pred": "không chừng người yêu còn học cấp ba nha", "raw": "hông → không | ng → người | iu → yêu"}
+{"id": 196, "pred": "Anh có nối vòng tay lớn trong phi vụ này không anh try", "raw": "A → Anh | ko → không | a → anh"}
+{"id": 197, "pred": "chị bảo anh Hoàng sắm cho con đi dẫn đi vậy nè", "raw": "v → vậy"}
+{"id": 198, "pred": "nhìn cái hình rồi si nghĩ có đi hay không :)))", "raw": "r → rồi | hong → không"}
+{"id": 199, "pred": "điều tôi muốn biết bao giờ là thằng con cặc kia nó có bị xích chưa", "raw": "bh → bao giờ | tk cc → thằng con cặc"}
+{"id": 200, "pred": "ấn độ chưa bao giờ làm tôi thất vọng", "raw": "h → giờ | lm → làm | t → tôi"}
+{"id": 201, "pred": "mình mới 22 tuổi này, đang nghiêm túc học hành để có việc làm ổn định trong năm nay, đặt mục tiêu rõ ràng cho gia đình thấy, vậy mà họ hàng có người muốn giới thiệu là sẽ liên tục ép mình dành thời gian tìm hiểu các kiểu", "raw": "gđ → gia đình"}
+{"id": 202, "pred": "nhớ năm lớp 2 tôi không tả mày tao tả Đức Huy mày giận không:)))))", "raw": "t → tôi | ko → không | m → mày | t → tao | m → mày | ko:))))) → không:)))))"}
+{"id": 203, "pred": "Gia đình 2 bên nội ngoại có kinh tế để 2 vợ chồng sống ăn bám còn nhọc, huống chi gia đình 2 bên không có kinh tế", "raw": "Gd → Gia đình | vck → vợ chồng | gd → gia đình | ko → không | kte → kinh tế"}
+{"id": 204, "pred": "Đéo lo ôm con đi viện", "raw": "Đ → Đéo"}
+{"id": 205, "pred": "10 cái áo thì 8 cái màu đen", "raw": "kai → cái | kai → cái"}
+{"id": 206, "pred": "rank đồng thật nhưng mà đừng đùa", "raw": "nma → nhưng mà"}
+{"id": 207, "pred": "khoan từ từ vụ này à vụ gì vậy mọi người ơi?", "raw": "mn → mọi người"}
+{"id": 208, "pred": "Lực lượng công an cần nhiều hơn những người như anh", "raw": "CA → công an"}
+{"id": 209, "pred": "Rất xin lỗi nhưng “đòi cưng vô lây” có nghĩa là gì vậy anh em?", "raw": "lũi → lỗi"}
+{"id": 210, "pred": "Kể cả có là 1/4 thì tôi cũng không dám tỏ tình", "raw": "ko → không"}
+{"id": 211, "pred": "đọc đi rồi kể vợ nghe", "raw": "vk → vợ"}
+{"id": 212, "pred": "bài này màu dồi nhưng buồn cười lắm =)))))))))))", "raw": "nài → này | nâu → màu | buần → buồn"}
+{"id": 213, "pred": "mốt nhà chị cry có đủ các yếu tố xã hội để đảm bảo sự riêng tư cho gia đình chị", "raw": "gđ c → gia đình chị"}
+{"id": 214, "pred": "Thể loại này bên Hàn được ưa chuộng lắm ,bên Trung có vẻ không thích tình yêu lớn tuổi nhỉ", "raw": "đc → được | k → không"}
+{"id": 215, "pred": "Hic, hôm bữa mặc chiếc áo màu xanh, thằng em út nói nhìn mẹ như nước bồn cầu", "raw": "thèng → thằng"}
+{"id": 216, "pred": "tối nào cũng vậy mới có một giấc ngủ ngon", "raw": "cg → cũng | v → vậy"}
+{"id": 217, "pred": "Muốn nuôi toà chia mỗi người nuôi 1 được mà", "raw": "ng → người"}
+{"id": 218, "pred": "thôi em trai ơi em có tất cả mọi thứ trên đời, khiếm khuyết của em chỉ là không có chị thôi haizzzz", "raw": "dzai → trai | k → không"}
+{"id": 219, "pred": "điều tra rồi không có thì thả người ta thôi , sao lại có 1 số đứa dù không thù không oán lại muốn người ta chết mới chết ác vl nhỡ", "raw": "ko → không | chiệu → chết"}
+{"id": 220, "pred": "Alex Mahone không truy tìm Michael Scotfield nữa mà sang với trụ khác rồi", "raw": "ko → không | dũ → với | r → rồi"}
+{"id": 221, "pred": "dám đọc mà cay, gia đình thương yêu kiểu xin lồng cá chậu, cả cuộc đời hóa ra cuối cùng không khác gì con rối cho người ta nắm người ta múa", "raw": "duma → dám | chim → xin | chậu, → chậu, | ko → không"}
+{"id": 222, "pred": "thích không mai chị dắt em đi", "raw": "thíc → thích | k → không | c → chị | e → em"}
+{"id": 223, "pred": "yên tâm tôi cap hết rồi mày chối đằng trời", "raw": "t → tôi | r → rồi | m → mày"}
+{"id": 224, "pred": "chúng nó bảo em là con trai", "raw": "ctrai → con trai"}
+{"id": 225, "pred": "Thay mặt ông 6 xin lỗi bé", "raw": "pé → bé"}
+{"id": 226, "pred": "mở con mắt ra mà dòm", "raw": "ga → ra"}
+{"id": 227, "pred": "Cháu phải ngồi lại nói chuyện nghiêm túc với Chồng , và có quy định về kinh tế rõ ràng", "raw": "Ck → Chồng"}
+{"id": 228, "pred": "sao mọi người đi hiến máu chỗ nào có cá heo này vậy, cho mình xin kép nửa", "raw": "zạ, → vậy, | ké → kép | zúii → nửa"}
+{"id": 229, "pred": "2 chị cận không nhìn thấy biển báo", "raw": "c → chị | ko → không"}
+{"id": 230, "pred": "Vn mình ai cũng mua được trăm triệu chứng khoán mà nguồn gốc số tiền ở đâu thì không rõ", "raw": "tỏi → triệu | ko → không"}
+{"id": 231, "pred": "Phản động thì chôn thôi chứ nói gì nữa", "raw": "j → gì | nx → nữa"}
+{"id": 232, "pred": "Lúc trước tui dùng xong nhìn màu nước lúc nào cũng xanh tui cảm thấy rất gớm nên bỏ dùng.", "raw": "trc → trước"}
+{"id": 233, "pred": "Xin vía yêu được 1 người chở che cho mình ngay cả trong giấc ngủ nhân viên ạ huhu", "raw": "đc → được | ng → người | nv → nhân viên"}
+{"id": 234, "pred": "Sống hèn cho đời thêm vui", "raw": "hèngg → hèn | dui → vui"}
+{"id": 235, "pred": "Ăn miếng nào gắp miếng nấy, đừng có bới lên bới xuống…ảnh hưởng tới khẩu vị vị giác người ta", "raw": "ng → người"}
+{"id": 236, "pred": "Nhận kèo với đội bạn không", "raw": "ko → không"}
+{"id": 237, "pred": "Vậy từ nay ĐBP không còn kẹt xe nữa :)))))", "raw": "V → Vậy | kh → không"}
+{"id": 238, "pred": "rồi đó tôi biết con chuột 1 mình ai đó kể rồi đó :)))", "raw": "rùi → rồi | t → tôi | 1m → 1 mình | r → rồi"}
+{"id": 239, "pred": "phải bạn học không kìa", "raw": "k → không"}
+{"id": 240, "pred": "thích thật thì ăn nói vụn về, sẽ lúng túng không biết nói gì là phải, sợ nói sai người ta nghĩ mình không tốt, người ta sẽ bớt thích mình,…", "raw": "vụng → vụn | kbiet → không biết | ngta → người ta | ko → không | ngta → người ta"}
+{"id": 241, "pred": "Chơi với bạn chỉ cần chất lượng chứ không cần số lượng", "raw": "k → không"}
+{"id": 242, "pred": "Nên làm ơn khen người mình thích nhưng bớt đi lấy người người khác thích để làm bàn đạp nâng idol mình lên nha", "raw": "ng → người"}
+{"id": 243, "pred": "Không ăn được thịt mỡ thì không ăn thịt ăn món khác đi", "raw": "K → Không | k → không"}
+{"id": 244, "pred": "năm đó bọn mì lạc nhau chỗ này này, anh chạy phía dưới, mấy chú chạy trên đèo tới lúc gặp nhau chụp được bức này", "raw": "miềng → mì | ni nì, → này này, | a → anh"}
+{"id": 245, "pred": "kêu đi học 1 tuần mà thầy cô không lên dạy", "raw": "ik → đi | hc → học | k → không"}
+{"id": 246, "pred": "vợ nuôi kéo quá đúng không", "raw": "zk → vợ | khéo → kéo | hk → không"}
+{"id": 247, "pred": "Hết kẹt xe ĐBP rồi vui ghê :))", "raw": "r → rồi | dui → vui"}
+{"id": 248, "pred": "bớt làm lại nhe bạn", "raw": "nhen boà → nhe bạn"}
+{"id": 249, "pred": "thế 4 tháng biết làm gì rồi?", "raw": "j → gì"}
+{"id": 250, "pred": "5,25 là qua môn rồi", "raw": "gòi → rồi"}
+{"id": 251, "pred": "Ê vậy mà tôi cũng tính zoom ra đọc..", "raw": "t → tôi"}
+{"id": 252, "pred": "Đi học kỳ gì mà được trợ cấp 5tr vậy, tui đi có 2tr vẫn đủ sống, tốt nghiệp bằng giỏi", "raw": "hk → học kỳ | đc → được"}
+{"id": 253, "pred": "10 năm trước tôi vẫn còn học và chơi", "raw": "trc → trước"}
+{"id": 254, "pred": "chỉ công thức video cuối đi anh", "raw": "đuy → đi"}
+{"id": 255, "pred": "đi mát xa mát gần không", "raw": "k → không"}
+{"id": 256, "pred": "kìa sau vào đi nhà nước bao ăn bao ở", "raw": "nc → nước"}
+{"id": 257, "pred": "\" Ủa sao nằm trong đây vậy con trời đất cơi nay được học sinh gì vậy con \" :)))))))", "raw": "z → vậy | j → gì | z → vậy"}
+{"id": 258, "pred": "Kể cả là đi ăn với bạn bè bới thức ăn lên cũng là vô duyên rồi chứ nói gì ra mắt gia đình nhà người yêu", "raw": "vs → với | gđ → gia đình | ny → người yêu"}
+{"id": 259, "pred": "không biết nói con mẹ gì hết luôn á", "raw": "hong → không | biếc → biết | lun → luôn"}
+{"id": 260, "pred": "cái gì vui vẻ thì mình ưu tiên :))", "raw": "cgi → cái gì"}
+{"id": 261, "pred": "số đào hoa ghê ba", "raw": "pa → ba"}
+{"id": 262, "pred": "chỉ có thể là nhân văn", "raw": "coá → có"}
+{"id": 263, "pred": "Ai chê ngon vậy là chưa xem tình cảm của Út Phượng với anh Tèo rồi", "raw": "ngấy → ngon | z → vậy"}
+{"id": 264, "pred": "Anh ơi em cũng làm mà em báo chồng em với mẹ em quá trời rồi", "raw": "chời → trời | r → rồi"}
+{"id": 265, "pred": "bà thứ 2 nói đúng ghê :))", "raw": "gke → ghê"}
+{"id": 266, "pred": "ăn không em, thi xong rồi chị bao nè =)))", "raw": "hong → không | iem, → em, | gòi → rồi | c → chị"}
+{"id": 267, "pred": "chúng ta không nói xấu chúng ta chỉ nói sự thiệt về họ thật", "raw": "cta ko → chúng ta không | cta → chúng ta | thiệc → thiệt | thâu → thật"}
+{"id": 268, "pred": "tui có chục cái quần loe kiểu này nhưng mà không có người như trên hình", "raw": "nhma k → nhưng mà không"}
+{"id": 269, "pred": "vậy cô ấy không thả thính mình nghĩa là cũng thích mình rồi", "raw": "k → không"}
+{"id": 270, "pred": "2 miếng dưa trong tủ lạnh á ăn đi", "raw": "ik → đi"}
+{"id": 271, "pred": "là ca sĩ dữ rồi đó", "raw": "dzữ → dữ | gòi → rồi"}
+{"id": 272, "pred": "Sao không ai shout out tôi vậy", "raw": "ko → không"}
+{"id": 273, "pred": "Thề đúng gout tui, thích kiểu đẹp sắc sảo tri thức lắm luôn, nhan sắc có thể phai nhạt theo thời gian nhưng khí chất không bao giờ biến mất", "raw": "k → không"}
+{"id": 274, "pred": "mới yêu quá vẻ lắm", "raw": "iu → yêu | ga → quá | dẻ → vẻ"}
+{"id": 275, "pred": "Cảm dữ mạnh đồ á", "raw": "dác → dữ | ó → á"}
+{"id": 276, "pred": "lâu lâu em khùng vậy", "raw": "z → vậy"}
+{"id": 277, "pred": "với bỏ đồ ăn vào tủ bọc lại chứ không nó nhiễm khuẩn nữa", "raw": "k → không"}
+{"id": 278, "pred": "Có hình anh RUỘT không", "raw": "a → anh | RUOT → Rượt | KO → không"}
+{"id": 279, "pred": "mình đẹp nhưng không giàu", "raw": "ko → không"}
+{"id": 280, "pred": "Makeup lên xí được rồi", "raw": "đc → được"}
+{"id": 281, "pred": "pass quần cho bạn mày đi", "raw": "m → mày | i → đi"}
+{"id": 282, "pred": "mình trước khi 20t chưa có người yêu thì cứ gặng hỏi có người yêu chưa, rồi suốt ngày nói mấy câu nghi ngờ mình không phải straight nhưng đến lúc có ny rồi thì khó chịu, tỏ vẻ không thích mình có người yêu", "raw": "ny → người yêu | ny → người yêu | k → không | k → không | ny → người yêu"}
+{"id": 283, "pred": "nếu thu nhập bạn nữ cao hơn con số đó thì tìm kiếm người phù hợp với mày hơn thôi", "raw": "ng → người | vs → với | m → mày"}
+{"id": 284, "pred": "không sao, hốt lại ăn vẫn được", "raw": "ko → không | dc → được"}
+{"id": 285, "pred": "30t mà trung niên gì trời?", "raw": "chời? → trời?"}
+{"id": 286, "pred": "Đó không phải là cá.", "raw": "hông → không"}
+{"id": 287, "pred": "Tao cũng từng có bạn thân, cũng từng vào sinh ra tử cùng cho đến 1 ngày khi tôi cần thì họ lại bảo vì tình nghĩa tôi mới giúp mày thôi", "raw": "t → tôi | t → tôi | m → mày"}
+{"id": 288, "pred": "Cha mẹ thế này thì bảo sao con nó không có phúc", "raw": "n → nó | ko → không"}
+{"id": 289, "pred": "4 bạn thằng của tôi tụi mày biết không =))", "raw": "thăn → thằng | cụa → của | t → tôi | m → mày | biếc → biết | hơm → không"}
+{"id": 290, "pred": "nên với tinh thần “work smart not hard” và “think out side the box” thì tôi chia cuốn sách thành hẳn 3 phần, hôm nào lười thì tôi đéo thèm mang sách luôn", "raw": "đ → đéo"}
+{"id": 291, "pred": "ừ thì cũng phiền lắm nhưng mà thôi vẫn nghe", "raw": "nma th → nhưng mà thôi"}
+{"id": 292, "pred": "Tôi không dùng tiktok, hesavedfunvideos rồi mở cho tôi xem", "raw": "Toi → Tôi | khong → không"}
+{"id": 293, "pred": "không đùa đâu có con nhỏ tốn đủ thứ đấy, tôi cày sml luôn đấy", "raw": "k → không | t → tôi"}
+{"id": 294, "pred": "cột sống em ổn không", "raw": "e → em"}
+{"id": 295, "pred": "Nước băng xuyên màn hình", "raw": "dăng → băng"}
+{"id": 296, "pred": "cứ bình từ thôi bà chị", "raw": "thoii → thôi | chuỵ → chị"}
+{"id": 297, "pred": "phim không được có tình yêu :))", "raw": "dc → được"}
+{"id": 298, "pred": "Đang làm bà già 80 tuổi đi đánh quái vật tự nhiên thức dậy biến thành 1 con nhỏ ất ơ nào đấy 17 tuổi", "raw": "dà → già | zật → vật | tủi → tuổi"}
+{"id": 299, "pred": "may trường mình mùa hè còn phải mang áo khoác đi mặc", "raw": "trg → trường | mik → mình"}
+{"id": 300, "pred": "Người ta không quan tâm thôi chứ không phải vô tâm", "raw": "Ngừi → Người"}
+{"id": 301, "pred": "cảm ơn ba mẹ chồng đã sang chồng ra để em được gặp già yêu thương chồng", "raw": "củm → cảm | bame ckồnq → ba mẹ chồng | sank → sang | ckồnq → chồng | e → em | đượk → được | zà → già | iu → yêu | tkươnq → thương | ckồnq → chồng"}
+{"id": 302, "pred": "Xong tương lai không còn mặng cụt, với mảng cút chín để ăn nữa", "raw": "ko → không | maign → măng | cầu → cút"}
+{"id": 303, "pred": "Thế lúc cầm tiền ai cầm cho được cái này mất cái kia mà", "raw": "dc → được"}
+{"id": 304, "pred": "Cậu chỉ cần đẹp trai là được:))", "raw": "đc:)) → được:))"}
+{"id": 305, "pred": "chừng nào đi coi xiếc vậy", "raw": "nèo → nào | dị → vậy"}
+{"id": 306, "pred": "Thời chẻ châu sóng gió các bác ạ, chúng ta giống nhau quá :))", "raw": "chẻ → chẻ | ạh, → ạ,"}
+{"id": 307, "pred": "mình nói bác tài xe ben còn lũ báo đời đua xe thì đi luôn không ai thương nhé", "raw": "ko → không"}
+{"id": 308, "pred": "ngăn rác di động trong cặp tôi :>>", "raw": "t → tôi"}
+{"id": 309, "pred": "Hải phòng không lòng vòng à", "raw": "k → không"}
+{"id": 310, "pred": "kảnh xát chính tả tới rồi đi", "raw": "trĩnh → chính | tã → tả | gòi → rồi | đei → đi"}
+{"id": 311, "pred": "cái nết y là y đúc =))", "raw": "i → y | sì → là | i → y"}
+{"id": 312, "pred": ":)))) cứ làm dần ạ rồi sẽ có lúc nói chuyện thôi", "raw": "r → rồi | nch th → nói chuyện thôi"}
+{"id": 313, "pred": "về anh nuôi anh cho đứa khác làm sao phải mếu máo :))", "raw": "a → anh | a → anh"}
+{"id": 314, "pred": "vô nghe tiếng thét đao đớn nè", "raw": "dô → vô"}
+{"id": 315, "pred": "Chúc 2 bạn luôn như vậy, luôn bên nhau dù có chuyện gì đi nữa", "raw": "j → gì"}
+{"id": 316, "pred": "học ngôn ngữ mới đi", "raw": "đy → đi"}
+{"id": 317, "pred": "Nhưng giờ toàn thất nghiệp ăn còn đéo đủ thì mua thế vẹo nào được", "raw": "h → giờ | dc → được"}
+{"id": 318, "pred": "anh ben mà đấm thì thốn không trượt cái nào", "raw": "k → không"}
+{"id": 319, "pred": "Không hiểu sao mình không thích uống trà sữa cũng uống vô khó ngủ", "raw": "K → Không | k → không | ún → uống | chaăc → cũng | ún → uống"}
+{"id": 320, "pred": "Mặp lắm rồi ông ơi", "raw": "gòi → rồi"}
+{"id": 321, "pred": "Thế chồng mình làm lương 8tr thì như nào nhỉ", "raw": "ck → chồng | nhể → nhỉ"}
+{"id": 322, "pred": "nhưng về nhà nói thì nó vãi lại cả mình, chó", "raw": "vã → vãi | choán → chó"}
+{"id": 323, "pred": "em luôn muốn làm cho bạn bè vui vẻ", "raw": "lun → luôn | mún → muốn | zui → vui | zẻ → vẻ"}
+{"id": 324, "pred": "chắc mình tui khác quá xỉu à", "raw": "mk → mình | xều → xỉu"}
+{"id": 325, "pred": "cái em kể lè chồng", "raw": "e → em"}
+{"id": 326, "pred": "hnao cãi nhau tao tí đi để tao mua sổ số =))))))", "raw": "to → tao | t → tao"}
+{"id": 327, "pred": "May quá mình lương 5 triệu", "raw": "trịu → triệu"}
+{"id": 328, "pred": "à thế người yêu tôi đang học mẫu giáo bạn ạ", "raw": "ny t → người yêu tôi | b → bạn"}
+{"id": 329, "pred": "1 tô bún bò vẫn là nhất ^^", "raw": "nhứt → nhất"}
+{"id": 330, "pred": "đọc truyện ký túc xá là màu hồng nhưng giờ mới biết nó còn đen hơn nước cống", "raw": "ktx → ký túc xá | nhưg → nhưng | h → giờ | ms → mới | bik → biết | nc → nước"}
+{"id": 331, "pred": "Người đang sống ở Nhật mở điện thoại lên kiểu", "raw": "đt → điện thoại"}
+{"id": 332, "pred": "Anh ấy vẫn 10đ nếu ảnh đẹp trai", "raw": "đz → đẹp trai"}
+{"id": 333, "pred": "hồi trước tôi cũng dụ bạn đi miết xong nhận ra là có những thứ không cùng gu thì thôi không bắt tội chúng bạn làm gì:))", "raw": "trc → trước | t → tôi | ko → không | ko → không | lgi:)) → làm gì:))"}
+{"id": 334, "pred": "chúng ta đã bị thao túng rồi", "raw": "dòi → rồi"}
+{"id": 335, "pred": "Hét xong cũng có đứa nào im đâu:))", "raw": "xog → xong | cx → cũng | đou:)) → đâu:))"}
+{"id": 336, "pred": "Xin lỗi chúng tôi chưa sẵn sàng làm mẹ =)))", "raw": "Chin → Xin"}
+{"id": 337, "pred": "có đứa cũng bị thao túng giống tôi", "raw": "t → tôi"}
+{"id": 338, "pred": "hồi nhỏ anh thích siêu lòng này lắm nè", "raw": "a → anh | thích → thích | nhưn → lòng | ned → nè"}
+{"id": 339, "pred": "thích văn học không anh trai?", "raw": "zai? → trai?"}
+{"id": 340, "pred": "không ai khác con bé đùi gà luôn á", "raw": "ko → không | pé → bé | lun → luôn | ó → á"}
+{"id": 341, "pred": "nhưng mà anh cứ mua tiếp đi em bảo no chứ có bảo không ăn nữa đâu", "raw": "nma → nhưng mà | kh → không | dou → đâu"}
+{"id": 342, "pred": "mày bị chuột như vậy cắn đúng không", "raw": "m → mày | kia → vậy | kh → không"}
+{"id": 343, "pred": "Sau này, chồng tương lai của em phải mua 2 phần, 1 phần cho con, 1 phần cho em biết chưa", "raw": "chưaaa → chưa"}
+{"id": 344, "pred": "mua bánh bao giờ bị quangthai phát hận", "raw": "bhx → bao giờ | hịn → hận"}
+{"id": 345, "pred": "vấn đề không phải là mỡ nạc mà vấn đề là bới đồ ăn trong đĩa, bạn có thể gắp cả miếng thịt rồi bỏ phần mỡ trên miếng bạn gắp đó, ăn phần thịt nạc thôi là được mà", "raw": "ko → không | đc → được"}
+{"id": 346, "pred": "vậy khổ cho giáo viên trường mình quá, cũng là trắc nghiệm nghiệm nhưng không có chắc nghiệm mà phải tự viết ra theo ý hiểu của mình, giống như viết văn vậy.", "raw": "v → vậy | gv → giáo viên | mk → mình | cx → cũng | trắc → trắc nghiệm | nhg → nhưng | ko → không | vt → viết | mk, → mình, | vt → viết | v. → vậy."}
+{"id": 347, "pred": "định đăng ký mà nick tóp tóp mình có 10 người phở lâu ai rảnh vào phở lâu êm cái", "raw": "pho → phở | pho → phở"}
+{"id": 348, "pred": "Từ hồi ổng còn trẻ vẫn không thấy ổng đẹp trai chỗ nào mà ai cũng mê", "raw": "k → không"}
+{"id": 349, "pred": "Cái việc đầu tiên phải đưa thằng con đi khám, chụp chiếu xem có sao không", "raw": "ko → không"}
+{"id": 350, "pred": "tự giác buông chứ không kêu", "raw": "hong → không"}
+{"id": 351, "pred": "hmmm, ngay từ khi biết sao sẽ về vn là tôi đã xác định book vé 1 thân 1 mình từ hn vào sg để dường rồi :)))", "raw": "sj → sao | t → tôi | đu → dường"}
+{"id": 352, "pred": "qua cô thanh chụp bô với người yêu chị ơi", "raw": "vs ny → với người yêu"}
+{"id": 353, "pred": "đọc truyện giải trí nè bạn :))))))))", "raw": "truý → trí | b → bạn"}
+{"id": 354, "pred": "cơm trao quá tr ơi", "raw": "tróa → trao | oi → ơi"}
+{"id": 355, "pred": "cũng hơi giống rồi đó", "raw": "cx → cũng | r → rồi"}
+{"id": 356, "pred": "Ủa rồi hình này ai chụp?? =))", "raw": "ròy → rồi"}
+{"id": 357, "pred": "Hấp thụ nhiệt với cản tia UV khác nhau nha mấy má ơi, bớt cãi đi", "raw": "điii → đi"}
+{"id": 358, "pred": "chuyện là gì chị nghe em biện minh ý lộn giải thích cái", "raw": "dì → gì"}
+{"id": 359, "pred": "Mới hồi sáng mình gọi bạn đây chứ ạ", "raw": "hùi → hồi | âu → ạ"}
+{"id": 360, "pred": "Cái nào quan trọng hơn thì giữ cái đó cậu nha", "raw": "c → cậu"}
+{"id": 361, "pred": "Nhân văn quá tui quen rồi", "raw": "quen → quen"}
+{"id": 362, "pred": "2$ được ổ bánh mì với ly sinh tố là xong 1 bữa rồi ấy =)))", "raw": "í → ấy"}
+{"id": 363, "pred": "Chứng tỏ xoài chua, không ngon", "raw": "ko → không"}
+{"id": 364, "pred": "cũng sắp sinh nhật tôi chẳng mong gì nhiều mong bạn tặng tôi con ip14 được rồi :))", "raw": "b → bạn"}
+{"id": 365, "pred": "Không thích mặc đồ kiểu này, khó chịu vãi", "raw": "Ko → Không"}
+{"id": 366, "pred": "Ở nhà ăn mà bới bới thức ăn như vầy mẹ tôi ụp nguyên mâm lên đầu luôn ấy chứ", "raw": "t → tôi"}
+{"id": 367, "pred": "tao áo hồng dắt mày đi dạo phố", "raw": "t → tao | m → mày"}
+{"id": 368, "pred": "Trời mày vểnh tai lên nghe cho tao :))", "raw": "m → mày | t → tao"}
+{"id": 369, "pred": "mặc này là đẹp hơn nữ mặc rồi", "raw": "r → rồi"}
+{"id": 370, "pred": "bà nói chuyện vui xỉu nhưng bà ở Đống Đa tui ở Bình Thạnh", "raw": "nch dui → nói chuyện vui"}
+{"id": 371, "pred": "Rất nhiều người sẽ đồng cảm với hình này", "raw": "ng → người | w → với"}
+{"id": 372, "pred": "Gà said: 3 năm tam tay không bằng 1 năm thái tuế ..", "raw": "tam → tam | tai → tay | k → không"}
+{"id": 373, "pred": "tại cái này buồn cười quá nên tui tag =))))))))", "raw": "bcuoi → buồn cười"}
+{"id": 374, "pred": "Vụ bới đồ ăn là vô duyên thật, không bênh được nha", "raw": "k → không | đc → được"}
+{"id": 375, "pred": "Để em khám phá vẻ đẹp tìm ẩn của anh", "raw": "e → em | a → anh"}
+{"id": 376, "pred": "vô nghe chị yêu xinh xẻo", "raw": "dô → vô | c → chị | iu → yêu"}
+{"id": 377, "pred": "chưa ai qua được màn 2 :)))", "raw": "đc → được"}
+{"id": 378, "pred": "tôi ngồi im mà drama nó tìm tôi chứ ai gảnh", "raw": "t → tôi | t → tôi"}
+{"id": 379, "pred": "đi sô 1 mình nè em", "raw": "sô → sô | e → em"}
+{"id": 380, "pred": "Chồng nhà người ta không bao giờ làm mình thất vọng", "raw": "bh → bao giờ | mk → mình"}
+{"id": 381, "pred": "ông này nói chuyện thú vị :))", "raw": "nch → nói chuyện | zị → vị"}
+{"id": 382, "pred": "chưa chắc đã làm được=))", "raw": "chua → chưa | lm → làm | dc=)) → được=))"}
+{"id": 383, "pred": "Nhiều đậu phong ngon quá", "raw": "phọng → phong"}
+{"id": 384, "pred": "nghe nói gọt ra còn ít xỉu à", "raw": "xịu → xỉu"}
+{"id": 385, "pred": "Như này chắc bị đuổi lâu rồi cậu :))", "raw": "r → rồi | c → cậu"}
+{"id": 386, "pred": "Hồi nhỏ ăn không sao mà giờ ăn tí tôm, cua, ghẹ, mực vào là trong người khó chịu + tức ngực + buồn nôn + môi thì bị ngứa rồi phồng rộp bên trong lòng môi", "raw": "ko → không"}
+{"id": 387, "pred": "tới vùng đất của mình sống đi đồ nha đầu vô vàng", "raw": "zô → vô | zụng → vàng"}
+{"id": 388, "pred": "để tôi đổi đợt học sắp tới :)))", "raw": "t → tôi"}
+{"id": 389, "pred": "ế đúng tao luôn tưởng người ta bán đồ ăn nhanh", "raw": "lun → luôn | ng → người"}
+{"id": 390, "pred": "nào cũng có lí do hết đường kinh nghiệm.", "raw": "ht đk ae. → hết đường kinh nghiệm."}
+{"id": 391, "pred": "Đéo đuối chính tả đi rồi quay lại đéo nói chuyện", "raw": "Diếc → Đéo | đúq → đuối | trính → chính | tã → tả | goy → rồi | qay → quay | đei → đéo | chiệng → chuyện"}
+{"id": 392, "pred": "Đợt mình và ngyêu cũng bị tông xe, mấy anh đi đường dừng lại nhiều lắm, có anh nọ giúp mình giải quyết để bọn mình được đi", "raw": "ngêu → người yêu"}
+{"id": 393, "pred": "Xin vé làm công chúa =))", "raw": "nàm → làm"}
+{"id": 394, "pred": "đội nón bảo hiểm luôn mới chịu à á", "raw": "ms → mới | akakka → á"}
+{"id": 395, "pred": "Mình cũng không ăn được thịt mỡ nữa thay vì bới mình chọn không ăn nữa", "raw": "Mk → Mình | k → không | dk → được | nk → nữa | mk → mình | k → không"}
+{"id": 396, "pred": "cuối cùng cũng chụp ảnh màu được rồi quá đã", "raw": "đc → được | gòi → rồi"}
+{"id": 397, "pred": "Quả này vừa đóng phạt vừa đền chắc không ít đâu :)))))", "raw": "ko → không"}
+{"id": 398, "pred": "gần giống với “có sữa chua trong tủ thằng P ăn đi nhé, có bánh ruốc sáng mai đi làm lấy mà ăn”", "raw": "thg → thằng"}
+{"id": 399, "pred": "cách nói chuyện giống cô với tôi ghê", "raw": "vs → với | toi → tôi | ghia → ghê"}
+{"id": 400, "pred": "Ở đâu tuồng vào vn thì các ông lại chặn không được.", "raw": "ko → không"}
+{"id": 401, "pred": "Rồi tăng ca nhiều lại không có thời gian thành ra cũng gây nhau bị trách đủ thứ vậy đó", "raw": "ko → không"}
+{"id": 402, "pred": "Tôi thuộc team nhan khống nên gái xinh mà mê trước đã rồi tính sau", "raw": "T → Tôi"}
+{"id": 403, "pred": "Sợ quá huhu, tôi hay mơ thấy mấy cảnh này lắm.", "raw": "t → tôi"}
+{"id": 404, "pred": "thấy mâm nào thiếu thì nhảy vào chứ sao, không nhảy vào bàn họ cô dâu chú rể ngồi luôn", "raw": "k → không"}
+{"id": 405, "pred": "Nhà mình có 2 vệ sinh tầng trên tầng dưới, lúc chỉ xài 1 viên thử cho 1 wc thôi thì thấy nó sạch hơn với nó trắng lên so với cái bồn cầu còn lại", "raw": "wc → vệ sinh | vs → với | vs → với"}
+{"id": 406, "pred": "Team đồ đen không thích mùa hè", "raw": "ko → không | thíc → thích"}
+{"id": 407, "pred": "để tao chống mắt lên xem mày cãi kiểu gì", "raw": "t → tao | m → mày | j → gì"}
+{"id": 408, "pred": "không, nhưng mà bị đánh dấu bài :))))))", "raw": "nhma → nhưng mà"}
+{"id": 409, "pred": "Thôi thì cũng mong là MC năm nay ăn cúp đi cố lắm lòi cả tỉ rồi =)))", "raw": "tĩ → tỉ | r → rồi"}
+{"id": 410, "pred": "Trước là đi học, sau là đi làm, không nên kì vọng vào bất kì mối quan hệ nào cả", "raw": "Trc → Trước"}
+{"id": 411, "pred": "Cậu ấy lại ra phim để coi rồi", "raw": "C → Cậu"}
+{"id": 412, "pred": "Thế mà không béo được mới tài chứ", "raw": "k → không | péo → béo | đc → được"}
+{"id": 413, "pred": "Về đồn thì mềm xương với chú.", "raw": "vs → với"}
+{"id": 414, "pred": "xin it's chân gà chồng không", "raw": "cko → chồng | hommie → không"}
+{"id": 415, "pred": "Ăn không có ngon không mọi người? Có chua không?", "raw": "k mn? → không mọi người? | k? → không?"}
+{"id": 416, "pred": "trúng không mà sao không có quà vậy", "raw": "k → không | k → không"}
+{"id": 417, "pred": "Người ta dùng đi chợ đồ đó để bảo vệ mọi người cũng tốt mà", "raw": "Ngta → Người ta | mt → mọi người"}
+{"id": 418, "pred": "Sorry tại thấy người ta cười vui quá cái nên cười theo ấy -\"-", "raw": "í → ấy"}
+{"id": 419, "pred": "giống tôi kêu quán bán kẹo bông gòn không mày", "raw": "t → tôi | k → không | k → không | m → mày"}
+{"id": 420, "pred": "nhất nách, chừng ta nợ bé Thu 1 lời xin lỗi", "raw": "nhứt → nhất | náck, → nách, | chúm → chừng | syn → xin | lũi → lỗi"}
+{"id": 421, "pred": "nhận vào làm nhưng lương bao nhiêu thì không nói :)))))", "raw": "ko → không"}
+{"id": 422, "pred": "Sao biết hay vậy trời", "raw": "bít → biết | z → vậy | tr → trời"}
+{"id": 423, "pred": "tui quý bả vãi lồn luôn kiểu tui nghĩ mai mốt tui giàu tui sẽ kéo bả ra khỏi những cái toxic bả đang chịu", "raw": "l → lồn"}
+{"id": 424, "pred": "như lúc mới yêu luôn", "raw": "ms → mới | lun → luôn"}
+{"id": 425, "pred": "đúng ,ko cần nhiều bạn chỉ cần bạn tốt chứ bạn mà sống như cậu thì next", "raw": "c → cậu"}
+{"id": 426, "pred": "Hướng viện chứ hỏng có hiền", "raw": "nụi → viện | chớ → chứ"}
+{"id": 427, "pred": "lớp tôi khi nghe tin học 3 tiết toán kiểu: thôi tôi đi về, đi về tụi bây ơi=)))", "raw": "t → tôi | hc → học | kỉu: → kiểu: | thoy → thôi | t → tôi | dìa, → về, | dìa → về"}
+{"id": 428, "pred": "Xưng tôi với em là chưa gì đã thấy tuyệt giời rồi", "raw": "tuỵt → tuyệt | r → rồi"}
+{"id": 429, "pred": "Tôi vái lần sau qua như vậy nữa xe tải nó húc chết mẹ đi cho có nhân có quả :))", "raw": "T → Tôi"}
+{"id": 430, "pred": "tag và không nói gì", "raw": "ko → không"}
+{"id": 431, "pred": ":)))) rủ đi nhậu, bạn mời bia, đồ ăn mọi người hùn, kiểu vậy, rẻ hơn thì mua nước mời được rồi, 10 người cũng không bao nhiêu", "raw": "mn → mọi người | z, → vậy, | đc → được | r, → rồi, | ko → không"}
+{"id": 432, "pred": "bữa tôi đưa tờ 100 thôi mà còn bị cằn nhằn rồi đó trời huống hồ gì tờ này", "raw": "t → tôi | trừi → trời"}
+{"id": 433, "pred": "Eyeliner sắc bén thì mới chém hết các đề thi được", "raw": "đc → được"}
+{"id": 434, "pred": "may quá em 3 không đi đường lộ", "raw": "k → không"}
+{"id": 435, "pred": "Nếu vậy áo 2 lớp lớp ngoài trắng để cách nhiệt, lớp trong đen để chống UV liệu có được không ta", "raw": "đc → được | ko → không"}
+{"id": 436, "pred": "trong khi bạn tôi có quy tắc 45°", "raw": "b → bạn"}
+{"id": 437, "pred": "sao xoá bài kia rồi vậy, đang có nhiệt mà ta", "raw": "rùi → rồi | zay, → vậy,"}
+{"id": 438, "pred": "Có nói quá không vậy trời.", "raw": "ko → không | zậy → vậy | chời. → trời."}
+{"id": 439, "pred": "Dương Thúy Vi là vận động viên mở bát cho đoàn Việt Nam sáng nay Riêng nội dung này thì nhiều người quan tâm ai được huy chương bạc nhiều hơn, vì huy chương vàng quá dễ đoán =))", "raw": "VĐV → vận động viên | HCB → huy chương bạc | HCV → huy chương vàng"}
+{"id": 440, "pred": "Trương Gia Nghê xinh quá, vợ cao", "raw": "xink → xinh | quớ, → quá, | kaooooo → cao"}
+{"id": 441, "pred": "Tôi không ăn thịt mỡ với da gà", "raw": "T → Tôi"}
+{"id": 442, "pred": "Cái gì cũng phải dập ngã 1 lần rồi đứng dậy làm lại cuộc đời đừng vì tất cả mà hại cho bản thân mình", "raw": "dấp → dập"}
+{"id": 443, "pred": "Tui là tui móc tay vô ống tay áo luôn :))", "raw": "zô → vô"}
+{"id": 444, "pred": "nữa tháo ra đừng cười hoài nha", "raw": "quài → hoài"}
+{"id": 445, "pred": "mà mai mốt đừng chia phần highnote cho chị nữa, để chị gánh phần visual là được rồi", "raw": "ròi → rồi"}
+{"id": 446, "pred": "muốn không làm mà vẫn có ăn như tôi thì chơi bao giờ", "raw": "ko → không | t → tôi | boc6 → bao giờ"}
+{"id": 447, "pred": "vậy là tôi với mày phải đổi tên hay là nó với nó phải đổi tên?", "raw": "v → vậy | t → tôi | vs → với | m → mày | p → phải | vs → với | p → phải"}
+{"id": 448, "pred": "vào đọc đi để đỡ trầm cảm=)))", "raw": "kảm=))) → cảm=)))"}
+{"id": 449, "pred": "lấy chồng có để lại hâu quả này không ạ:)", "raw": "ko → không"}
+{"id": 450, "pred": "con xin lỗi mẹ của con", "raw": "xinnn → xin | lũi → lỗi | cụa → của"}
+{"id": 451, "pred": "bao giờ đàn ông ngoại tình ngu ngu vậy s tr, con nhỏ đó làm mấy cái hành động mắc rồi vậy mà cũng yêu được", "raw": "b.ọ.n → bao giờ | n.g.u n.g.ố.c → ngu ngu | v → vậy | lm → làm | ó.i → rồi | v → vậy | đc. → được"}
+{"id": 452, "pred": "mọi người ôm mình 1 cái được không?", "raw": "ngừi → người | hông? → không?"}
+{"id": 453, "pred": "lương 5tr vẫn lấy được vợ", "raw": "dc → được"}
+{"id": 454, "pred": "mặt xinh mới là xinh", "raw": "xinhh → xinh"}
+{"id": 455, "pred": "kkkk ngủ như bạn yêu không có người yêu là đúng", "raw": "b → bạn | iu → yêu | khum → không | ny → người yêu"}
+{"id": 456, "pred": "đọc cmt rồi làm đi chồng yêu", "raw": "doc → đọc | roi → rồi | lua → làm | di → đi | ck → chồng | iu → yêu"}
+{"id": 457, "pred": "sắp đến ngày hoàng đạo rồi đề nghị kiêng nhé", "raw": "r → rồi"}
+{"id": 458, "pred": "em đéo có bỏ anh đi mà", "raw": "đừnk → đéo | ank → anh | màk → mà"}
+{"id": 459, "pred": "Không đeo bao tay vào", "raw": "Ko → Không"}
+{"id": 460, "pred": "Chụp HS thôi chứ sao cứ lấy cây xoài làm vật trang trí vậy", "raw": "dị → vậy"}
+{"id": 461, "pred": "đi thăm bà không kìa =)))", "raw": "khum → không"}
+{"id": 462, "pred": "tưởng mình là hoa quỷ hả", "raw": "mìnk → mình | quậu → quỷ | hã → hả"}
+{"id": 463, "pred": "bài viết gợi nhớ tuổi thơ dữ dội của các bé chẻ", "raw": "pé → bé"}
+{"id": 464, "pred": "y chang Starry Night của Van Gogh luôn", "raw": "lun → luôn"}
+{"id": 465, "pred": "mốt không triệu vậy nha bạn mình ơi :))", "raw": "hong → không | chưi → triệu | dị → vậy"}
+{"id": 466, "pred": "Đang nói tui đó hả trời", "raw": "tr → trời"}
+{"id": 467, "pred": "Có ai nghe tiếng lưới giống mình không ?", "raw": "k → không"}
+{"id": 468, "pred": "Nghe vui quá vô thôi", "raw": "zui → vui | dô → vô"}
+{"id": 469, "pred": "3 hôm nữa lại có bài thư kí trưởng hiệp hội xxx đi lên bằng quan hệ với các quan chức khác thì tôi cười ỉa", "raw": "t → tôi | ẻ → ỉa"}
+{"id": 470, "pred": "1 đàn đực nhảy vô đất đá túi bụi 1 cô gái.", "raw": "đ.ấ.m → đất | đ.á → đá"}
+{"id": 471, "pred": "Vậy là CEO rồi đòi hỏi gì nữa bà chỉ có 4,75 còn thiếu 0,5 nữa là có thể coi là trên trung bình rồi :))", "raw": "Zậy → Vậy | ceo → CEO | ùi → rồi | thíu → thiếu | r → rồi"}
+{"id": 472, "pred": "Thì cũng giống như mặt trời chiếu vào cửa sổ , nếu rèm màu sáng càng sáng thì vẫn trong phòng vẫn bị chiếu không thể cản hết được , còn nếu rèm màu tối cụ thể màu đen xì thì cản tương đối đến 98% kiểu vậy", "raw": "k → không | đc → được"}
+{"id": 473, "pred": "Má mỗi lần tôi thấy mấy cái meme này là đầu tôi auto nghĩ tới mày luôn á bé =))))))))", "raw": "t → tôi | t → tôi | m → mày | lun → luôn | pé → bé"}
+{"id": 474, "pred": "Gà said \"kao khổ quá mà\"", "raw": "kao → tao"}
+{"id": 475, "pred": "Này người ta gọi là mắt hủ nhìn người thấy gay hả", "raw": "ngta → người ta"}
+{"id": 476, "pred": "bé thu ác quá đi", "raw": "đy → đi"}
+{"id": 477, "pred": "mi cũng phải nghe nhưng gì tôi nghe", "raw": "cx → cũng | nhx → nhưng | j → gì | t → tôi"}
+{"id": 478, "pred": "Bây giờ ngửi cái gì hơi nồng 1 tí thôi (thg là mùi thơm) là cái mũi tôi nó nhảy cha cha cha luôn rồi", "raw": "Bh → Bây giờ | thg → thường | lun → luôn | gòi → rồi"}
+{"id": 479, "pred": "rồi mặc áo trắng 1 bữa là như cháo lòng ngay", "raw": "r → rồi"}
+{"id": 480, "pred": "Chứ bao nhiêu năm không được bạn nào tặng quà", "raw": "bnh → bao nhiêu | ko → không"}
+{"id": 481, "pred": "Mỗi lần mơ thấy cái gì tốt đẹp là cứ y như rằng nó là mơ, mơ như thật vậy, tỉnh lại nhớ lại kí ức trong mơ muốn khủng hoảng thật sự", "raw": "dị, → vậy,"}
+{"id": 482, "pred": "Ăn thì hại thật nhưng mà nó ngon lắm quý vậy ạ", "raw": "thậc → thật | dị → vậy"}
+{"id": 483, "pred": ":)))))))) cô T tên là gì vậy mọi người mình đọc mà đoán không ra", "raw": "hỏng → không"}
+{"id": 484, "pred": "Show hả như nhau thôi mình ủng hộ nhan sắc :)))))", "raw": "hat → hả"}
+{"id": 485, "pred": "balo tôi còn có ngăn để rác riêng", "raw": "t → tôi"}
+{"id": 486, "pred": "đi thử xem giống review không", "raw": "k → không"}
+{"id": 487, "pred": "Có khi nào rửa tiền không chứ nhà giàu cũng không đến mức mù quáng như vậy chứ @@", "raw": "ko → không"}
+{"id": 488, "pred": "Bà Dĩnh càng ngày càng đẹp mặn mà đằm thắm, bây giờ còn có cái khi chất thanh đạm dịu dàng như nước nữa", "raw": "bâyh → bây giờ"}
+{"id": 489, "pred": ":))) ngồi làm bài kế mấy anh chị chơi đánh bài tấu hài gánh nhịn không cười", "raw": "quánh → đánh | gáng → gánh | k → không"}
+{"id": 490, "pred": "me ta tâm lí quá thôi tôi miếng, mày miéng ăn cho mẹ vui lòng", "raw": "thoi → thôi | t → tôi | m → mày | m → mày"}
+{"id": 491, "pred": "Câu nói làm anh em hoang mang nha", "raw": "ae → anh em"}
+{"id": 492, "pred": "phối lại nghe chán ỉa, mà giọng chi nghe hay hơn 3 bà thế", "raw": "ẻ, → ỉa, | tq → thế"}
+{"id": 493, "pred": "mình phải tập tành cho sang lên nha :)))))", "raw": "nhoa → nha"}
+{"id": 494, "pred": "tao với bạn chơi với nhau đã lâu", "raw": "t → tao | vs → với | b → bạn | vs → với"}
+{"id": 495, "pred": "Tự hạ thấp giá trị bản thân thì hỏi sao người ta lại không cần mình", "raw": "ngta → người ta | k → không"}
+{"id": 496, "pred": "Tóc như này thì phải xài serum nên tớ thôi", "raw": "thoy → thôi"}
+{"id": 497, "pred": "Kiếp trước chị gái cứu cả thế giới ạ:)))", "raw": "c → chị"}
+{"id": 498, "pred": "10tr mà không có ý chí vươn lên thương菲尔 đúng là không biết bao nhiêu cho đủ", "raw": "ko → không | thf → thương菲尔"}
+{"id": 499, "pred": "Rồi còn món gì làm được gỏi gà nữa không", "raw": "hônggg → không"}
+{"id": 500, "pred": "Anh chồng và những người bạn đó thật sự rất tuyệt ạ.", "raw": "A → Anh | ck → chồng | b → bạn"}
+{"id": 501, "pred": "14.2 không quà chia tay nha", "raw": "k → không | ct → chia tay"}
+{"id": 502, "pred": "anh ấy 10 điểm… nhưng… không có nhưng", "raw": "k → không"}
+{"id": 503, "pred": "Không sợ giận mà đòi hoài không trả.", "raw": "K → Không | k → không"}
+{"id": 504, "pred": "Mình tháng cũng kiếm được 100triệu nhưng bị trừ đầu trừ cuối còn có 2tr thôi", "raw": "đc → được"}
+{"id": 505, "pred": "Không mơ mộng 1 thừa kế kết xù mà là ngày dài tháng rộng rơi rụng từ từ,đến khi ông chán hoặc ông ngủm không có thừa kế thì bạn này đã tích lũy 1 mớ rồi", "raw": "Ko → Không | ko → không | bn → bạn"}
+{"id": 506, "pred": "thưởng 2-3 năm đầu sẽ cảm giác 2 người không hợp nhau , muốn buông bỏ.", "raw": "k → không"}
+{"id": 507, "pred": "khó thế cũng nghĩ ra được", "raw": "dc → được"}
+{"id": 508, "pred": "10tr vẫn sống được nhưg ở mức trung bình, muốn mua thứ mình thích, sèm ăn chi ăn thoải mái không cần ngược thì vẫn phải lăn ra mà làm", "raw": "lưu → lúc | trug → trung | k → không | nghic → ngược"}
+{"id": 509, "pred": "chúng ta cười nguyên năm, cuối năm toàn 8-9.", "raw": "cừi → cười"}
+{"id": 510, "pred": "Chúc mừng em và gia đình", "raw": "e → em | gđ → gia đình"}
+{"id": 511, "pred": "Phần tiếp theo có chưa mọi người", "raw": "ng → người"}
+{"id": 512, "pred": "bánh bèo dành hết trơn, tức à", "raw": "ak → à"}
+{"id": 513, "pred": "hèn nhưng mà vẫn là nhân vật chính của drama :)))", "raw": "hèng → hèn | nv → nhân vật"}
+{"id": 514, "pred": "chắc không té re đâu ha…", "raw": "c-chắc → chắc | hông → không"}
+{"id": 515, "pred": "mình thì không uống sữa chứ những thứ còn lại không bỏ sót cái nào", "raw": "ko → không | ki → không"}
+{"id": 516, "pred": "mệt mỏi quá thì có thêm sự lựa chọn nè", "raw": "mệc → mệt"}
+{"id": 517, "pred": "đi đo kính liền cho tôi :))))", "raw": "t → tôi"}
+{"id": 518, "pred": "Đúng vô duyên thật còn kêu nỗi gì nữa, người ta nói tự nhiên như ở nhà chả lẽ ở nhà bà không mặc áo vô sang nhà người yêu ăn cơm cũng không mặc luôn", "raw": "nta → người ta | k → không | zú → vô | ny → người yêu | k → không"}
+{"id": 519, "pred": "Bạn với chú ai cũng dễ thương hết =)))", "raw": "zới → với | dth hếc → dễ thương hết"}
+{"id": 520, "pred": "tôi thấy bạn cũng phải thấy!", "raw": "cg → cũng"}
+{"id": 521, "pred": "Cẩn thận người yêu mình chưa đẻ ý :))))))", "raw": "ngy → người yêu"}
+{"id": 522, "pred": "cuộc đời vô vị thì đọc đi cho có thêm tý gì vị", "raw": "gia → gì"}
+{"id": 523, "pred": "vậy đó hả anh ở Úc", "raw": "zay → vậy"}
+{"id": 524, "pred": "Thuyền này tôi xin chèo", "raw": "t → tôi"}
+{"id": 525, "pred": "Ở nghệ an hôm tôi về quê ở hưng nguyên nhà nào cũng có cây xoài trĩu quả, lý do không bứt là gần như nhà nào cũng có, ngoài dọc đường cũng đầy ra :))", "raw": "ko → không"}
+{"id": 526, "pred": "Ta nguyện ăn cơm chó này", "raw": "chos → chó"}
+{"id": 527, "pred": "vợ ở nhà thằng khác nó chơi con thì nó đánh", "raw": "vk → vợ"}
+{"id": 528, "pred": "Dạo này tao thấy mày hơi ghản", "raw": "t → tao | m → mày | gảnk → ghản"}
+{"id": 529, "pred": "Tự dưng giờ tôi ước chipu có thiên phú âm nhạc nhiều thêm chút ( ơi ˙̫̮ ơi )", "raw": "t → tôi | nhìu → nhiều | ( ꈨຶ ˙̫̮ ꈨຶ ) → ( ơi ˙̫̮ ơi )"}
+{"id": 530, "pred": "hoá ra chấm máy là như này", "raw": "nnay → như này"}
+{"id": 531, "pred": "Rõ ràng cái hết vui áp lực", "raw": "dui → vui"}
+{"id": 532, "pred": "Đồ khô nó mới chụp hình đăng lên được đó, chứ thử đồ nước xem, lại chả đi thay quần trước chứ tâm trí đâu chụp với chết", "raw": "đc → được | vs → với | choẹt → chết"}
+{"id": 533, "pred": "Có vay có trả vay xong không muốn trả còn đi hành hung vô tù ăn cơm tù khỏi lo cơm áo gạo tiền khỏi cần đi vay nợ nữa", "raw": "kh → không | dô → vô"}
+{"id": 534, "pred": "Hồi vọng nhận được nhà và xe", "raw": "Hỷ → Hồi"}
+{"id": 535, "pred": "Lấy em này em bực em ném tiền có mà nát mặt.", "raw": "e → em | e → em | e → em"}
+{"id": 536, "pred": "Bữa nhớ trường c2 c3 quá quả không kịp lớn đúng bằng đầu ngón tay", "raw": "trg → trường | k → không"}
+{"id": 537, "pred": "không biết giống của anh làm không", "raw": "k → không | a → anh | lm → làm | k → không"}
+{"id": 538, "pred": "Rồi coi mặt nó đi dạo phố có vui không?", "raw": "dui → vui | khum? → không?"}
+{"id": 539, "pred": "nếu là em ,e sẵn sàng lắng nghe từ những chuyện nhỏ nhất vợ chia sẻ", "raw": "e → em | e → em | vk → vợ"}
+{"id": 540, "pred": "ở đến năm 30t thì đăng kí vào viện dưỡng lão nữa là vừa :))", "raw": "dki → đăng kí"}
+{"id": 541, "pred": "Chứ không phải vô làm khó xe con trang trí xe xíu cũng làm khó được", "raw": "k → không | dkm → được"}
+{"id": 542, "pred": "Dưa hấu sấy khô đây", "raw": "đấyy → đây"}
+{"id": 543, "pred": "chị thử xem, em phụ hoạ lai chim cho hết", "raw": "xemmm, → xem, | chim → chim | hhhhh → hết"}
+{"id": 544, "pred": "Chị cuối dễ thương ha", "raw": "thưn → thương | haaaa → ha"}
+{"id": 545, "pred": "sao nạ lòng dữ vậy", "raw": "s → sao | nạ → nạ | nùng → lòng | dzữ → dữ | dzị → vậy"}
+{"id": 546, "pred": "Thử mang tỏi theo người xem tin nhắn.", "raw": "tn. → tin nhắn."}
+{"id": 547, "pred": "Lại chuẩn bị: \"Kính thưa Hội Đồng xét xử,trong lúc nóng giận bị cáo đã không nhận thức và kiểm soát được hành vi của mình,gây hậu quả nghiêm trọng cho bị hại và cho xã hội", "raw": "đc → được | XH → xã hội"}
+{"id": 548, "pred": "Rồi rồi cho em coi con cá thiệt đấy", "raw": "Ròi → Rồi | ròi → rồi | thiệc → thiệt | đy → đấy"}
+{"id": 549, "pred": "dạo này rảnh làm nên chấm cái", "raw": "lm → làm"}
+{"id": 550, "pred": "Chúc bạn thật nhiều sức khỏe để chiến thắng bệnh tật", "raw": "b → bạn"}
+{"id": 551, "pred": "hồi xưa ông bô đẹp trai vãi ò", "raw": "đzai → đẹp trai"}
+{"id": 552, "pred": "Sống trong lo sợ đồng tiền, mua không dám mua, ăn không dám ăn,..", "raw": "ko → không | ko → không"}
+{"id": 553, "pred": "Làm cũng như không làm", "raw": "ko → không"}
+{"id": 554, "pred": "15p hơi ít, 45p đi", "raw": "ik → đi"}
+{"id": 555, "pred": "Chúc bạn mau khoẻ nhé, cám ơn chia sẻ của bạn", "raw": "b → bạn | b → bạn"}
+{"id": 556, "pred": "Tôi luôn chủ động nhắn tin mà nhận lại sự phũ của nó thôi,kiểu như mình là cái gì với nó", "raw": "T → Tôi | j → gì | vs → với"}
+{"id": 557, "pred": "anh tôi đỉnh vcl chớ đâu như đại sứ duma jack5tr", "raw": "t → tôi"}
+{"id": 558, "pred": ":))) cần mượn Mi nhé không em", "raw": "nơ → nhé | kh → không"}
+{"id": 559, "pred": "không cười làm trớ =)))))))))))))", "raw": "ko → không | tróa → trớ"}
+{"id": 560, "pred": "lâu lắm rồi không đéo cái này", "raw": "gòi → rồi | khum → không | đu → đéo | nì → này"}
+{"id": 561, "pred": "học hành đi bạn nhá, đừng truyện trò nữa", "raw": "pạn → bạn | nx → nữa"}
+{"id": 562, "pred": "Tóc tôi màu đen nhưng nó không mượt", "raw": "ko → không"}
+{"id": 563, "pred": "Lúc đó khu tôi mong mấy anh chị trẻ nhé đừng có đi biểu tình đập phá để tạo cớ cho TQ bảo hộ dân nó mà khai hỏa.", "raw": "t → tôi | chụy → chị | nghé → nhé"}
+{"id": 564, "pred": "oke nhưng mà 20k/h em nhé", "raw": "nhma → nhưng mà | e → em"}
+{"id": 565, "pred": "34 tôi có 1800 cp flc", "raw": "t → tôi"}
+{"id": 566, "pred": "Thay vì đi hỏi wc ở đâu thì tôi ra quán cà phê gần đó mua 1 cốc rồi đi :)))", "raw": "r → rồi"}
+{"id": 567, "pred": "Ê viên này với tôi mới là đỉnh của chóp nha :)))))", "raw": "t → tôi"}
+{"id": 568, "pred": "cảnh này quen vậy trời", "raw": "v → vậy"}
+{"id": 569, "pred": "dành cho bạn yêu", "raw": "iu → yêu"}
+{"id": 570, "pred": "Ăn này không em làm cho", "raw": "hong → không"}
+{"id": 571, "pred": "bảo bố em tổ chức sinh nhật cho Bông đi", "raw": "e → em | snhat → sinh nhật"}
+{"id": 572, "pred": "tôi với bạn cặp đôi song sát, đéo biết yên bình là gì =)))))))", "raw": "đ → đéo"}
+{"id": 573, "pred": "200k 1 quả bảo bố em cũng không dám", "raw": "ko → không"}
+{"id": 574, "pred": "anh chuẩn bị tâm lí dần nha", "raw": "cbi → chuẩn bị"}
+{"id": 575, "pred": "giả bộ tao tung mày hứng đi", "raw": "m → mày | ik → đi"}
+{"id": 576, "pred": "vào xin ảnh kia hộ tôi cái =)))", "raw": "t → tôi"}
+{"id": 577, "pred": "nhìn mà nghẹt mũi giùm luôn á :))))", "raw": "dùm → giùm | é → á"}
+{"id": 578, "pred": "Chắc không nhớ lần thi trước thanh niên indo bị giã gạo khi định solo với trưởng đoàn VN :))", "raw": "ko → không | trc → trước | vs → với"}
+{"id": 579, "pred": "Bọc màng bọc toàn bộ vào", "raw": "tp → toàn bộ"}
+{"id": 580, "pred": "nhanh thiệt, tôi mới chỉ coi demo cái phim lật mặt lên đời này, mà đã nhìn page chế memes rồi", "raw": "t → tôi"}
+{"id": 581, "pred": "Trùm cuối không bao giờ làm ta thất vọng", "raw": "ko → không | h → giờ"}
+{"id": 582, "pred": "Sợ nhất mấy loại trông con không cẩn thận,trẻ con nó không biết gì sang đường nguy hiểm cho cả nó cả người khác", "raw": "ko → không | ko → không"}
+{"id": 583, "pred": "\"Anh đây bé ơi\" trời ơi vậy thôi", "raw": "chồi → trời | ôi → ơi | dệ → vậy | thưowngggggg → thôi"}
+{"id": 584, "pred": "hội người hèn và tự kỷ vn", "raw": "ng → người | kỉ → kỷ"}
+{"id": 585, "pred": "Vui khi eo của chồng tôi = tôi", "raw": "Zui → Vui | ck → chồng"}
+{"id": 586, "pred": "chắc người ngồi trên xe cũng hú hồn dữ", "raw": "ng → người"}
+{"id": 587, "pred": "điều quan trọng là bao giờ bao cám cò được xuất khẩu", "raw": "bh → bao giờ"}
+{"id": 588, "pred": "lúc làm chưa cưới vợ, giờ lấy vợ mới thêm 2 đứa con nữa mới xong.", "raw": "vk, → vợ, | vk → vợ"}
+{"id": 589, "pred": "Nếu bạn cứ ôm đồm 1 mình thì không ai hiểu được sự vất vả của bạn đâu.", "raw": "b → bạn | k → không | dc → được | b → bạn"}
+{"id": 590, "pred": "Thu nhập cậu vững không cậu", "raw": "c → cậu | ko → không | c → cậu"}
+{"id": 591, "pred": "Đòi mà nta k rep thì ltn", "raw": "ntn → nói chuyện"}
+{"id": 592, "pred": "Chắc người yêu mình mới đang lớp 6, chị mắc võng ra nằm rồi em cứ lo học đi chị đợi không", "raw": "ny → người yêu | r → rồi | e → em | dk → không"}
+{"id": 593, "pred": "chồng chất nỗi đau và con tim băng ra", "raw": "já → ra"}
+{"id": 594, "pred": "thảo nào người yêu mình bắt nạt mình ghê vậy", "raw": "ngyeu → người yêu | z → vậy"}
+{"id": 595, "pred": "tự dưng em nhớ đến con chuột lang nuớc lai trái kiwi trong lời phêreen quá chị em :)))", "raw": "p’freen → phêreen"}
+{"id": 596, "pred": "nước mắt em lau bằng ngành học mới thôi", "raw": "thui → thôi"}
+{"id": 597, "pred": "coi mà nói chuyện lợi với tui", "raw": "coai → coi | nchien → nói chuyện"}
+{"id": 598, "pred": "Nhưng công nhận bạn vô duyên thật đéo phải là tự nhiên như ở nhà đâu", "raw": "éo → đéo"}
+{"id": 599, "pred": "Quá xứng đáng, chúc mừng em", "raw": "e → em"}
+{"id": 600, "pred": "ủa vậy cuối cùng có ra được không", "raw": "dị → vậy"}
+{"id": 601, "pred": "Thời tới rồi mấy chị ơi cô dì chú bác ơi, thời tới cản không kịp, chuẩn bị được làm diễn viên rồi", "raw": "gòi → rồi | cỵ → chị | ei → ơi | hok → không | cb đc → chuẩn bị được | dòi → rồi"}
+{"id": 602, "pred": "Coi phim của chồng yêu xong là sứt mẻ khỏi lành", "raw": "ck → chồng | iu → yêu"}
+{"id": 603, "pred": "Làm vậy đi ku rồi bã cho mày cái nịt", "raw": "z → vậy | m → mày"}
+{"id": 604, "pred": "Điên lắm mà chẳng giám lệch để mong nó trả", "raw": "n → nó"}
+{"id": 605, "pred": "9 bản đời day rồi", "raw": "nu9 → 9 | real → đời | royyy → rồi"}
+{"id": 606, "pred": "ly trà sữa big size trong tủ lạnh đâu rồi", "raw": "tsua → trà sữa | rùii → rồi"}
+{"id": 607, "pred": "Tôi má nhỏ kia hiểu =))", "raw": "T → Tôi | moq → má"}
+{"id": 608, "pred": "Tui vãi chị 2 cách nhau 7 tuổi, đại chiến 800 hiệp mũi ngài:33333", "raw": "zứi → vãi | nhao → nhau | tủi, → tuổi,"}
+{"id": 609, "pred": "Bởi vậy, balo lúc nào cũng có cái túi bóng để dành khi mua hàng ở chồng, tiện bỏ rác vào", "raw": "z, → vậy, | ck, → chồng,"}
+{"id": 610, "pred": "Vui ông nội tôi chứ vui", "raw": "t → tôi"}
+{"id": 611, "pred": "đáng lẽ xưa anh nên đi du học ở thế giới mong đúng", "raw": "a → anh | TĐ → thế giới | mơid → mong"}
+{"id": 612, "pred": "không biết ai mới là sếp haha", "raw": "k → không"}
+{"id": 613, "pred": "Này thì cướp vợ anh này", "raw": "a → anh"}
+{"id": 614, "pred": "là chốt 9h tối ngày 9.5 có kết quả cho cuộn phim về cuộc đời agency đúng không ad", "raw": "ko → không"}
+{"id": 615, "pred": "Thế nhà mình ngược lại , người không ăn được mỡ là mẹ chồng mình, ngồi bữa ăn bới bới , cầm đũa gảy hết đĩa thịt lại đến bát dưa sung, dưa sung cũng gảy bung bét , chả hiểu tìm quả sung gắn vàng hay gì ,nhìn khó chịu .", "raw": "ng → người | ko → không | đc → được | ck → chồng"}
+{"id": 616, "pred": "trong khi đó nó vẫn up ảnh lên wall và rep cmt của người khác rất lẹ nha và rồi đó, chuyện kết thúc lãng xẹt vậy à hơn 3 năm rồi và tôi vẫn khs nó lại hành động nt, đúng là đời hồi đó ngày nào tôi cũm nghĩ về chiện với nó xong ngồi khóc bù lu bù loa, đầu tôi còn hiện ra 7749 kịch bản yêu - hận giữa bb với nhau, và nvc tất nhiên là nhỏ đó với t r giờ nhiều lúc nghĩ lại vẫn buồn á nma hok có khóc nữa, mà từ lúc ấy t cũm k dám thân thiết với ai như t từng thân với nó nữa rồi, sợ mà", "raw": "ngk → người khác | r → rồi | chiện → chuyện | z → vậy | r → rồi | t → tôi | t → tôi | t → tôi | r, → rồi, | ma → mà | hok → không | t → tôi | cũm → cũng | t → tôi | r → rồi, | ma → mà"}
+{"id": 617, "pred": "Chính tôi đang nghèo kiết xác nhưng không dám hỏi nợ", "raw": "k → không"}
+{"id": 618, "pred": "Lo mà học sang năm mà thi đại học nữa nhé anh bé", "raw": "nựa → nữa"}
+{"id": 619, "pred": "đã kẹt gặp mấy cha xe lớn lane xe máy đi hàng 3 bố ai mà không kẹt cho được .", "raw": "ko → không"}
+{"id": 620, "pred": "chứ không phải im lặng, block, cạch mặt họ đời đời hả?", "raw": "k → không"}
+{"id": 621, "pred": "Ở VN mà như này tôi đi vội", "raw": "t → tôi"}
+{"id": 622, "pred": "Ai bảo 2 ông nhẹ nhàng quá làm gì :)))", "raw": "lmj → làm gì"}
+{"id": 623, "pred": "Nè câu của bạn nè", "raw": "b → bạn"}
+{"id": 624, "pred": "tụi mình đi cast thôi bà ơi, thời tới rồi", "raw": "thôy → thôi | pà → bà | ơiii, → ơi, | rrrrr → rồi"}
+{"id": 625, "pred": "sạch thì chưa thấy được cái đỡ bị mùi", "raw": "đc → được"}
+{"id": 626, "pred": "mình nhịn ăn sáng cũng không đói và thấy không có vấn đề gì cả.", "raw": "ko → không | ko → không | vde → vấn đề"}
+{"id": 627, "pred": "cho mượn tiền đi du lịch", "raw": "lịt → lịch"}
+{"id": 628, "pred": "Fb tôi không thấy chúng nó spoil phim Lật mặt nữa mà nhìn quá trời lật mặt memes", "raw": "t → tôi | cno → chúng nó | nk → nữa"}
+{"id": 629, "pred": "tin nhắn này thì chỉ có người hèn mới sống thảnh thơi", "raw": "tnay → tin nhắn này | ng → người | hèng → hèn"}
+{"id": 630, "pred": "bà lướt trúng bao giờ chưa", "raw": "bh → bao giờ"}
+{"id": 631, "pred": "dạo này em phúc hậu ghê", "raw": "e → em | gke → ghê"}
+{"id": 632, "pred": "tôi kiếm được 5tr ở tuổi 16 là móc két mẹ", "raw": "t → tôi | đc → được"}
+{"id": 633, "pred": "Không nhận Xin lỗi, giảng hòa bạn nhé", "raw": "K → Không"}
+{"id": 634, "pred": "Quan trọng là mặt người ta xinh", "raw": "ng → người"}
+{"id": 635, "pred": "vô đi cho ổn định", "raw": "dzô → vô"}
+{"id": 636, "pred": "Năm nay không có măng cụt chín ăn rồi", "raw": "ko → không"}
+{"id": 637, "pred": "bà nói chuyện vui quá bữa nào mình đi chơi không", "raw": "nch → nói chuyện | qá → quá | hong → không"}
+{"id": 638, "pred": "Bạn nên nhìn nhận lại bản thân để tự sữa chữa trước rồi vợ chồng ngồi lại tâm sự với nhau", "raw": "vk → vợ | ck → chồng"}
+{"id": 639, "pred": "mấy năm trước mất điện nguyên ngày", "raw": "trc → trước"}
+{"id": 640, "pred": "cứ bình tĩnh :)) 2 năm nữa chị mới gặp người yêu chị", "raw": "ny → người yêu"}
+{"id": 641, "pred": "Không có khóc nha, nín nha", "raw": "khók → khóc"}
+{"id": 642, "pred": "em vô nằm với chị em như đéo xong ngóng nước đau lòng", "raw": "vs → với | e → em | đr → đéo | xg → xong | ngợp → ngóng"}
+{"id": 643, "pred": "gì vậy trời 30t mà trung niên gì, tôi 35t rồi còn đi gắp thú bông với chồng yêu nè huhu ~", "raw": "trđuuu → trời | t → tôi | gòi → rồi | ck → chồng | iu → yêu"}
+{"id": 644, "pred": "Bảo bạn vô duyên vì bạn ăn mà bới bới chứ đâu phải vì bạn không ăn thịt mỡ", "raw": "ko → không"}
+{"id": 645, "pred": "em còn thở được không vậy", "raw": "dc → được | hok → không | z → vậy"}
+{"id": 646, "pred": ", không biết cmt sao", "raw": "ko → không | bit → biết"}
+{"id": 647, "pred": "người anh em có làm được việc không :))", "raw": "ae → anh em | dc → được | k → không"}
+{"id": 648, "pred": "Em chưa có kinh nghiệm, không uống được bia rượu, không biết công ty mình lấy mấy điểm thanh lịch ạ??", "raw": "cty → công ty"}
+{"id": 649, "pred": "khỏi phải diễn nữa đi", "raw": "đy → đi"}
+{"id": 650, "pred": "Đàn ông thích ngọt đôi khi thích được tán dương nên mình nghĩ bạn nên mở lòng với chồng, chồng làm gì tốt thì mình khen với động viên ck cũng chẳng mất mát gì mà ổng lại vui ổng sẽ thấy được người bạn đời mình ủng hộ", "raw": "ck, → chồng, | ck → chồng"}
+{"id": 651, "pred": "Màu cam nâu supernova của Bobbi Brown với màu đỏ ruby của Kiko ạ Ọ v Ọ", "raw": "vs → với | ọ → ạ | ọ → ạ"}
+{"id": 652, "pred": "TLD vừa trong trẻo vừa ngọt ngào nhìn một lần liền ấn tượng đẹp điên đảo tâm hồn tao aaaaaa", "raw": "kao → tao"}
+{"id": 653, "pred": "Anh em mà sao kỳ vậy.", "raw": "AE → Anh em"}
+{"id": 654, "pred": "ủa được vừa mới nói về cái này phải không anh", "raw": "đcm → được | 0 → không"}
+{"id": 655, "pred": "tóc không nhuộm nhưng vẫn cháy, ý là cháy nắng", "raw": "khong → không"}
+{"id": 656, "pred": "đang đói định đi ăn, nguyên chiếc xe du lịch tấp vô tôi muốn xỉu ngang", "raw": "zô → vô | t → tôi | xĩu → xỉu | ngang → ngang"}
+{"id": 657, "pred": "Hết nốt hôm nay unfollow page thứ 3 vô lại", "raw": "dô → vô"}
+{"id": 658, "pred": "bạn ren mà hiểu đựt", "raw": "dựt → được"}
+{"id": 659, "pred": "Đừng có hỏi em thích hay không mà cứ tặng luôn đi nhá:))", "raw": "thít → thích | khum → không"}
+{"id": 660, "pred": "Tẩy trang đi xem sao, chứ tin không được các mình mình trung", "raw": "ko → không | dc → được | muội → mình | muội → mình"}
+{"id": 661, "pred": "Tôi đọc xong tôi cũng cười nè xa", "raw": "cừi → cười | nà → nè | xaoooo → xa"}
+{"id": 662, "pred": "Hợp lý mà tôi có thấy Kiên sai chỗ nào đâu.", "raw": "t → tôi"}
+{"id": 663, "pred": "trời bữa tôi đi với bạn tôi, đang ngồi hồi hiu tình cảm nó nói tôi là có 1 cặp nam nữ đang...nhau ở dưới hồ, mà t thấy thật nha, bà kia còn nhún nhún nữa", "raw": "tr → trời | t → tôi | vs → với | t, → tôi, | hiu → hồi | tnhien → tình cảm | t → tôi | tht → thật"}
+{"id": 664, "pred": ":)))))))) mốt mời luôn vợ chồng cho đủ nhé", "raw": "lun → luôn | zk → vợ | ck → chồng"}
+{"id": 665, "pred": "đi cmm xẩy ra ở một làng quê bbr", "raw": "địx → đi"}
+{"id": 666, "pred": "Eo thề ,em lướt vội mà em tưởng chị không đó , xin lỗi vì sợ vô tri này nhưng mà cho em há há đã", "raw": "khum → không"}
+{"id": 667, "pred": "hồi c1 hay c2 tôi học thêm anh văn cũng có đề như này xong tôi viết về nhỏ \"bạn thân\" thiệc nè", "raw": "t → tôi | cũm → cũng | t → tôi | vt → viết"}
+{"id": 668, "pred": "Không ăn được thì né luôn đi", "raw": "Ko → Không"}
+{"id": 669, "pred": "Còn lên cả bản tin tv, tôi còn nói con nít giờ ghê vậy, nghĩ ra được trò này luôn", "raw": "t → tôi"}
+{"id": 670, "pred": "các mẹ yêu của mới với", "raw": "iu → yêu | mthu → mới"}
+{"id": 671, "pred": "Tối nay ông tài xế sẽ đem luật sư qua nhà ad và live tream khóc lóc coi ai lòi trí", "raw": "trỹ → trí"}
+{"id": 672, "pred": "vừa phê thôi để chú còn thở", "raw": "phẻi → phê | thoi → thôi"}
+{"id": 673, "pred": "tôi có người yêu rồi anh em", "raw": "t → tôi | ny → người yêu | ae → anh em"}
+{"id": 674, "pred": "chỉ muốn biết vậy thôi", "raw": "bít → biết | zay → vậy | thui → thôi"}
+{"id": 675, "pred": "khéo ít nữa đi quân sự đợt 2 được khuyến mãi bạn này nhở :)))", "raw": "qsu → quân sự"}
+{"id": 676, "pred": "Học sinh mình thích mấy túi kiểu này lắm", "raw": "Hs → Học sinh"}
+{"id": 677, "pred": "Ờ cứ nằm như này được sinh nhật to, cái đứa quét nhà rửa bát thì chả bao giờ được tổ chức", "raw": "h → giờ"}
+{"id": 678, "pred": "người yêu mày chưa ra đời đâu", "raw": "ny m → người yêu mày"}
+{"id": 679, "pred": "thà vậy, bao nguyên phòng muốn làm gì làm, nói chuyện ồn cũng được, sợ mấy người mất lịch sự, bjk mình không biết người ta", "raw": "j → gì | đc, → được, | ng → người | ko → không | bjk → biết | ng → người"}
+{"id": 680, "pred": "Hồi nhỏ sốt, bà má đem cái nhiệt kế ra chọt vô nách kèm thêm 1 câu, lỡ có bể thì xách đáy mà chạy ra xa nhe con, nghe muốn hết sốt", "raw": "chọt → chọt | zô → vô | đít → đáy | nhen → nhe"}
+{"id": 681, "pred": "Chơi 77 49 lần không qua màn 2....tức", "raw": "ko → không | 2....tứkkkk → 2....tức"}
+{"id": 682, "pred": "May quá cũng hướng nội nhưng trong vai người mượn tiền", "raw": "ng → người"}
+{"id": 683, "pred": "Mình cũng giải thích với người yêu mình 2 tiếng đồng hồ", "raw": "ny → người yêu"}
+{"id": 684, "pred": "yêu anh đi anh không đòi quà", "raw": "iu → yêu"}
+{"id": 685, "pred": "Làm tôi tưởng tượng đến cảnh chồng tôi mặc legging =))) chân dài phải biết", "raw": "t → tôi | ck → chồng | t → tôi"}
+{"id": 686, "pred": "Mình cảm thích những người tử tế", "raw": "củm → cảm | thíc → thích"}
+{"id": 687, "pred": "đọc xong hết dám thức khuya", "raw": "het → hết"}
+{"id": 688, "pred": "Thực tế đấy, dành cho các bạn con gái, tình yêu thì mơ mộng được còn hôn nhân gia đình thì phải nhìn thực tế", "raw": "cgai, → con gái,"}
+{"id": 689, "pred": "làm cho mọi người trầm trồ", "raw": "mn → mọi người"}
+{"id": 690, "pred": "Đừng bới bới như Gà thế Em ạ, hãy tia miếng nào rồi gắp", "raw": "E → Em"}
+{"id": 691, "pred": "Không đẹp bằng họ chứ em khẳng định sau khi lấy gấy là nhưng em đẹp hơn thật á chứ đùa", "raw": "K → Không | chơ → chứ | gấy → gấy | nhông → nhưng | chơ → chứ"}
+{"id": 692, "pred": "Bớt làm trò hề đi má", "raw": "đy → đi | mắ:) → má"}
+{"id": 693, "pred": "Thôi còn hơn anh ấy đi date với bạn nhưng anh ấy để hình bạn gái anh ấy làm hình nền điện thoại", "raw": "a → anh | a → anh | a → anh | đt → điện thoại"}
+{"id": 694, "pred": "Chưa biết tin nhắn đã lao vào đánh người thế thật không chấp nhận được", "raw": "tn → tin nhắn | ko → không | đc → được"}
+{"id": 695, "pred": "Mình cũng có quần này mà mặc với áo croptop mới đẹp", "raw": "Mk → Mình | vs → với | ms → mới"}
+{"id": 696, "pred": "có loại không phải thả vào phần nước phía sau mà là thả thẳng vào bồn cầu chờ 2 tiếng rồi xả trôi á, cái đó sạch cặn vàng thật nhe, sạch bất ngờ", "raw": "ko → không | r → rồi"}
+{"id": 697, "pred": "Pay xuống gầm giường trốn thôi", "raw": "thôiiiii → thôi"}
+{"id": 698, "pred": "Hình ảnh tôi đâu đó, trong giờ thi mọi người làm bài tôi ngồi móc gương ra kẻ mắt :))", "raw": "t → tôi | h → giờ | mn → mọi người | t → tôi"}
+{"id": 699, "pred": "phải tin nhắn của mày không cháu", "raw": "tn → tin nhắn | m → mày | ko → không"}
+{"id": 700, "pred": "tui đọc truyện chữa lành y chang vậy nè", "raw": "z → vậy"}
+{"id": 701, "pred": "công việc bộn bề quá vô cho có cảm giác ghản nè", "raw": "ziệc → việc | dô → vô | gảnk → ghản"}
+{"id": 702, "pred": "Cố nhịn mà không được", "raw": "đc → được"}
+{"id": 703, "pred": "Cũng không giao tiếp với ai , giao tiếp với AI , không lướt mạng , không hobbie , thỉnh thoảng đi bộ", "raw": "k → không | vs → với | k → không | k → không | hobbie → hobbie"}
+{"id": 704, "pred": "bóng dáng ai đó nhẹ nhẹ vụt qua nơi đây", "raw": "nhàg → nhẹ"}
+{"id": 705, "pred": "Này mới gọi là hào quang rực rỡ chữ nhảy", "raw": "ms → mới"}
+{"id": 706, "pred": ":))) Hồi sinh viên đợt đang bán hàng mấy má đó vô truyền đạo Chúa trời gì đó cho tôi.", "raw": "sv → sinh viên | t. → tôi."}
+{"id": 707, "pred": "hic đúng rồi không kể mấy lần do mình lơ đãng tự gây hoạ thì ra đường mình cũng gặp nhiều người tốt lắm không hiểu sao tốt với tin người dữ vậy luôn đó!", "raw": "rùi → rồi | hok → không | cũm → cũng | nhìu → nhiều | ng → người | hok → không | hỉu → hiểu | vs → với | ng → người | v → vậy | lun → luôn"}
+{"id": 708, "pred": "hồi xưa mỗi đứa làm ra mỗi kinh nghiệm, rồi mỗi đứa trong đám trình bày ý làm rồi đứa nào cũng sai", "raw": "kq, → kinh nghiệm,"}
+{"id": 709, "pred": "Rồi nhà có 2 em bé nghe không,t chuẩn bị ăn nhiều hơn con nhá, cứ chuẩn bị tinh thần", "raw": "ko,t → không,t"}
+{"id": 710, "pred": "Sao hay ra vẻ quá", "raw": "zẻ → vẻ | qá → quá"}
+{"id": 711, "pred": "Càng ngày càng vô tri :)))", "raw": "dô → vô"}
+{"id": 712, "pred": "Ghét của nào trời cho của nấy đó nha", "raw": "nao → nào"}
+{"id": 713, "pred": "roi có kêu xe về không hay đi bộ kk.", "raw": "ko → không"}
+{"id": 714, "pred": "Tài xế đuổi xuống là lúc không có lố xe ở đó rồi, có ông lố xe ở đó có khi ông lại rụng hết hàng bắp :))", "raw": "ko → không | lơ → lố | lơ → lố"}
+{"id": 715, "pred": "má voice nhiều hơn tin nhắn hay sao á tính zoom ra đọc mà thấy đa số là voice không", "raw": "tn → tin nhắn | s → sao | k → không"}
+{"id": 716, "pred": "Hẹn bạn kiếp sau chứ kiếp này bạn hãm quá cơ", "raw": "b → bạn | b → bạn"}
+{"id": 717, "pred": "Từ lúc lấy vợ em thấy anh đẹp hơn trước ý ạ", "raw": "vk → vợ | e → em | a → anh"}
+{"id": 718, "pred": "Kiểm tra không làm được bài cũng không lo", "raw": "ko → không | đc → được | cx → cũng | ko → không"}
+{"id": 719, "pred": "với tôi con gái cứ phải là đầy đặn có da có thịt mới thích ngực không cần to nhưng mông má ổn là được", "raw": "t → tôi | k → không | đc → được"}
+{"id": 720, "pred": "nên vô không chị tại cả ưu và nhược em đều có :)))", "raw": "zô → vô | hong → không"}
+{"id": 721, "pred": "Rồi mày yếu đuối chưa", "raw": "Gòi → Rồi"}
+{"id": 722, "pred": "Có cái địa chỉ quan trọng nhất thì làm mà.", "raw": "qtrg → quan trọng | thỳ → thì | mờ. → mà."}
+{"id": 723, "pred": "Ăn được đó nhưng ỉa chảy nha", "raw": "đc → được | ải → ỉa | chỉa → chảy"}
+{"id": 724, "pred": "Dương Mịch nhìn xưa trong trẻo quá", "raw": "qaaaaa → quá"}
+{"id": 725, "pred": "Thôi đàm phán với ông ý đẻ thêm 2 đứa nữa chia cho công bằng", "raw": "vs → với"}
+{"id": 726, "pred": "Bởi cái tánh dễ mất tập trung và cuốn theo những câu chuyện phi lý nên không bao giờ ra quán cafe làm việc hay học bài", "raw": "ko bh → không bao giờ"}
+{"id": 727, "pred": "Tôi định lưu lại nhưng đéo biết bao giờ mới dùng tới nên thôi", "raw": "T → Tôi | đ' → đéo | bh ms → bao giờ mới"}
+{"id": 728, "pred": "nhiều lúc cũng thấy tốn:))", "raw": "cx → cũng"}
+{"id": 729, "pred": "mỗi lần trực cờ đỏ bên khối 12 rất chán vì mấy anh chị chăm quá không có ra ngoài nhiều cũng không vi phạm cho mình bắt nữa", "raw": "a → anh | cj → chị | ko → không | nhìu → nhiều | cx → cũng | hog → không | mik → mình"}
+{"id": 730, "pred": "hai chị em cũng không hết nổi bịch này", "raw": "e → em | ko → không"}
+{"id": 731, "pred": "Tôi thấy kết cục kiểu này ở mấy truyện H lắm á :))", "raw": "T → Tôi"}
+{"id": 732, "pred": "cái này đợi nó diễn gần hết concert mới hết rún lag và nhìn rõ kinh nghiệm để đời", "raw": "run → rún"}
+{"id": 733, "pred": "Tất nhiên là có rồi", "raw": "òi → rồi"}
+{"id": 734, "pred": "Ai kêu đẻ con chi rồi than", "raw": "r → rồi"}
+{"id": 735, "pred": "Đề nghị BHL Việt Nam cho VAR vào cuộc, ý em là VẢnh luôn ạ", "raw": "VẢ → VẢnh"}
+{"id": 736, "pred": "em cũng không biết ăn thịt mỡ :(((", "raw": "e → em | k → không"}
+{"id": 737, "pred": "nhìn là bình thường diễn chứ thằng nào gì chộm cầm xe mấy trăm triệu gì trộm", "raw": "bt → bình thường | thg → thằng | jk → gì | jk → gì"}
+{"id": 738, "pred": "Ừ đúng là bới là hành động vô cùng xấu luôn đấy bạn à ;))", "raw": "b → bạn"}
+{"id": 739, "pred": "Tại trước chị sinh viên thuê nhà mình nói vậy", "raw": "trc → trước | sv → sinh viên | dzị → vậy"}
+{"id": 740, "pred": "bị người ta ăn hết thạch nhưng vẫn nghĩ là do họ quá đói nên quên xin phép", "raw": "ngta → người ta"}
+{"id": 741, "pred": "thử hỏi có bền được không :))))", "raw": "ko → không"}
+{"id": 742, "pred": "Người tàn ác rồi cuối cùng cũng sẽ bị khịa thôi, không có gì phải bất ngờ hết á", "raw": "hông → không"}
+{"id": 743, "pred": "Tự hào thiệt sự, đặc biệt là tinh thần sức khỏe chiến đấu của các bạn trong quân đội", "raw": "ss → sức khỏe"}
+{"id": 744, "pred": "người yêu mình đang học mẫu giáo..", "raw": "ny → người yêu"}
+{"id": 745, "pred": "Về đây thằng bạn của em nó có thể tặng chị đứa con khác", "raw": "e → em"}
+{"id": 746, "pred": "Vào coi xem gia đình nhà nó đang thế nào?", "raw": "gđ → gia đình"}
+{"id": 747, "pred": "Chị cũng mới có 31 thôi à", "raw": "thui → thôi"}
+{"id": 748, "pred": "này giờ cấp 3 là phổ biến rồi 1 phần giúp học sinh làm quen với dạng kiểm tra tốt nghiệp nên là kì thi hay kiểm tra nào cũng sẽ làm như này để học sinh đỡ bỡ ngỡ", "raw": "h → giờ | r → rồi | hs → học sinh | vs → với | ktra → kiểm tra | ktra → kiểm tra | cx → cũng | hs → học sinh"}
+{"id": 749, "pred": "giờ mấy biết ý nghĩa sâu xa của tác phẩm ngày xưa học =))))))))))", "raw": "h → giờ | mí → mấy | bik → biết"}
+{"id": 750, "pred": "Ủa cả phụ huynh 2 bên đều thú nhận là con bé đó không có bầu mà, sao ông BisquickNinja còn kêu OP đi test DNA nữa", "raw": "0 → không"}
+{"id": 751, "pred": "plan khởi nghiệp xin bẩn đến đâu rồi", "raw": "xiên → xin | bửn → bẩn"}
+{"id": 752, "pred": "gia đình và em chúc em luôn mạnh khỏe để dắt thành tích hơn nữa em nhé", "raw": "gd → gia đình | dat → dắt | tich → tích"}
+{"id": 753, "pred": "nói thể thi chết rồi", "raw": "noi → nói | the → thể | chiu → chết | roi → rồi"}
+{"id": 754, "pred": "anh áo đỏ hên ghê", "raw": "a → anh | gheee → ghê"}
+{"id": 755, "pred": "năm đó mình ngồi học mà thấy phản lực bây giờ díếc cà óc, sống 10 mấy năm ở tp Vinh chưa bao giờ thấy tập máy bay luôn", "raw": "bay → bây giờ | điếc → díếc | bh → bao giờ"}
+{"id": 756, "pred": "Sao không im lặng giải quyết, cứ lên mạng kể làm gì có hiệp sĩ nào giúp thay đổi được đâu", "raw": "kg → không | đc → được"}
+{"id": 757, "pred": "Mở mồm xin nó đôi giày còn bị chửi thêm", "raw": "chưởi → chửi"}
+{"id": 758, "pred": "Ra vẻ giang hồ vậy thôi chứ thực ra có võ gì đâu =))))", "raw": "yangho → giang hồ"}
+{"id": 759, "pred": "Hay không bằng hên kkk chủ tiệm", "raw": "ko → không"}
+{"id": 760, "pred": "Gạ kèo ai không gạ đi gạ đông nào là dở rồi =))", "raw": "ko → không | lào → nào"}
+{"id": 761, "pred": "tao thấy mày đâu đây", "raw": "t → tao | m → mày"}
+{"id": 762, "pred": "Vợ chồng đã thua thì đừng gạ kèo huấn luyện viên", "raw": "Vđv → Vợ chồng | hlv → huấn luyện viên"}
+{"id": 763, "pred": "Đối với cô người yêu mà chấp nhận nghe mày chỉnh ở nhà thì ra ngoài đường cổ sẽ không bao giờ chửi mày.", "raw": "ny → người yêu | m → mày | m. → mày."}
+{"id": 764, "pred": "cầm băng đóng nhau được không", "raw": "dc → được | 0 → không"}
+{"id": 765, "pred": "Sao giống cảnh ngộ tôi thế này", "raw": "toi → tôi"}
+{"id": 766, "pred": "làm này cho mày ăn nhau", "raw": "nhoo → nhau"}
+{"id": 767, "pred": "Chúc 2 bạn thật hạnh phúc nha", "raw": "hp → hạnh phúc"}
+{"id": 768, "pred": "32 củ vẫn chưa có người yêu, đọc xong đoạn thoại này thấy lạc quan yêu đời hẳn", "raw": "iu, → yêu,"}
+{"id": 769, "pred": "Đã bao lâu bạn chưa về nhà??", "raw": "b → bạn"}
+{"id": 770, "pred": "Đấy là y đúng người rồi đấy", "raw": "r → rồi"}
+{"id": 771, "pred": "Mứt lại với cậu ba quá trời", "raw": "zại → lại | zí → với | chời → trời"}
+{"id": 772, "pred": "Hêhh team màu trắng điểm đúng không", "raw": "dnh → đúng không"}
+{"id": 773, "pred": "Nhưng bả xinh sẵn rồi :))))))", "raw": "r → rồi"}
+{"id": 774, "pred": "eo của toii vs bạn như hai anh em sinh đôi", "raw": "ttoi vs → tôi với | ae → anh em"}
+{"id": 775, "pred": "Thôi đi trai tập trung mà học đi", "raw": "Thui → Thôi | zai → trai"}
+{"id": 776, "pred": "Mặt với nước da, gánh body còng lưng", "raw": "vs → với"}
+{"id": 777, "pred": "cậu ăn cái này bao giờ chưa", "raw": "c → cậu | bh → bao giờ"}
+{"id": 778, "pred": "Chưa cần nghĩ ra drama đã thấy mình toàn vấn đề con thì khóc không dỗ được, mẹ thì mệt, không biết cái kiếp khổ này bao giờ dừng lại nữa", "raw": "k → không | đc, → được, | k → không"}
+{"id": 779, "pred": "buồn là buồn một chút thôi.", "raw": "bùn → buồn | bùn → buồn | hoy. → thôi."}
+{"id": 780, "pred": "Có ô dù thích nhỉ mai đi chùa nhờ phật tổ phù hộ mới được", "raw": "ms → mới | đc → được"}
+{"id": 781, "pred": "à mình cũng mới ngã xe, lúc ngã mọi người cũng xúm ra dựng xe với giùm mình vào lề đường.", "raw": "aw → à | mn → mọi người | dìu → giùm"}
+{"id": 782, "pred": "lên đây hẹn hò cho nó lảnh manh đi ạ", "raw": "lãng → lảnh | ik → đi"}
+{"id": 783, "pred": "chị em lưu ý nhé", "raw": "nhâ → nhé"}
+{"id": 784, "pred": "Tôi muốn được ăn măng cụt chín ạ", "raw": "đc → được"}
+{"id": 785, "pred": "đã bảo bao lần rồi", "raw": "r → rồi"}
+{"id": 786, "pred": "Ngóng chờ tiết mục của đội Ella nhưng lại không đã như mong đợi, 4 người vừa dắt tay nhau vừa hát nhịp nhàng, an toàn nên tiết mục không gây ấn tượng, không lôi cuốn, không điểm nhấn", "raw": "ko → không | ko → không | ko → không"}
+{"id": 787, "pred": "đũa tre làm được không ạ", "raw": "khong → không | ạk → ạ"}
+{"id": 788, "pred": "Tối về em mới khóc", "raw": "e → em"}
+{"id": 789, "pred": "trời nó ám tới trên đây sợ thiệt chớ :)))", "raw": "tr → trời"}
+{"id": 790, "pred": "Khó vậy mà cũng nghĩ ra", "raw": "zậy → vậy"}
+{"id": 791, "pred": "Đòi cũng đéo trả mới điên chứ", "raw": "cx → cũng | đ → đéo"}
+{"id": 792, "pred": "ăn gì lấy cho này", "raw": "nàyy → này"}
+{"id": 793, "pred": "em có làm gig sai đâu trời", "raw": "e → em | chời → trời"}
+{"id": 794, "pred": "ủa ghê quá nè :(((", "raw": "ghêk → ghê"}
+{"id": 795, "pred": "Cơ hội này tốt quá phải tranh thủ thôi", "raw": "wa → quá | phại → phải | hoii → thôi"}
+{"id": 796, "pred": "Đỏ đậm, bóng nhẹ, trôi lớp bóng thì còn màu đỏ eo ơi xinh lắm", "raw": "xink → xinh | lém → lắm"}
+{"id": 797, "pred": "Ủa mọi người mình coi trên website của mangoTV sao hôm nay không thấy ? Mọi người cho mình link xem với", "raw": "mng → mọi người | ko → không | Mng → Mọi người"}
+{"id": 798, "pred": "Chả lẽ lại khai mỏ ngày hôm nay!", "raw": "nhẽ → lẽ | hnay! → hôm nay!"}
+{"id": 799, "pred": "em hạnh bực quá nè chồng yêu ơi", "raw": "iem → em | puck → bực | wa' → quá | nà → nè | ck → chồng | iu → yêu | ưiiii → ơi"}
+{"id": 800, "pred": "gần nhà tao mà tao chưa đi lần nào chỉ có đi ngang:))", "raw": "kao → tao | kao → tao | ch → chưa | ik → đi | ik → đi"}
+{"id": 801, "pred": "Giống tui,có lần vô bàn ngồi đợi rồi mà bị đuổi ra vì bàn đó muốn chú người quen vô ngồi lúc đó cũng biết đứng lên về chứ không thấy ai quen biết hết", "raw": "dô → vô | r → rồi | dô → vô | dề → về | kh → không | bt → biết"}
+{"id": 802, "pred": "Ella vocal đỉnh không phải bàn", "raw": "ko → không"}
+{"id": 803, "pred": "Không biết sạch không nhưng vẫn dùng", "raw": "K → Không | k → không"}
+{"id": 804, "pred": "Tầm tiểu học chưa phát sinh sở thích với xoài xanh được thử trường trung học cơ sở và đặc biệt trung học phổ thông xem", "raw": "đc → được | thcs → trung học cơ sở | thpt → trung học phổ thông"}
+{"id": 805, "pred": "Tui chỉ được vậy khi apply làm sale cho vay :))", "raw": "đc → được | v → vậy"}
+{"id": 806, "pred": "Ơ thế không đúng à, kể cả có ăn ít gặp ba mẹ tôi là biến", "raw": "ko → không | bme t → ba mẹ tôi"}
+{"id": 807, "pred": "Được như vậy thì tốt", "raw": "Đc → Được"}
+{"id": 808, "pred": "cậu lấy vợ đi cho béo", "raw": "vk → vợ"}
+{"id": 809, "pred": "mai kia nó phổ biến như bên tq thì chỉ có kiến thức mới kiếm được thôi :)))", "raw": "ms → mới | đc → được"}
+{"id": 810, "pred": ":))))) tôi đã thấy kì nghỉ của bạn", "raw": "toy → tôi"}
+{"id": 811, "pred": "Xin lỗi vì cứ nhìn thấy anh là cười rồi", "raw": "a → anh | r → rồi"}
+{"id": 812, "pred": "Chiếc blog này chứa nhiều sự đáng yêu, hoan nghênh mọi người ghé thăm", "raw": "iu, → yêu, | mn → mọi người"}
+{"id": 813, "pred": "Sin lỗi vì đã cười :))", "raw": "lõi → lỗi | zì → vì | cừi → cười"}
+{"id": 814, "pred": "Gì cũng bình tĩnh đừng khóc nhé", "raw": "bìn → bình | khox → khóc"}
+{"id": 815, "pred": "Có thì cũng ít lắm và chỉ dành cho người cực kỳ may mắn thôi", "raw": "ng → người"}
+{"id": 816, "pred": "làng anh toàn nhân tài", "raw": "a → anh"}
+{"id": 817, "pred": "Còn tốt chán, nó không đổ trà sữa mà đổ có kết cấu, hất vào ăn tiếp", "raw": "k → không | từa → trà | lưa → sữa"}
+{"id": 818, "pred": "Tại chưa đủ tầm quan trọng thôi=))", "raw": "ch → chưa | qtrong thoii=)) → quan trọng thôi=))"}
+{"id": 819, "pred": "Chánh Hưng em có quần này anh thử không", "raw": "Chánh → Chánh | e → em | a → anh | hơm → không"}
+{"id": 820, "pred": "cái energy này chỉ có bà thôi", "raw": "thui → thôi"}
+{"id": 821, "pred": "Gì vậy trời,fan mong ngóng idol lấy được vợ chồng tốt sống hạnh phúc mà giờ lại nghe tin idol li hôn", "raw": "đc → được | vk → vợ | ck → chồng"}
+{"id": 822, "pred": "cùng đi mát xa thôi nà", "raw": "hoii → thôi | nàoooo → nà"}
+{"id": 823, "pred": "Đang tuổi ăn tuổi lớn bị bắt lấy chồng", "raw": "ck → chồng"}
+{"id": 824, "pred": "sao để bị chụp vậy", "raw": "z → vậy"}
+{"id": 825, "pred": "vãi chưởng cái cap kkk", "raw": "quãi → vãi | chưởng → chưởng"}
+{"id": 826, "pred": "Mẹ con trai gì gầy như que thế :))", "raw": "Moẹ → Mẹ"}
+{"id": 827, "pred": "Thôi chuyển sang mãng cầu cũng được để măng cụt chín tôi còn có cái bán, con tôi còn có măng mà ăn", "raw": "đc → được | t → tôi | t → tôi"}
+{"id": 828, "pred": "Em có chục cái trong tủ", "raw": "E → Em"}
+{"id": 829, "pred": "thế rồi người ta quên luôn hay sao ấy, 2-3-4 năm chắc lâu quá bị quên", "raw": "r ngta → rồi người ta"}
+{"id": 830, "pred": "Hắn mình mới được thông não khái niệm của hôn nhân", "raw": "H → Hắn"}
+{"id": 831, "pred": "yêu quá mà không có ai để công khai", "raw": "Iu → yêu | k → không"}
+{"id": 832, "pred": "ai chia line mà ác độc quá vậy, để chị tao high note =))))))))))))))))))))))))", "raw": "độk → độc | z, → vậy,"}
+{"id": 833, "pred": "Nghĩ mãi mới dám đi đòi 1 lần mà nửa năm rồi người ta đọc nhưng không rep", "raw": "ib → đi | ko → không"}
+{"id": 834, "pred": "làm sao để biết có lịch tổ chức để thay mặt vậy ạ", "raw": "tgia → thay mặt"}
+{"id": 835, "pred": "Chạy khét lẹt à ép xe ô tô luôn chứ không đùa", "raw": "ko → không"}
+{"id": 836, "pred": "mua một con về nuôi đi chị=))", "raw": "mụt → một | dìa → về | i → đi"}
+{"id": 837, "pred": "bạn thấy tôi có chuyện vọng làm diễn viên Disney không vậy?", "raw": "tôy → tôi | chiển → chuyện | zọng → vọng | hôk → không"}
+{"id": 838, "pred": "trúk mừn vân tinh nha vợ đi, mày, mày, đi 3m", "raw": "trúk → trúk | mừnk → mừn | vanentin → vân tinh | nka → nha | vk → vợ | ju, → đi, | m4~j → mày, | m4~j → mày, | ju → đi"}
+{"id": 839, "pred": "Mấy người vay tiền mình còn hướng nội hơn mình, mình nhắn tin đòi nhưng không trả lời gì hết chắc sợ mình giận", "raw": "ng → người | ko → không"}
+{"id": 840, "pred": "trước khi lấy vợ 65 kg sau khi lấy vợ gần 85 kg", "raw": "trc → trước | vk → vợ | vk → vợ"}
+{"id": 841, "pred": "Không phải tôi nhé tôi 32t rồi chủ tù còn phải gọi tôi bằng anh đấy", "raw": "Ko → Không | tus → tù | a → anh"}
+{"id": 842, "pred": "Chưa chắc vào hôn nhân sẽ hạnh phúc nhé.", "raw": "chăc → chắc | hp → hạnh phúc"}
+{"id": 843, "pred": "không biết giờ mình mượn tiền bạn có không ?", "raw": "khum → không | cóa → có | k → không"}
+{"id": 844, "pred": "Cuối năm chơi ném bóng nước xé bảng tên với ôm nhau lầm cuối vì bị đúp", "raw": "chs → chơi | vs → với"}
+{"id": 845, "pred": "Đây nhà tôi ngay tân sơn nhất, năm đấy đang lon ton chạy xe đi ôn thi các kiểu với hay đi khuya trên xa lộ đại hàn lẫn quốc lộ 1a.", "raw": "t → tôi | đg → đang"}
+{"id": 846, "pred": "Mình vn cũng vậy quá", "raw": "củng → cũng | kakka → quá"}
+{"id": 847, "pred": "Tín hiệu vô trụ, ngày 1 này tôi cũng đi coi concert nè, ở nước ngoài và là lần đầu tiên tôi đi, lúc đầu cũng phân vân suy nghĩ có nên đi không do cũng hơi sợ nhưng sau thì tôi vẫn chốt vé, đặt phòng các thứ xong rồi.", "raw": "zũ → vô | t → tôi | t → tôi | ko → không | t → tôi | r. → rồi."}
+{"id": 848, "pred": "bị mượn tiền nhiều lần không thể lấy lại", "raw": "k → không"}
+{"id": 849, "pred": "Tao còn chỉ ước gì chồng tao chịu đi làm lương 5tr cũng được", "raw": "ck → chồng | đc → được"}
+{"id": 850, "pred": "ít nhất thì cả 2 đứa cũng đủ thân để giãy bày", "raw": "bầy → bây"}
+{"id": 851, "pred": "4 tháng tuổi tụi này biết phán xét cả thiên hạ, tô đỏ bản thân rồi đó ?!", "raw": "bíc → biết | gùi → rồi"}
+{"id": 852, "pred": "ông áo đen chắc không lọn lắm:)", "raw": "hỏn → không"}
+{"id": 853, "pred": "Giống chị em mình mượn vài triệu thì lúc nào nó cũng sẵn còn hơn thì làm gì có toàn nghèo như nhau", "raw": "ce mh → chị em mình | j → gì"}
+{"id": 854, "pred": "Mình có vài người bạn, ai cũng tốt nhưng trước sinh nhật bất kì đứa nào thì cũng có cuộc cãi vã", "raw": "cx → cũng | cx → cũng"}
+{"id": 855, "pred": "Có cả mực Bento tôi mới ăn hôm qua", "raw": "t → tôi"}
+{"id": 856, "pred": "các em thấy tôi như nào", "raw": "toi → tôi | lào → nào"}
+{"id": 857, "pred": "mai mặc thử váy body không chồng", "raw": "k → không | ck → chồng"}
+{"id": 858, "pred": "Sắp tới sinh nhật mình rồi liệu bạn có thể tặng tôi đôi giày đeo mớ", "raw": "sn → sinh nhật | r → rồi | b → bạn | đbong → đeo | mớiii → mớ"}
+{"id": 859, "pred": "có nhà không mà phải sang nhà nó ngủ", "raw": "khong → không"}
+{"id": 860, "pred": "Nghe bảo phần sau đáng sợ lắm huhu", "raw": "xợ → sợ"}
+{"id": 861, "pred": "Trương Gia Nghê đẹp vãi", "raw": "vãiiii → vãi"}
+{"id": 862, "pred": "thứ tao với mày cần ngay lúc này", "raw": "t → tao | m → mày"}
+{"id": 863, "pred": "Đả nguội còn tỏ ra nguy hiểm", "raw": "ngu → nguội"}
+{"id": 864, "pred": "Vậy nên chúng ta là miếng ghép hoàn hảo của nhau", "raw": "nhao → nhau"}
+{"id": 865, "pred": "Tôi thấy bọn đài nhiều người cụng mang túi này", "raw": "T → Tôi"}
+{"id": 866, "pred": "Phấn đấu 3 năm lương từ 5tr lên 6tr5 thì không biết bao giờ mới được hơn 10tr để lấy vợ đây :(((", "raw": "ko → không"}
+{"id": 867, "pred": "Còn tui mới có 1 đứa thôi", "raw": "thoi → thôi"}
+{"id": 868, "pred": "Nhớ show quá, xem lại thôi", "raw": "thoyyyy → thôi"}
+{"id": 869, "pred": "bạn môi của mày đâu rồi", "raw": "m → mày | r → rồi"}
+{"id": 870, "pred": "không hiểu sao lọt vào tai luôn á:))", "raw": "k → không | hỉu → hiểu | s → sao"}
+{"id": 871, "pred": "chất son thì không xịn lắm với phải chịu khó tán kĩ nhưng được quả màu đánh lên chỉ có vibe dì ghẻ ák độk =))", "raw": "kh → không"}
+{"id": 872, "pred": "Tôi vứt hoa xuống đất òa khóc rồi bỏ chết sau đó là 7749 cảnh khóc dưới mưa sâu đó", "raw": "kì → kì | khók → khóc | pỏ → bỏ | chại → chết | khók → khóc | đíp → đó"}
+{"id": 873, "pred": "Đây còn đi đòi nợ hộ lão chồng", "raw": "ck → chồng"}
+{"id": 874, "pred": "nó đang lím đít :>", "raw": "đuýt → đít"}
+{"id": 875, "pred": "sao bằng thiếu 0.5 đậu đại học hhaha", "raw": "đh → đại học"}
+{"id": 876, "pred": "rồi làm sao để đi concert của bà vậy ?", "raw": "z → vậy"}
+{"id": 877, "pred": "rồi có vô nổi không nếu có xin thánh nhân truyền lại", "raw": "dô → vô | hok → không"}
+{"id": 878, "pred": "em nói xế lơ :)))", "raw": "en → em | xè → xế"}
+{"id": 879, "pred": "Mẹ lại quỳ xong xin lỗi sớm", "raw": "xg → xong"}
+{"id": 880, "pred": "Cây mãng cầu ở nhà tới công chuyện với chị", "raw": "chiện → chuyện | chuỵ → chị"}
+{"id": 881, "pred": "trời ơi cũng muốn dính lắm mà sợ người ta đục", "raw": "tr → trời | cx → cũng | ngt → người ta"}
+{"id": 882, "pred": "Thường mấy thằng mà vay Fe thì thường là mấy thằng không có khả năng chi trả là nhiều nên tụi nó thường rất manh động và liều mạng", "raw": "ko → không"}
+{"id": 883, "pred": "em, phần thưởng quá xứng đáng cho sự nỗ lực không ngừng", "raw": "e, → em, | ko → không"}
+{"id": 884, "pred": "Gà said \" Ba năm tam tai không bằng năm này thái tuế, sao mâm nào cũng có tui hết vậy\" :)))", "raw": "dẫy\" → vậy\""}
+{"id": 885, "pred": "Nhất định phải có công việc riêng, để tiền muốn tiêu gì thì tiêu, nhưng chuyện gia đình, con cái chồng không biết là dở rồi", "raw": "cviec → công việc | j → gì | gđ, → gia đình, | ck → chồng | k → không | r → rồi"}
+{"id": 886, "pred": "cách đổi đời mau chóng mặt vậy luôn nè", "raw": "zậy → vậy | lun → luôn"}
+{"id": 887, "pred": "ấy cu em tôi cũng xịt hơi cay đấy nhưng không trộm", "raw": "e → em | k → không"}
+{"id": 888, "pred": "Dạo này thấy bố có vẻ tăng cân, \" mới uống ké hết gần hộp sữa bột của Đậu thôi \"", "raw": "thui → thôi"}
+{"id": 889, "pred": "may quá lương mình 11 triệu .", "raw": "tr → triệu"}
+{"id": 890, "pred": "mạnh dạn lên bạn ơi", "raw": "êi → ơi"}
+{"id": 891, "pred": "sàn sinh 7 sắc cầu vồng", "raw": "vsinh → sinh"}
+{"id": 892, "pred": "Hôm qua cầm 2$ mua bịch tráng trộn cùng ly hồng trà", "raw": "Hqua → Hôm qua"}
+{"id": 893, "pred": "chuẩn bị tinh thần về quê thôi tình yêu ơi", "raw": "cbi → chuẩn bị | thui → thôi"}
+{"id": 894, "pred": "phải lách luật mới được", "raw": "đc → được"}
+{"id": 895, "pred": "Thôi chọn 2 anh cho đỡ đao đầu", "raw": "Th → Thôi"}
+{"id": 896, "pred": "ngày hôm đó tôi đã cười thật nhiều :)))))))))", "raw": "toi → tôi | cừi → cười | thậc → thật"}
+{"id": 897, "pred": "Thằng óc chó này trông con thế ạ.", "raw": "ah. → ạ."}
+{"id": 898, "pred": "Sao trước chị em tung hô bảo chỉ cần lấy giống tây cho con đẹp là được, giờ thì khóc thuê làm gì", "raw": "ce → chị em"}
+{"id": 899, "pred": "tui ngồi tui nghe thôi", "raw": "thuiii → thôi"}
+{"id": 900, "pred": "Chỉ chờ có ai phốt gì thì được dịp tạo nghiệp không à", "raw": "j → gì | đc → được | k → không"}
+{"id": 901, "pred": "Việc cậu cần làm không phải là thay đổi bản thân mà là đổi chồng", "raw": "c → cậu"}
+{"id": 902, "pred": "Đề nghị đại xứ quán có công dân của mình căn nhắc dân mình chấp hành nghiêm chỉnh luật lệ giao thông ở Việt Nam.", "raw": "quán → quán | VN. → Việt Nam."}
+{"id": 903, "pred": "nghe chưa, vô tri hưởng thái bình", "raw": "dô → vô"}
+{"id": 904, "pred": "600k/kg phải tôi thì tôi cũng nguyện gọt 24h/ ngày nha", "raw": "t → tôi | t → tôi"}
+{"id": 905, "pred": "Kể ra cấp 3 vọc hóa banh nhiệt kế, thủy ngân bay vô mắt chứ không vô tay có tính là may không ta", "raw": "k → không | k → không"}
+{"id": 906, "pred": "nghĩ về tương lai, cuộc sống sau này", "raw": "nài → này"}
+{"id": 907, "pred": "Theo như kịch bản thì người yêu em đang học lớp 7", "raw": "ny e → người yêu em"}
+{"id": 908, "pred": "sao nói như em với chị nói vậy", "raw": "e → em | vs → với | c → chị | v → vậy"}
+{"id": 909, "pred": "19 tuổi tao đang vác vòi bơm bột ở nhà máy Xi Măng.!", "raw": "btong → bột"}
+{"id": 910, "pred": "Thì tôi nghĩ hầu hết đều kiểu nhan khống , tôi cũng không ngoại lệ nên không thíc mấy kỉu phim này, chứ kể phim có tệ mấy mà tuấn nam mỹ nữ đóng tôi vẫn coi hahaha", "raw": "t → tôi | t → tôi | cx → cũng | k → không | k → không | t → tôi | hahhaha → hahaha"}
+{"id": 911, "pred": "Xe ôm bây giờ toàn cử nhân với thạc sĩ, ghê thật", "raw": "thặc → thật"}
+{"id": 912, "pred": "Ví dụ nếu còn nhà thuê , sống ở thành phố , con cái học hành , thì 10tr là lương mặt bằng chung của các em ra trường rồi ấy , nuôi bản thân không đủ lấy đâu ra lập gia đình .", "raw": "Vd → Ví dụ | tp → thành phố | ko → không"}
+{"id": 913, "pred": "câu chuyện muôn thuở không bao giờ thực hỉ", "raw": "ko → không | h → giờ | hịn → hỉ"}
+{"id": 914, "pred": "nữa rồi cringe từ lúc mới ra đến giờ vẫn cringe", "raw": "r → rồi"}
+{"id": 915, "pred": "so sánh khập khiễng thế thì chịu rồi", "raw": "r → rồi"}
+{"id": 916, "pred": "em làm được rồi nè ăn ngon lắm á", "raw": "đc → được | r → rồi"}
+{"id": 917, "pred": "sai chính tả có xíu thôi mà làm thấy ghê", "raw": "xai → sai | trính → chính | tã → tả | kó → có | síu → xíu | hoy → thôi | mừ → mà | thí → thấy | gke → ghê"}
+{"id": 918, "pred": "hơi ngột ngạt chút nhưng mà được cái không tốn tiền=))", "raw": "nma → nhưng mà | kh → không"}
+{"id": 919, "pred": "vậy mà nhiều đứa lộn hoài", "raw": "Z → vậy | quài → hoài"}
+{"id": 920, "pred": "hạt giống của vn thật tuyệt vời em xứng đáng nhận những phần quà của mạnh thường quân.", "raw": "e → em"}
+{"id": 921, "pred": "gớm quá mà đòi mua", "raw": "qaa → quá"}
+{"id": 922, "pred": "Tôi hồi xưa c1 đến trái bàng tụi tôi còn quất hết huống chi xoài", "raw": "T → Tôi | t → tôi"}
+{"id": 923, "pred": "chủ thớt bịa chuyện đúng không người bình thường sao đạt nổi trình độ trình độ này", "raw": "ko → không | ng → người | ts → trình độ | ni → này"}
+{"id": 924, "pred": "kể ra kiếm được chỗ mass ntn tôi đi mass suốt hí hí", "raw": "đc → được | t → tôi"}
+{"id": 925, "pred": "Chứ em tôi mà bới bới tôi cũng mắng cho ý", "raw": "t → tôi | t → tôi"}
+{"id": 926, "pred": "Đồng cảm với các nhân vật ở trên 1 thứ là bây giờ mình mà dừng lại, mình không biết mình sẽ làm gì, khi mà công việc nó là 1 phần trong cs của mình rồi", "raw": "vs → với | h → giờ | ko → không | cv → công việc | r → rồi"}
+{"id": 927, "pred": "Còn mình biết thế thì không ăn món đó nữa", "raw": "k → không"}
+{"id": 928, "pred": "Mắc gì bới lên thế đọc tiêu đề không tôi tưởng không ăn được thịt mỡ là vô duyên", "raw": "ko → không | t → tôi | ko → không"}
+{"id": 929, "pred": "công thức nước sốt gồm những gì ạ", "raw": "j → gì"}
+{"id": 930, "pred": "ai dẫy tên gì dẫy", "raw": "j → gì"}
+{"id": 931, "pred": "Ra đường giờ camera đầy đương , nên làm gì cũng cần dùng não ,,, chia buồn với gia đình anh trai lại phải quỳ lạy van xin rồi", "raw": "vs → với | a → anh | zai → trai"}
+{"id": 932, "pred": "Tao hôm nay ăn với đi ship trà mãng cầu", "raw": "hn → hôm nay | vs → với"}
+{"id": 933, "pred": "Pkl không xấu ý thức mới xấu", "raw": "k → không"}
+{"id": 934, "pred": "Cần gì tưởng tưởng bởi vì tôi đi tới đâu drama theo tới đó :))))", "raw": "toi → tôi"}
+{"id": 935, "pred": "Hồi đó khách hỏi em đều trả lời em có 2 bé, còn giờ em sẵn sàng trả lời một câu chính xác thì không ai hỏi", "raw": "e → em"}
+{"id": 936, "pred": "Sao tui thích nét của Ngô Thiến quá, nhìn hiền hiền đáng yêu kiểu gì ấy.", "raw": "í. → ấy."}
+{"id": 937, "pred": "giữ sức khỏe các cậu nhé", "raw": "nhó → nhé"}
+{"id": 938, "pred": "gà nhà không thiếu chỉ thiếu măng cút", "raw": "k → không | cuut → cút"}
+{"id": 939, "pred": "Tôi không một mình, tới concert tôi có họ, và tất cả những người ở đó đều chung tình yêu với họ giống tôi, tôi sẵn sàng đi concert 1 mình và quẩy với 1300% năng lượng", "raw": "Toi → Tôi | toi → tôi | toi, → tôi, | toi, → tôi,"}
+{"id": 940, "pred": "Bày 1 mâm toàn món khoái khẩu trước mặt", "raw": "trc → trước"}
+{"id": 941, "pred": "tôi chia cuốn hoá bài tập của tôi cho dễ mang chứ không phải nó rớt trang nha", "raw": "t → tôi | pt → bài tập | t → tôi | ko → không"}
+{"id": 942, "pred": "drama cuộc đời sau khi thi đại học???", "raw": "đh??? → đại học???"}
+{"id": 943, "pred": "nhiều khi cũng xỉa nghĩ", "raw": "xi → xỉa"}
+{"id": 944, "pred": "nhanh dữ vậy mấy bà tui bất ngờuln ấy", "raw": "mí → mấy | ấy → ấy"}
+{"id": 945, "pred": "hỡi nhưng người bạn hèn thiện lành :)))", "raw": "séc → hèn"}
+{"id": 946, "pred": "2521, là chữa lành dữ rồi đó :))))))", "raw": "òi → rồi"}
+{"id": 947, "pred": "Đến nhà người khác ăn mà có đĩa thịt cả nạc cả mỡ là không dám động vào, auto ăn rau", "raw": "ngkhac → người khác | k → không"}
+{"id": 948, "pred": "Ê không ấy mình đạp xe cho nhanh", "raw": "hok → không"}
+{"id": 949, "pred": "Đòi còn sợ hơn người ta cướp", "raw": "ng → người"}
+{"id": 950, "pred": "ngủ nhiều ngủ trai ngủ dậy chuột rút", "raw": "zai → trai"}
+{"id": 951, "pred": "Biết là nó không hay bằng bản gốc rồi, nhưng mà tôi cũng hơi thất vọng chắc tại đặt nhiều kì vọng quá", "raw": "k → không | r, → rồi, | t → tôi | cx → cũng"}
+{"id": 952, "pred": "vào đọc giải trí bạn ơi", "raw": "êi → ơi"}
+{"id": 953, "pred": "được mấy cái biết còn đâu không hiểu cái gì luôn", "raw": "đc → được | ko → không | j → gì"}
+{"id": 954, "pred": "Lấy bọc thực phẩm bọc phần cắt rồi bỏ ngăn mát ăn đến đâu bổ ra đến đấy nó không bị hư", "raw": "ko → không"}
+{"id": 955, "pred": "đi thực tập bên này đi bạn, trông có vẻ hợp", "raw": "ik → đi"}
+{"id": 956, "pred": "cố gắng sửa để quen anh mới không tái phạm nhé mà thôi cố gắng xin lỗi anh người yêu đi chứ lỡ ra dính ..", "raw": "xl → xin lỗi | ny → người yêu"}
+{"id": 957, "pred": "chị là người vợ tốt,nhưng mỗi người là mỗi cá thể riêng biệt nên có chuyện gì thì cứ nói thẳng với nhau,đè nén làm gì nhỉ.", "raw": "vk → vợ"}
+{"id": 958, "pred": "Thức dậy xinh như những nàng công túa", "raw": "túa → túa"}
+{"id": 959, "pred": "Em đi đâu ai chả nói câu tự nhiên như ở nhà, vậy mà cũng tin", "raw": "E → Em"}
+{"id": 960, "pred": "Đây mới giống con mèo của tôi này :))))", "raw": "t → tôi"}
+{"id": 961, "pred": "ê ê, mối quan hệ mới này ok nè", "raw": "mqh → mối quan hệ"}
+{"id": 962, "pred": "Vào mình, mình sẽ gắp miếng đó cho ngon xong gắp miếng thịt cho mình, vừa được tiếng chiều yêu", "raw": "ngêu → ngon | đuọc → được | nyêu → yêu"}
+{"id": 963, "pred": "đến giờ ô tô rồi á", "raw": "ovtk → ô tô | r → rồi | ó → á"}
+{"id": 964, "pred": "ở mình cũng có thì hay nhỉ", "raw": "mk → mình | cx → cũng"}
+{"id": 965, "pred": "Một chút chết trong tim", "raw": "Mụt → Một | chec → chết"}
+{"id": 966, "pred": "Còn đúng của tôi nữa", "raw": "dzú → đúng"}
+{"id": 967, "pred": "Bà Ella gánh team về chất giọng mà nay bả để tóc dài nhìn không quen so với xưa, nhưng S.H.E mãi đỉnh lắm", "raw": "khum → không | vs → với | nhâ → lắm"}
+{"id": 968, "pred": "cậu này hay xem mấy cái chữa lành lắm nè", "raw": "c → cậu"}
+{"id": 969, "pred": "cuộc sống hôn nhân không có màu hồng đâu,cùng suy nghĩ lại biết đâu ông thay đổi lại hạnh phúc!", "raw": "cs → cuộc sống | ko → không"}
+{"id": 970, "pred": "vậy là không được rồi", "raw": "dị → vậy | hông → không | đc → được | r → rồi"}
+{"id": 971, "pred": "Tôi có bà chị đi thi đại học vào sg mang theo đủ bộ skincare các bước trang điểm nhưng quên mang giấy tờ để dự thi", "raw": "T → Tôi | đh → đại học"}
+{"id": 972, "pred": "tui từng vậy trong thời gian ngắn, đi học về là đâm đầu đi làm, chạy bục mạng để kịp giờ cho công việc tiếp theo", "raw": "cv → công việc"}
+{"id": 973, "pred": "hồi nhỏ đi theo gia đình cúng mà sặc mùi nhang =))", "raw": "gđ → gia đình"}
+{"id": 974, "pred": "Cho xin cái địa chỉ face và thông tin nhà thằng chó này vào chửi cái, được nó", "raw": "dc → được"}
+{"id": 975, "pred": "Mới thi xong toán cao cấp mà sao nhìn không hiểu gì hết vậy", "raw": "khum → không"}
+{"id": 976, "pred": "theo đúng kịch bản đi", "raw": "đúm → đúng | đê → đi"}
+{"id": 977, "pred": "Thấy mọi người cứ tranh cãi xem mùa hè nên mặc màu áo màu đen hay trắng, theo mình là nên mặc cả hai màu nhé cụ thể là phối màu như này", "raw": "mn → mọi người"}
+{"id": 978, "pred": "tôi thấy tôi trong này nhưng mà tôi không có người yêu", "raw": "nhma → nhưng mà | kh → không | ngiu → người yêu"}
+{"id": 979, "pred": "Bon vay tiền la bon đeo có liêm sỉ muốn ăn không muốn ấy", "raw": "ko → không | ia → ấy"}
+{"id": 980, "pred": "Có con chó già con mẹ á ơi", "raw": "choá → chó | zà → già | meow → mẹ | aiu → ơi"}
+{"id": 981, "pred": "Tifu dễ thương thế này đúng là báu vật", "raw": "nài → này"}
+{"id": 982, "pred": "Khi nào anh về làm thử xem ngon không nha", "raw": "a → anh | ko → không"}
+{"id": 983, "pred": ":(( tôi thích ăn cá điêu hồng lắm", "raw": "t → tôi"}
+{"id": 984, "pred": "trời ơi đi tái khám huhu", "raw": "chời → trời"}
+{"id": 985, "pred": "Báo được nha bạn nhưng phải có bằng chứng nha", "raw": "dc → được | b → bạn | p → phải"}
+{"id": 986, "pred": "và có chị gái tỏ tình cơ mà =))))", "raw": "géi → gái"}
+{"id": 987, "pred": "Mỗi lần khóc lóc ngu ngon xong nghe lời tâm tình của cô Cẩm Lan nó thấm tới từng cục gạch ống luôn", "raw": "khók → khóc | lok → lóc | ngoo → ngu | ngok → ngon"}
+{"id": 988, "pred": "may quá, đéo có tóp tóp trong máy", "raw": "éo → đéo"}
+{"id": 989, "pred": "người ta mua vào và mua vào …", "raw": "ng → người"}
+{"id": 990, "pred": "Xin 60 triệu đi thăm Anh mà mẹ cũng không cho", "raw": "trịu → triệu | khum → không"}
+{"id": 991, "pred": "Lại nhớ hồi học lớp 11, được tiếng anh điểm rất cao mà cuối kỳ cô cho 7.8", "raw": "đc → được"}
+{"id": 992, "pred": "mấy năm không yêu ai, đến bạn bè, người thân còn sốt ruột hộ, rồi bỗng 1 ngày vấp phải của nợ trẻ trâu", "raw": "ko → không"}
+{"id": 993, "pred": "Tôi nhớ cái năn Indo đưa Pencaksilat vào thi đấu", "raw": "T → Tôi"}
+{"id": 994, "pred": "tương lai y vậy luôn", "raw": "z → vậy | lun → luôn"}
+{"id": 995, "pred": "Cứ như chồng tôi dàn cảnh này đăng lên đây giằng mặt tôi vậy", "raw": "ck → chồng | t → tôi | dằn → giằng | t → tôi | z → vậy"}
+{"id": 996, "pred": "làm chiếc đi cho tình cảm", "raw": "củm → cảm"}
+{"id": 997, "pred": "Hướng ngờ chứ nội gì", "raw": "j → gì"}
+{"id": 998, "pred": "Người khác ngoài lương nó x20 lần lương ở VN chả", "raw": "Nc → Người khác"}
+{"id": 999, "pred": "thấy mọi người khó khăn trong chuyện thuê nhà", "raw": "mđ → mọi người"}
+{"id": 1000, "pred": "em cũng y thế nhưng mà em bị đuổi rồi =))", "raw": "nhma → nhưng mà | gòi → rồi"}
+{"id": 1001, "pred": "Mong rằng có nhiều đãi ngộ hơn nữa cho những vận động viên đã cố gánh", "raw": "vdv → vận động viên | gắnh → gánh"}
+{"id": 1002, "pred": "Tặng thì cứ tặng, hỏi làm gì mắc công gì cũng không thích không biết rồi lại làm nhau khó chịu chỉ vì \"con gái các em thật khó chiều\" \"anh không hiểu em\" =))", "raw": "cx → cũng | k → không | k → không | lm → làm | e → em | k → không | e\" → em\""}
+{"id": 1003, "pred": "Về mẹ thấy mắng tôi sấp mặt", "raw": "t → tôi"}
+{"id": 1004, "pred": "Gặp tôi thì 1 là không ăn luôn, 2 là người khác gắp xong có miếng trên cùng là thịt nạc thì mình gắp", "raw": "t → tôi | k → không | ng → người"}
+{"id": 1005, "pred": "bảo sao tù dưa không xem tóp tóp =))", "raw": "tú → tù | hông → không"}
+{"id": 1006, "pred": "Má tôi cũng hướng nội =))))", "raw": "t → tôi"}
+{"id": 1007, "pred": "Không nhớ lần cuối mình ăn sáng là khi nào nữa", "raw": "Hổng → Không | nèo → nào | nựa → nữa"}
+{"id": 1008, "pred": "Rui rốt cuộc nó có sạch thiệt không vậy", "raw": "z → vậy"}
+{"id": 1009, "pred": "Xưa thôi,giờ các cháu đầy đủ vui,không thèm lấy đâu", "raw": "zui,ko → vui,không"}
+{"id": 1010, "pred": "Chuẩn quá ạ, cho người ta vay nhưng kiểu mình mắc nợ họ", "raw": "ngta → người ta"}
+{"id": 1011, "pred": "vậy là tôi có redflag to đùng luôn", "raw": "v → vậy | t → tôi"}
+{"id": 1012, "pred": "Chắc chua quá không ăn được", "raw": "ko → không | đc → được"}
+{"id": 1013, "pred": "Suy nghĩ nên rep nói nào nhiều quá nên tôi quyết định ghost luôn", "raw": "nnao → nói nào"}
+{"id": 1014, "pred": "Rứa mới đã cái như tao", "raw": "nư → như | tau → tao"}
+{"id": 1015, "pred": "Tôi biết ơn số tiền 200 triệu sẽ đang tìm đến tôi ngay bây giờ , cảm ơn , cảm ơn , cảm ơn", "raw": "biet → biết | toi → tôi"}
+{"id": 1016, "pred": "ủa sao bài kia bị xoá vậy đang cmt hăng mà=))))", "raw": "zị → vậy"}
+{"id": 1017, "pred": "Xin vía trúng 1 tờ thôi cũng được ạ", "raw": "cũm → cũng"}
+{"id": 1018, "pred": "Mà làm gì tới lượt các bạn chê CP ghê vậy", "raw": "zị → vậy"}
+{"id": 1019, "pred": "có khi còn đàng ông hơn người yêu", "raw": "ngiu → người yêu"}
+{"id": 1020, "pred": "đúng trend này được kế", "raw": "đu → đúng | ni → này | đc → được | nề → kế"}
+{"id": 1021, "pred": "hồi trước thì hay thật bao giờ cảm giác ông ấy cạn ý tưởng rồi nên nhạt", "raw": "bh → bao giờ"}
+{"id": 1022, "pred": "bữa tôi đang chạy xe đạp cái thấy con chó rược chạy mà cứ nhìn con chó bị thương bánh té nó nghĩ rược luôn ÷)))", "raw": "t → tôi | đng → đang | chơn → thương | ÷))) → ÷)))"}
+{"id": 1023, "pred": "Mày không có nhà à:)))", "raw": "M → Mày | k → không"}
+{"id": 1024, "pred": "chuẩn bị đón nhận 100 clip tiktok của tui nha bà", "raw": "cb → chuẩn bị | pà → bà"}
+{"id": 1025, "pred": "Nhiều bạn không thích người lên thăm vô nói như thật,cái này là người ta lên 1 buổi hoặc 1 lúc thôi,chả ai đi chăm mà đi cả nhà đâu ,ăn xong rồi về", "raw": "b → bạn | k → không | ng → người | zô → vô | nta → người ta | r → rồi"}
+{"id": 1026, "pred": "Câu nói trend nhức nhe", "raw": "nhoiis → nhe"}
+{"id": 1027, "pred": "thiệt ra đi concert 1 mình quẫy với người chung fandom vui hơn nhiềuuu", "raw": "nhỉuuuu → nhiều"}
+{"id": 1028, "pred": "Mà bới 1 lần thì được rồi này thấy bố mẹ người ta im im xong còn bới thêm 2 lần nữa thì nói thật bạn hơi bị thiếu tinh tế và kỹ năng sống đó", "raw": "đc → được | ngta → người ta | sốngđấy → sống đó"}
+{"id": 1029, "pred": "ăn thử chè không đi ạ=))", "raw": "hẻm → không | đuy → đi"}
+{"id": 1030, "pred": "xong khóc rồi con mắt da", "raw": "lồi → rồi"}
+{"id": 1031, "pred": "ai khai ra nè mọi người", "raw": "mng → mọi người"}
+{"id": 1032, "pred": "Battle với ba để học kinh tế thay vì sư phạm phạm", "raw": "dí → với | sư → sư phạm"}
+{"id": 1033, "pred": "balo tôi là thùng rác rồi", "raw": "t → tôi | r → rồi"}
+{"id": 1034, "pred": "nhìn giống anh em mình thế nhờ", "raw": "ae → anh em"}
+{"id": 1035, "pred": "@ Anh ông mặc đi Hjhaaaaa", "raw": "ôg → ông"}
+{"id": 1036, "pred": "sao giờ TQ nhiều mỹ nữ quá vậy", "raw": "z → vậy"}
+{"id": 1037, "pred": "ê mình mà bị leak là giống vậy nè", "raw": "v → vậy"}
+{"id": 1038, "pred": "Cho hỏi sao chị này bị chửi thế ạ", "raw": "s → sao | c → chị"}
+{"id": 1039, "pred": "Thế mà là cái ô tô trước thì....", "raw": "oto → ô tô"}
+{"id": 1040, "pred": "vô tìm phim chữa lành nha=)))", "raw": "nhaaa=))) → nha=)))"}
+{"id": 1041, "pred": "Cắt dây phơi trước cửa nhà bạn đi", "raw": "trc → trước | b → bạn"}
+{"id": 1042, "pred": "liên hệ anh hồi chiều lẹ", "raw": "chìu → chiều"}
+{"id": 1043, "pred": "Sao lại dành cả 2 đứa được.", "raw": "dk. → được."}
+{"id": 1044, "pred": "chồng tôi lấy tôi từ lúc lương 8tr, tôi làm 4tr sao tôi vẫn thấy ok nhỉ?", "raw": "t → tôi | t → tôi | t → tôi | lươnv → làm | t → tôi"}

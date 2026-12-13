@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.9584623517861188,
+  "lai_accuracy": 0.8377010799788536,
+  "err": 0.7440670079106558,
+  "precision": 0.8185309649543927,
+  "recall": 0.793392275476966,
+  "n_tokens": 13241,
+  "err_ci": [
+    0.7182345073562191,
+    0.7650457390467017
+  ],
+  "split": "test",
+  "pred_file": "results/qwen1.5b_edits_r16_s43/test.jsonl"
+}
