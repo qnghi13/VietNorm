@@ -112,3 +112,19 @@ def test_changed_tile_marked_on_original_side():
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     rule = re.search(r"\.tile\.changed \.face\.front \{([^}]*)\}", css)
     assert rule and "dashed" in rule.group(1) and "wavy" in rule.group(1)
+
+
+def test_font_variable_not_shadowed_by_gradio():
+    # Gradio đặt --font (Source Sans Pro) bên trong khung của nó: biến của trang phải có tên riêng
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    assert "--vn-font:" in css and not re.search(r"--font\b", css)
+
+
+def test_grid_horizontal_lines_not_subpixel():
+    # lưới nghiêng 72° ép chiều dọc ~3 lần: vạch ngang 1px còn ~0.3px trên màn hình, trượt qua ranh giới pixel thì
+    # sáng/tối theo khung (đo được: độ sáng đỉnh dao động 30–50%). Vạch ngang phải dày, mép mềm.
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    block = re.search(r"\.grid-floor::before \{(.*?)\}", css, re.S).group(1)
+    horiz = re.search(r"linear-gradient\(to bottom,(.*?)\),\s*linear-gradient\(90deg", block, re.S)
+    assert horiz
+    assert max(int(x) for x in re.findall(r"(\d+)px", horiz.group(1))) >= 5

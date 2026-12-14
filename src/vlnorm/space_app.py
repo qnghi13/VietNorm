@@ -107,7 +107,7 @@ body, gradio-app, .gradio-container, .gradio-container .main, .gradio-container 
 #vn-root, #vn-root > div { padding: 0 !important; border: 0 !important; background: transparent !important;
   width: 100% !important; max-width: none !important; }
 /* theme sáng của Gradio tô chữ màu tối: đặt lại màu và font của trang ở gốc (phần tử con có màu riêng vẫn giữ) */
-#vn-root, #vn-root > div, #vn-root .prose { color: var(--text) !important; font-family: var(--font) !important; }
+#vn-root, #vn-root > div, #vn-root .prose { color: var(--text) !important; font-family: var(--vn-font) !important; }
 #vn-root .hero h1 { color: var(--text) !important; }
 /* Trang độc lập lấy phối cảnh từ body (điểm nhìn ở giữa màn hình); trong Gradio lưới không nằm ngay dưới body nên
    tự mang perspective: dời điểm nhìn từ mép dưới lưới (120vh) lên giữa màn hình (50vh) = dịch 70vh quanh perspective */
