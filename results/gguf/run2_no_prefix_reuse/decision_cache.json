@@ -1,0 +1,10 @@
+{
+  "eligible": [],
+  "per_model": {},
+  "choice": null,
+  "rule": "đủ điều kiện: err ≥ hf_err − 0.01 và median_s ≤ 3.0; mỗi model lấy quant nhỏ nhất đủ điều kiện (Q4_K_M < Q8_0); giữa các model lấy ERR cao nhất, chênh < 0.01 thì lấy cái nhanh hơn; trung vị đo có cache prompt; ≥95% câu sinh ra giống khi không cache",
+  "output_agreement": 1.0,
+  "min_agreement": 0.95,
+  "median_s_nocache": 3.768085922999944,
+  "llama_cpp": "b10999"
+}

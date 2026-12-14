@@ -4,6 +4,7 @@ import pytest
 
 from vlnorm.gguf import (
     Completion,
+    check_prefix_reuse,
     completion_payload,
     decide,
     latency_summary,
@@ -163,3 +164,16 @@ def test_output_agreement_matches_by_id():
     assert output_agreement(a, b) == 0.75
     with pytest.raises(ValueError):
         output_agreement(a, b[:3])  # hai lần đo phải cùng tập câu
+
+
+def test_server_cmd_swa_full_is_opt_in():
+    # model SWA (Gemma 3/4): không có --swa-full thì server không dùng lại được tiền tố, cache_prompt vô tác dụng
+    assert "--swa-full" in server_cmd(Path("s"), Path("m.gguf"), 2, 0, 8081, swa_full=True)
+    assert "--swa-full" not in server_cmd(Path("s"), Path("m.gguf"), 2, 0, 8081)
+
+
+def test_check_prefix_reuse_fails_loudly_when_cache_unused():
+    used = [{"prompt_n": 19, "prompt_len": 83}, {"prompt_n": 83, "prompt_len": 83}]
+    assert check_prefix_reuse(used) == 1
+    with pytest.raises(RuntimeError, match="không dùng lại"):
+        check_prefix_reuse([{"prompt_n": 83, "prompt_len": 83}] * 3)  # lần 2 trên Kaggle: đo "có cache" mà không cache

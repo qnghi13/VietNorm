@@ -1,0 +1,1023 @@
+{
+  "gguf": "/kaggle/working/gguf/gemma4-e2b_r16_s42_Q4_K_M.gguf",
+  "gguf_mb": 3257.9,
+  "output_format": "sentence",
+  "threads": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "llama_cpp": "b10999",
+  "warmup": 3,
+  "cache_prompt": true,
+  "median_prompt_len": 83.0,
+  "load_s": 3.54,
+  "peak_rss_mb": 4312.9,
+  "n": 100,
+  "median_s": 3.8372217844998886,
+  "p90_s": 6.113419788999636,
+  "median_ttft_s": 2.4734903181818177,
+  "prefill_tok_s": 35.350828445807,
+  "decode_tok_s": 9.762328249354534,
+  "median_prompt_n": 83.0,
+  "median_predicted_n": 14.5,
+  "per_sentence": [
+    {
+      "id": 2,
+      "prompt_len": 86,
+      "text": "Vứt con đấy đi hành hung người khác trong khi bản thân sai lè ra.",
+      "prompt_n": 86,
+      "prompt_ms": 2340.731,
+      "predicted_n": 18,
+      "predicted_ms": 1846.498,
+      "wall_s": 4.188788454000132
+    },
+    {
+      "id": 28,
+      "prompt_len": 84,
+      "text": "Ra ngoài ăn như thế người ta lại bảo là không được giáo dưỡng.",
+      "prompt_n": 84,
+      "prompt_ms": 2247.023,
+      "predicted_n": 16,
+      "predicted_ms": 1609.639,
+      "wall_s": 3.8582158939998408
+    },
+    {
+      "id": 33,
+      "prompt_len": 80,
+      "text": "Không tôi tự tưởng tượng ra cho dễ ngủ =))",
+      "prompt_n": 80,
+      "prompt_ms": 2237.584,
+      "predicted_n": 12,
+      "predicted_ms": 1184.061,
+      "wall_s": 3.4231867649996275
+    },
+    {
+      "id": 54,
+      "prompt_len": 103,
+      "text": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau chuyện à, hnao chuyện cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
+      "prompt_n": 103,
+      "prompt_ms": 2855.226,
+      "predicted_n": 35,
+      "predicted_ms": 3646.498,
+      "wall_s": 6.50344430199948
+    },
+    {
+      "id": 67,
+      "prompt_len": 76,
+      "text": "hé lô anh cô chị cô em",
+      "prompt_n": 76,
+      "prompt_ms": 2120.012,
+      "predicted_n": 8,
+      "predicted_ms": 744.014,
+      "wall_s": 2.865827642000113
+    },
+    {
+      "id": 79,
+      "prompt_len": 101,
+      "text": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi vô làm bừa làm bậy lắm.",
+      "prompt_n": 101,
+      "prompt_ms": 2756.285,
+      "predicted_n": 32,
+      "predicted_ms": 3355.524,
+      "wall_s": 6.113419788999636
+    },
+    {
+      "id": 82,
+      "prompt_len": 79,
+      "text": "Hy vọng anh trai được mức án cao nhất",
+      "prompt_n": 79,
+      "prompt_ms": 2257.67,
+      "predicted_n": 10,
+      "predicted_ms": 962.031,
+      "wall_s": 3.221254950999537
+    },
+    {
+      "id": 92,
+      "prompt_len": 100,
+      "text": "Cần tâm sự tôi có mẹ và bạn thân, cần tiền tôi kiếm và có em tôi cho, bố mẹ tôi cho, đi chơi thì có đồng nghiệp",
+      "prompt_n": 100,
+      "prompt_ms": 2662.642,
+      "predicted_n": 33,
+      "predicted_ms": 3470.705,
+      "wall_s": 6.134929501999977
+    },
+    {
+      "id": 127,
+      "prompt_len": 87,
+      "text": "ngày không được 20 nghìn ăn xôi  , sống làm mẹ gì nữa",
+      "prompt_n": 87,
+      "prompt_ms": 2415.622,
+      "predicted_n": 19,
+      "predicted_ms": 1942.697,
+      "wall_s": 4.359976384999754
+    },
+    {
+      "id": 128,
+      "prompt_len": 82,
+      "text": "Độmixi lương 7 cũng gia đình hạnh phúc đấy thôi",
+      "prompt_n": 82,
+      "prompt_ms": 2417.071,
+      "predicted_n": 15,
+      "predicted_ms": 1556.329,
+      "wall_s": 3.9749918879997495
+    },
+    {
+      "id": 141,
+      "prompt_len": 81,
+      "text": "SÁNG TỚI GIỜ Quyền lực",
+      "prompt_n": 81,
+      "prompt_ms": 2330.273,
+      "predicted_n": 12,
+      "predicted_ms": 1178.916,
+      "wall_s": 3.5107848359994023
+    },
+    {
+      "id": 151,
+      "prompt_len": 81,
+      "text": "Bảo đi làm cái mẹ không thèm cho tiền sao luôn",
+      "prompt_n": 81,
+      "prompt_ms": 2280.669,
+      "predicted_n": 14,
+      "predicted_ms": 1392.607,
+      "wall_s": 3.674904589000107
+    },
+    {
+      "id": 164,
+      "prompt_len": 74,
+      "text": "Ai cũng đánh được đấy",
+      "prompt_n": 74,
+      "prompt_ms": 2192.141,
+      "predicted_n": 6,
+      "predicted_ms": 541.044,
+      "wall_s": 2.7348265399996308
+    },
+    {
+      "id": 168,
+      "prompt_len": 98,
+      "text": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên với khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
+      "prompt_n": 98,
+      "prompt_ms": 2827.157,
+      "predicted_n": 31,
+      "predicted_ms": 3261.074,
+      "wall_s": 6.089985701999467
+    },
+    {
+      "id": 183,
+      "prompt_len": 86,
+      "text": "không có bồ nhưng không cô độc vui chết :))",
+      "prompt_n": 86,
+      "prompt_ms": 2462.181,
+      "predicted_n": 13,
+      "predicted_ms": 1324.631,
+      "wall_s": 3.7884781829998246
+    },
+    {
+      "id": 186,
+      "prompt_len": 77,
+      "text": "Cái quần què gì cũng làm gỏi được",
+      "prompt_n": 77,
+      "prompt_ms": 2216.242,
+      "predicted_n": 11,
+      "predicted_ms": 1083.403,
+      "wall_s": 3.301321091999853
+    },
+    {
+      "id": 187,
+      "prompt_len": 93,
+      "text": "nhanh thiệt, tôi mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
+      "prompt_n": 93,
+      "prompt_ms": 2598.188,
+      "predicted_n": 26,
+      "predicted_ms": 2723.387,
+      "wall_s": 5.3234712869998475
+    },
+    {
+      "id": 191,
+      "prompt_len": 79,
+      "text": "lỡ bé có cu anh có thương bé không",
+      "prompt_n": 79,
+      "prompt_ms": 2375.685,
+      "predicted_n": 11,
+      "predicted_ms": 1082.583,
+      "wall_s": 3.4599187339999844
+    },
+    {
+      "id": 194,
+      "prompt_len": 79,
+      "text": "Khứa nào edit hình lệch 1 tí vậy",
+      "prompt_n": 79,
+      "prompt_ms": 2279.947,
+      "predicted_n": 11,
+      "predicted_ms": 1073.082,
+      "wall_s": 3.3545245289997183
+    },
+    {
+      "id": 202,
+      "prompt_len": 96,
+      "text": "Không đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
+      "prompt_n": 96,
+      "prompt_ms": 2624.1,
+      "predicted_n": 28,
+      "predicted_ms": 2941.885,
+      "wall_s": 5.567672788999516
+    },
+    {
+      "id": 206,
+      "prompt_len": 82,
+      "text": "Tao không muốn làm gì cả vì tao không muốn làm gì cả",
+      "prompt_n": 82,
+      "prompt_ms": 2392.604,
+      "predicted_n": 14,
+      "predicted_ms": 1390.444,
+      "wall_s": 3.784683182999288
+    },
+    {
+      "id": 223,
+      "prompt_len": 78,
+      "text": "Xin lỗi em không thể nào có được tôi",
+      "prompt_n": 78,
+      "prompt_ms": 2236.525,
+      "predicted_n": 10,
+      "predicted_ms": 959.595,
+      "wall_s": 3.197762581000461
+    },
+    {
+      "id": 236,
+      "prompt_len": 95,
+      "text": ":') bạn tôi nó nghe người ta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
+      "prompt_n": 95,
+      "prompt_ms": 2693.407,
+      "predicted_n": 27,
+      "predicted_ms": 2804.837,
+      "wall_s": 5.499808131000464
+    },
+    {
+      "id": 239,
+      "prompt_len": 80,
+      "text": "Ăn được bát cơm mà mát lòng mát dạ",
+      "prompt_n": 80,
+      "prompt_ms": 2258.633,
+      "predicted_n": 11,
+      "predicted_ms": 1065.957,
+      "wall_s": 3.3261437649998697
+    },
+    {
+      "id": 255,
+      "prompt_len": 79,
+      "text": "Mưa trong tim bão trong lòng =))",
+      "prompt_n": 79,
+      "prompt_ms": 2372.844,
+      "predicted_n": 11,
+      "predicted_ms": 1081.431,
+      "wall_s": 3.455766699999913
+    },
+    {
+      "id": 266,
+      "prompt_len": 82,
+      "text": "tôi đọc fic cũng vậy nhớ 5:20AM không",
+      "prompt_n": 82,
+      "prompt_ms": 2418.052,
+      "predicted_n": 15,
+      "predicted_ms": 1492.909,
+      "wall_s": 3.912568808999822
+    },
+    {
+      "id": 285,
+      "prompt_len": 91,
+      "text": "Cái dại của bạn là bạn không bao giờ chia sẻ cho chồng biết bạn chi tiêu ntn trong cuộc sống",
+      "prompt_n": 91,
+      "prompt_ms": 2581.754,
+      "predicted_n": 25,
+      "predicted_ms": 2614.575,
+      "wall_s": 5.197956164000061
+    },
+    {
+      "id": 286,
+      "prompt_len": 96,
+      "text": "Được rồi, chúng ta sẽ dừng lại ở sự đáng yêu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
+      "prompt_n": 96,
+      "prompt_ms": 2659.196,
+      "predicted_n": 28,
+      "predicted_ms": 2898.634,
+      "wall_s": 5.559569546000603
+    },
+    {
+      "id": 291,
+      "prompt_len": 88,
+      "text": "cây xoài nhà anh thế nào rồi để em mang muối tôm lên nhỉ :))))))",
+      "prompt_n": 88,
+      "prompt_ms": 2408.069,
+      "predicted_n": 21,
+      "predicted_ms": 2187.026,
+      "wall_s": 4.596648474999711
+    },
+    {
+      "id": 299,
+      "prompt_len": 77,
+      "text": "kiện chết mẹ .e nhà nó đi",
+      "prompt_n": 77,
+      "prompt_ms": 2173.593,
+      "predicted_n": 10,
+      "predicted_ms": 977.356,
+      "wall_s": 3.1524909429999752
+    },
+    {
+      "id": 300,
+      "prompt_len": 111,
+      "text": "đồng ý là any biết không ăn được thịt mỡ mà không hỗ trợ là không ổn, nhưng không ăn được thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
+      "prompt_n": 111,
+      "prompt_ms": 3052.088,
+      "predicted_n": 43,
+      "predicted_ms": 4531.464,
+      "wall_s": 7.585211441000865
+    },
+    {
+      "id": 306,
+      "prompt_len": 88,
+      "text": "có cho tiền đi miễn phí mình cũng không bao giờ lựa chọn làm điểm đến du lịch",
+      "prompt_n": 88,
+      "prompt_ms": 2415.104,
+      "predicted_n": 19,
+      "predicted_ms": 1945.601,
+      "wall_s": 4.36222091900072
+    },
+    {
+      "id": 349,
+      "prompt_len": 80,
+      "text": "bụi cây mãng cầu nhà anh Vũ tới công chuyện",
+      "prompt_n": 80,
+      "prompt_ms": 2206.631,
+      "predicted_n": 14,
+      "predicted_ms": 1391.079,
+      "wall_s": 3.59923557699949
+    },
+    {
+      "id": 376,
+      "prompt_len": 90,
+      "text": "muốn được yêu nhưng không muốn yêu, mập rõ tnay đau tim lắm ấy ơi hic",
+      "prompt_n": 90,
+      "prompt_ms": 2546.711,
+      "predicted_n": 21,
+      "predicted_ms": 2169.164,
+      "wall_s": 4.717450772999655
+    },
+    {
+      "id": 382,
+      "prompt_len": 86,
+      "text": "nhưng mà nói vài câu hoặc sẽ là scam, hoặc là gạ *** :))",
+      "prompt_n": 86,
+      "prompt_ms": 2425.506,
+      "predicted_n": 19,
+      "predicted_ms": 1938.78,
+      "wall_s": 4.365874163000626
+    },
+    {
+      "id": 387,
+      "prompt_len": 80,
+      "text": "Khóc cả tiếng chứ không có 15p",
+      "prompt_n": 80,
+      "prompt_ms": 2360.232,
+      "predicted_n": 12,
+      "predicted_ms": 1170.801,
+      "wall_s": 3.5327325540001766
+    },
+    {
+      "id": 389,
+      "prompt_len": 78,
+      "text": "nghe đồn Len làm Ngân Hèng",
+      "prompt_n": 78,
+      "prompt_ms": 2230.417,
+      "predicted_n": 11,
+      "predicted_ms": 1063.961,
+      "wall_s": 3.295964617000209
+    },
+    {
+      "id": 391,
+      "prompt_len": 80,
+      "text": "Xin vía chiếc cơm chó này hihi",
+      "prompt_n": 80,
+      "prompt_ms": 2246.788,
+      "predicted_n": 9,
+      "predicted_ms": 858.393,
+      "wall_s": 3.1067059180004435
+    },
+    {
+      "id": 416,
+      "prompt_len": 83,
+      "text": "mấy bồ sẽ ngạc nhiên khi em đổi đời cho xem hehe",
+      "prompt_n": 83,
+      "prompt_ms": 2504.999,
+      "predicted_n": 16,
+      "predicted_ms": 1600.249,
+      "wall_s": 4.106876384000316
+    },
+    {
+      "id": 418,
+      "prompt_len": 78,
+      "text": "Sau đi mua auto 2 phần là được",
+      "prompt_n": 78,
+      "prompt_ms": 2252.935,
+      "predicted_n": 10,
+      "predicted_ms": 964.983,
+      "wall_s": 3.219513688999541
+    },
+    {
+      "id": 440,
+      "prompt_len": 86,
+      "text": "Còn âm nợ luôn thì lấy vợ về làm khổ người ta thêm hay gì .",
+      "prompt_n": 86,
+      "prompt_ms": 2361.253,
+      "predicted_n": 18,
+      "predicted_ms": 1909.852,
+      "wall_s": 4.272664045999591
+    },
+    {
+      "id": 447,
+      "prompt_len": 96,
+      "text": "Mình nhận tạo tài khoản ChatGPT giá rẻ chỉ 15k email chính chủ, tạo xong vào không cần vpn hay fake ip",
+      "prompt_n": 96,
+      "prompt_ms": 2698.814,
+      "predicted_n": 28,
+      "predicted_ms": 2929.842,
+      "wall_s": 5.630250707999949
+    },
+    {
+      "id": 448,
+      "prompt_len": 86,
+      "text": "cúp từ 8h sáng tới 7h tối má ơi chết mất",
+      "prompt_n": 86,
+      "prompt_ms": 2397.452,
+      "predicted_n": 17,
+      "predicted_ms": 1732.723,
+      "wall_s": 4.131650927999544
+    },
+    {
+      "id": 451,
+      "prompt_len": 80,
+      "text": "Người yêu chúng ta còn ngồi trên ghế nhà trường mày ạ",
+      "prompt_n": 80,
+      "prompt_ms": 2270.045,
+      "predicted_n": 13,
+      "predicted_ms": 1290.441,
+      "wall_s": 3.5619798459993035
+    },
+    {
+      "id": 454,
+      "prompt_len": 81,
+      "text": "Mấy bà này xĩ ghê lắm đúng không?",
+      "prompt_n": 81,
+      "prompt_ms": 2286.81,
+      "predicted_n": 13,
+      "predicted_ms": 1292.62,
+      "wall_s": 3.581013422000069
+    },
+    {
+      "id": 482,
+      "prompt_len": 97,
+      "text": "mình hồi trước cũng hay nhắn giữa đêm vầy rồi sáng ra đọc do tui là cú đêm mà :))), cũng bình thường mà",
+      "prompt_n": 97,
+      "prompt_ms": 2733.213,
+      "predicted_n": 29,
+      "predicted_ms": 3056.304,
+      "wall_s": 5.791140104000078
+    },
+    {
+      "id": 488,
+      "prompt_len": 86,
+      "text": "ra đường nhớ mang kính, chứ không có ngày quê lắm á :)))",
+      "prompt_n": 86,
+      "prompt_ms": 2398.797,
+      "predicted_n": 16,
+      "predicted_ms": 1614.874,
+      "wall_s": 4.015198445999886
+    },
+    {
+      "id": 495,
+      "prompt_len": 80,
+      "text": "có bao giờ bới lấy nạc không nhỉ",
+      "prompt_n": 80,
+      "prompt_ms": 2260.18,
+      "predicted_n": 11,
+      "predicted_ms": 1115.263,
+      "wall_s": 3.3769631760005723
+    },
+    {
+      "id": 497,
+      "prompt_len": 78,
+      "text": "Đáng yêu dữ vậy trời",
+      "prompt_n": 78,
+      "prompt_ms": 2256.804,
+      "predicted_n": 7,
+      "predicted_ms": 656.199,
+      "wall_s": 2.9145048410000527
+    },
+    {
+      "id": 499,
+      "prompt_len": 77,
+      "text": "Giọng vợ bạn nghe hay nhỉ",
+      "prompt_n": 77,
+      "prompt_ms": 2247.801,
+      "predicted_n": 8,
+      "predicted_ms": 742.929,
+      "wall_s": 2.992261635000432
+    },
+    {
+      "id": 513,
+      "prompt_len": 84,
+      "text": "em buồn tủn ngơ ăng lóy đi mà",
+      "prompt_n": 84,
+      "prompt_ms": 2297.667,
+      "predicted_n": 13,
+      "predicted_ms": 1293.31,
+      "wall_s": 3.592456143999698
+    },
+    {
+      "id": 530,
+      "prompt_len": 88,
+      "text": "Nội dung không biết sao chứ mới nhìn ảnh thì cũng hơi ba chấm thật, không hợp á",
+      "prompt_n": 88,
+      "prompt_ms": 2435.173,
+      "predicted_n": 21,
+      "predicted_ms": 2133.381,
+      "wall_s": 4.570067947000098
+    },
+    {
+      "id": 532,
+      "prompt_len": 85,
+      "text": "Cũng công bằng thứ gì mình xứng đáng sẽ tự có được",
+      "prompt_n": 85,
+      "prompt_ms": 2335.913,
+      "predicted_n": 14,
+      "predicted_ms": 1393.851,
+      "wall_s": 3.7312210169993705
+    },
+    {
+      "id": 533,
+      "prompt_len": 79,
+      "text": "giả vờ ngu xíu sẽ vui hơn",
+      "prompt_n": 79,
+      "prompt_ms": 2353.636,
+      "predicted_n": 11,
+      "predicted_ms": 1072.23,
+      "wall_s": 3.4273563629994896
+    },
+    {
+      "id": 555,
+      "prompt_len": 108,
+      "text": "Gọt lớp nhăn nheo đi vẫn ăn được nhé tôi để xoài mấy ngày cũng hay bị vậy tao lại như vậy nhưng gọt đi ăn vẫn ngon anh em ạ =))))",
+      "prompt_n": 108,
+      "prompt_ms": 2927.155,
+      "predicted_n": 40,
+      "predicted_ms": 4208.699,
+      "wall_s": 7.13748389400007
+    },
+    {
+      "id": 563,
+      "prompt_len": 90,
+      "text": "Ui trời hôm nọ tôi vừa vào xem tác giả này có nhiều truyện kiểu nnay dễ thương lắm",
+      "prompt_n": 90,
+      "prompt_ms": 2580.139,
+      "predicted_n": 22,
+      "predicted_ms": 2260.771,
+      "wall_s": 4.84245293999993
+    },
+    {
+      "id": 564,
+      "prompt_len": 95,
+      "text": "Lúc cần thì cái gì cũng OK ok rồi đến lúc người ta đồi thì ố zè ố zè",
+      "prompt_n": 95,
+      "prompt_ms": 2795.992,
+      "predicted_n": 26,
+      "predicted_ms": 2720.006,
+      "wall_s": 5.5175126320000345
+    },
+    {
+      "id": 577,
+      "prompt_len": 81,
+      "text": "xin hỏi người yêu ông có người yêu chị :))",
+      "prompt_n": 81,
+      "prompt_ms": 2336.662,
+      "predicted_n": 12,
+      "predicted_ms": 1176.146,
+      "wall_s": 3.514463299000454
+    },
+    {
+      "id": 589,
+      "prompt_len": 101,
+      "text": "may mắn là hồi mùng 4 mình đi viếng Bà nên từ tết tới giờ trộm vía Bà thương cho công việc đúng suôn sẻ luôn á",
+      "prompt_n": 101,
+      "prompt_ms": 2729.989,
+      "predicted_n": 34,
+      "predicted_ms": 3554.695,
+      "wall_s": 6.286417005000658
+    },
+    {
+      "id": 594,
+      "prompt_len": 157,
+      "text": "Bới như gà bới đất thì chả bị nói cho là đúng rồi, cũng không ăn thịt mỡ, da gà vịt đâu, nhưng bố mẹ dặn là đi đâu ăn thì phải nhìn trước rồi gắp cấm có cái kiểu bới bới, ở nhà với bố mẹ thì không sao nhưng có người khác thì phải nhắm miếng nào là gắp luôn, cấm có gẩy qua gẩy lại",
+      "prompt_n": 157,
+      "prompt_ms": 4304.264,
+      "predicted_n": 89,
+      "predicted_ms": 9656.339,
+      "wall_s": 13.96239723599956
+    },
+    {
+      "id": 596,
+      "prompt_len": 83,
+      "text": "Ở bên nhau còn chẳng ăn thua nữa là mỗi người mỗi ngả",
+      "prompt_n": 83,
+      "prompt_ms": 2492.538,
+      "predicted_n": 15,
+      "predicted_ms": 1500.452,
+      "wall_s": 3.994629752999572
+    },
+    {
+      "id": 617,
+      "prompt_len": 82,
+      "text": "Sao tui lên MangoTV tui không thấy mọi người nhỉ",
+      "prompt_n": 82,
+      "prompt_ms": 2444.908,
+      "predicted_n": 14,
+      "predicted_ms": 1446.758,
+      "wall_s": 3.893317124000532
+    },
+    {
+      "id": 621,
+      "prompt_len": 97,
+      "text": "trong 5p không rút lại lời chửi bậy và xin lỗi thì tôi cúp máy hoặc tát bạn =))",
+      "prompt_n": 97,
+      "prompt_ms": 2776.028,
+      "predicted_n": 27,
+      "predicted_ms": 2798.499,
+      "wall_s": 5.576087684999948
+    },
+    {
+      "id": 635,
+      "prompt_len": 133,
+      "text": "Hmm well, tôi đang sống trong 1 cái thế giới mà về quê, chị cắt tóc ở ngã 4 hoặc bà bán rau ở chợ chiều còn sốt sắng lo việc tôi sẽ ế và chết già hơn cả tôi và gia đình, khi mà họ mới gặp tôi được 5p :))))",
+      "prompt_n": 133,
+      "prompt_ms": 3621.143,
+      "predicted_n": 65,
+      "predicted_ms": 6967.037,
+      "wall_s": 10.589806513999974
+    },
+    {
+      "id": 647,
+      "prompt_len": 84,
+      "text": "500Tr thì không có chứ 5 tỉ thì chồng luôn",
+      "prompt_n": 84,
+      "prompt_ms": 2265.523,
+      "predicted_n": 15,
+      "predicted_ms": 1549.207,
+      "wall_s": 3.8162276749999364
+    },
+    {
+      "id": 649,
+      "prompt_len": 82,
+      "text": "1 năm rồi vẫn bấy diễn huống nha",
+      "prompt_n": 82,
+      "prompt_ms": 2388.028,
+      "predicted_n": 10,
+      "predicted_ms": 966.927,
+      "wall_s": 3.3565850489994773
+    },
+    {
+      "id": 655,
+      "prompt_len": 82,
+      "text": "Ui, kịch bản của tui đây rồi )))",
+      "prompt_n": 82,
+      "prompt_ms": 2342.981,
+      "predicted_n": 12,
+      "predicted_ms": 1190.915,
+      "wall_s": 3.5355291829991984
+    },
+    {
+      "id": 664,
+      "prompt_len": 85,
+      "text": "Quán cà phê mà quay phòng chị làm chi thế ạ , em không biết thật",
+      "prompt_n": 85,
+      "prompt_ms": 2348.183,
+      "predicted_n": 18,
+      "predicted_ms": 1873.873,
+      "wall_s": 4.223724806000064
+    },
+    {
+      "id": 666,
+      "prompt_len": 120,
+      "text": "Ngày tao đi thi thpt, sáng 5h thức mà bị mất ngủ do quá lo lắng, đúng 3h sáng mới ngủ được tí sáng ra mắt lờ đờ vãi bà cố cuối cùng thi oke vừa đủ điểm đậu đại học",
+      "prompt_n": 120,
+      "prompt_ms": 3186.232,
+      "predicted_n": 52,
+      "predicted_ms": 5553.082,
+      "wall_s": 8.74090356599936
+    },
+    {
+      "id": 676,
+      "prompt_len": 78,
+      "text": "Mọi người cho mình xin ít thời gian",
+      "prompt_n": 78,
+      "prompt_ms": 2231.442,
+      "predicted_n": 10,
+      "predicted_ms": 974.544,
+      "wall_s": 3.2075633170006768
+    },
+    {
+      "id": 681,
+      "prompt_len": 75,
+      "text": ">< ai quan tâm không ><",
+      "prompt_n": 75,
+      "prompt_ms": 2153.127,
+      "predicted_n": 7,
+      "predicted_ms": 641.133,
+      "wall_s": 2.795861210000112
+    },
+    {
+      "id": 682,
+      "prompt_len": 83,
+      "text": "ghép không á chị chứ thấy chị hết vậy em buồn á :)))",
+      "prompt_n": 83,
+      "prompt_ms": 2426.958,
+      "predicted_n": 16,
+      "predicted_ms": 1641.885,
+      "wall_s": 4.070323513999938
+    },
+    {
+      "id": 686,
+      "prompt_len": 100,
+      "text": "Kurzgesagt cũng có nói về việc này, các mô được tái tạo chỉ là scar tissues thôi, không có các chức năng như tế bào ban đầu",
+      "prompt_n": 100,
+      "prompt_ms": 2721.966,
+      "predicted_n": 33,
+      "predicted_ms": 3431.515,
+      "wall_s": 6.155137053000544
+    },
+    {
+      "id": 724,
+      "prompt_len": 83,
+      "text": "tốt nhất thì chỉ nên giới hạn chỉ ở mối quan hệ bạn thôi",
+      "prompt_n": 83,
+      "prompt_ms": 2425.056,
+      "predicted_n": 16,
+      "predicted_ms": 1644.671,
+      "wall_s": 4.071352105999722
+    },
+    {
+      "id": 731,
+      "prompt_len": 82,
+      "text": "ủa mày là chiếc xe trắng đúng không=))",
+      "prompt_n": 82,
+      "prompt_ms": 2322.847,
+      "predicted_n": 11,
+      "predicted_ms": 1081.872,
+      "wall_s": 3.4062568300005296
+    },
+    {
+      "id": 733,
+      "prompt_len": 80,
+      "text": "Khùng tao cười theo cả luôn á bây",
+      "prompt_n": 80,
+      "prompt_ms": 2276.324,
+      "predicted_n": 10,
+      "predicted_ms": 989.933,
+      "wall_s": 3.2678706119995695
+    },
+    {
+      "id": 761,
+      "prompt_len": 81,
+      "text": "chừng nào mèo nhà mày sinh nhật thì nhớ mời tao",
+      "prompt_n": 81,
+      "prompt_ms": 2339.505,
+      "predicted_n": 13,
+      "predicted_ms": 1318.508,
+      "wall_s": 3.6595603209998444
+    },
+    {
+      "id": 788,
+      "prompt_len": 78,
+      "text": "nhưng mà nhà mình có bạn đâu :)))",
+      "prompt_n": 78,
+      "prompt_ms": 2201.262,
+      "predicted_n": 11,
+      "predicted_ms": 1061.46,
+      "wall_s": 3.264308797999547
+    },
+    {
+      "id": 801,
+      "prompt_len": 76,
+      "text": "biết ăn chân gà luôn rồi",
+      "prompt_n": 76,
+      "prompt_ms": 2104.214,
+      "predicted_n": 8,
+      "predicted_ms": 743.405,
+      "wall_s": 2.8492640900003607
+    },
+    {
+      "id": 816,
+      "prompt_len": 79,
+      "text": "học kì sinh tử coi xong chữa được bệnh luôn",
+      "prompt_n": 79,
+      "prompt_ms": 2255.681,
+      "predicted_n": 11,
+      "predicted_ms": 1118.178,
+      "wall_s": 3.3753426869998293
+    },
+    {
+      "id": 829,
+      "prompt_len": 86,
+      "text": "đi học quân sự, cặp đôi thành bãi rác lúc nào không hay",
+      "prompt_n": 86,
+      "prompt_ms": 2385.854,
+      "predicted_n": 17,
+      "predicted_ms": 1706.453,
+      "wall_s": 4.093841873000201
+    },
+    {
+      "id": 858,
+      "prompt_len": 89,
+      "text": "ST là ở đẳng cấp khác người đầu tiên có danh phận ở VN đó trời đất ơi",
+      "prompt_n": 89,
+      "prompt_ms": 2451.592,
+      "predicted_n": 19,
+      "predicted_ms": 1935.622,
+      "wall_s": 4.388854425000318
+    },
+    {
+      "id": 861,
+      "prompt_len": 81,
+      "text": "Học bằng đi ra trường còn có công ăn việc làm",
+      "prompt_n": 81,
+      "prompt_ms": 2373.502,
+      "predicted_n": 13,
+      "predicted_ms": 1291.901,
+      "wall_s": 3.6670106430001397
+    },
+    {
+      "id": 872,
+      "prompt_len": 76,
+      "text": "hôm nào đi chơi không?",
+      "prompt_n": 76,
+      "prompt_ms": 2154.165,
+      "predicted_n": 8,
+      "predicted_ms": 755.136,
+      "wall_s": 2.910850954000125
+    },
+    {
+      "id": 889,
+      "prompt_len": 87,
+      "text": "bác tài xế đang lấy dây an toàn của chú mà bạn lại lấy của chú",
+      "prompt_n": 87,
+      "prompt_ms": 2526.751,
+      "predicted_n": 19,
+      "predicted_ms": 1992.283,
+      "wall_s": 4.520542247999401
+    },
+    {
+      "id": 906,
+      "prompt_len": 77,
+      "text": "5 phút rồi chưa thấy trả lời tin nhắn",
+      "prompt_n": 77,
+      "prompt_ms": 2209.958,
+      "predicted_n": 10,
+      "predicted_ms": 963.165,
+      "wall_s": 3.1746573440004795
+    },
+    {
+      "id": 911,
+      "prompt_len": 96,
+      "text": "UT không đáng sợ nhưng mà cứ trọc hết đầu cũng sợ lắm, sợ xấu, sợ không có tiền, sợ hẹo sớm",
+      "prompt_n": 96,
+      "prompt_ms": 2688.643,
+      "predicted_n": 28,
+      "predicted_ms": 2897.373,
+      "wall_s": 5.587545592000424
+    },
+    {
+      "id": 917,
+      "prompt_len": 106,
+      "text": "Lẽ ra là ra ở riêng được bố mẹ chồng hỗ trợ kinh phí nhưng giờ ra ở riêng phải tự lo mọi thứ luôn vì giấy tờ mọi thứ đều mang tên bố mẹ chồng",
+      "prompt_n": 106,
+      "prompt_ms": 2952.753,
+      "predicted_n": 38,
+      "predicted_ms": 4018.401,
+      "wall_s": 6.972823989000062
+    },
+    {
+      "id": 922,
+      "prompt_len": 77,
+      "text": "tao cũng không ăn được mỡ.",
+      "prompt_n": 77,
+      "prompt_ms": 2192.136,
+      "predicted_n": 9,
+      "predicted_ms": 864.618,
+      "wall_s": 3.0583971719997862
+    },
+    {
+      "id": 966,
+      "prompt_len": 82,
+      "text": "mẹ sút vừa nhanh mà còn vừa căng :)))",
+      "prompt_n": 82,
+      "prompt_ms": 2432.873,
+      "predicted_n": 13,
+      "predicted_ms": 1296.111,
+      "wall_s": 3.7304816739997477
+    },
+    {
+      "id": 975,
+      "prompt_len": 77,
+      "text": "ừ cố tình thì trách ai -))",
+      "prompt_n": 77,
+      "prompt_ms": 2205.919,
+      "predicted_n": 9,
+      "predicted_ms": 851.268,
+      "wall_s": 3.0586916379998
+    },
+    {
+      "id": 976,
+      "prompt_len": 86,
+      "text": "mỗi lần muốn cho coi cái gì là y như rằng máy tốn thêm dung lượng",
+      "prompt_n": 86,
+      "prompt_ms": 2393.7,
+      "predicted_n": 19,
+      "predicted_ms": 2007.246,
+      "wall_s": 4.402564049999455
+    },
+    {
+      "id": 995,
+      "prompt_len": 83,
+      "text": "Để chồng bạn mặc định đưa tiền hay không đưa thì cuộc sống vẫn ổn",
+      "prompt_n": 83,
+      "prompt_ms": 2422.943,
+      "predicted_n": 16,
+      "predicted_ms": 1648.456,
+      "wall_s": 4.0730270710000696
+    },
+    {
+      "id": 996,
+      "prompt_len": 80,
+      "text": "Chờ nó bay hơi xem, bye bye luôn",
+      "prompt_n": 80,
+      "prompt_ms": 2235.342,
+      "predicted_n": 11,
+      "predicted_ms": 1064.55,
+      "wall_s": 3.301507860000129
+    },
+    {
+      "id": 1002,
+      "prompt_len": 74,
+      "text": "tôi thích con này nè",
+      "prompt_n": 74,
+      "prompt_ms": 2186.127,
+      "predicted_n": 7,
+      "predicted_ms": 674.324,
+      "wall_s": 2.8621091160002834
+    },
+    {
+      "id": 1008,
+      "prompt_len": 82,
+      "text": "Má mẹ ngồi bên cạnh tao tắt liền luôn mà :))",
+      "prompt_n": 82,
+      "prompt_ms": 2358.223,
+      "predicted_n": 13,
+      "predicted_ms": 1291.032,
+      "wall_s": 3.650826226999925
+    },
+    {
+      "id": 1010,
+      "prompt_len": 78,
+      "text": "nào ngủ chị em đi tới đi",
+      "prompt_n": 78,
+      "prompt_ms": 2295.197,
+      "predicted_n": 9,
+      "predicted_ms": 857.057,
+      "wall_s": 3.153701130000627
+    },
+    {
+      "id": 1033,
+      "prompt_len": 84,
+      "text": "Màu xanh an tâm xả nước trắng cái thấy nhà với nay dơ",
+      "prompt_n": 84,
+      "prompt_ms": 2277.211,
+      "predicted_n": 17,
+      "predicted_ms": 1749.122,
+      "wall_s": 4.027906676999919
+    },
+    {
+      "id": 1040,
+      "prompt_len": 87,
+      "text": "Tôi thường ngóng vào biết đâu người yêu tôi còn đang bận xếp gỗ, nghịch cát",
+      "prompt_n": 87,
+      "prompt_ms": 2475.869,
+      "predicted_n": 20,
+      "predicted_ms": 2040.928,
+      "wall_s": 4.518384013000286
+    },
+    {
+      "id": 1047,
+      "prompt_len": 86,
+      "text": "Đọc jd mà nó dễ quá đâm ra sợ công ty lừa :)))",
+      "prompt_n": 86,
+      "prompt_ms": 2376.891,
+      "predicted_n": 18,
+      "predicted_ms": 1832.668,
+      "wall_s": 4.211125574000107
+    }
+  ]
+}

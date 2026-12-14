@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.9657142857142857,
+  "lai_accuracy": 0.8435164835164836,
+  "err": 0.7808988764044945,
+  "precision": 0.8475228475228476,
+  "recall": 0.8249063670411985,
+  "n_tokens": 13650,
+  "err_ci": [
+    0.757039055404178,
+    0.8017408123791101
+  ],
+  "split": "dev",
+  "pred_file": "results/gguf/gemma4-e2b_r16_s42_Q4_K_M/dev.jsonl"
+}

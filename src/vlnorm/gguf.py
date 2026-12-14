@@ -123,6 +123,15 @@ def output_agreement(per_a: list[dict], per_b: list[dict]) -> float:
     return sum(a[i] == b[i] for i in a) / len(a)
 
 
+def check_prefix_reuse(per: list[dict]) -> int:
+    """Số câu server thật sự dùng lại tiền tố (đọc ít token hơn cả prompt). Không câu nào → lỗi: số đo "có cache"
+    khi đó chỉ là đo không cache (lần 2 trên Kaggle, Gemma-4-E2B thiếu --swa-full)."""
+    n = sum(p["prompt_n"] < p["prompt_len"] for p in per)
+    if n == 0:
+        raise RuntimeError("cache_prompt bật nhưng server không dùng lại tiền tố ở câu nào (model SWA thiếu --swa-full?)")
+    return n
+
+
 def latency_summary(comps: list[Completion]) -> dict:
     """Tóm tắt độ trễ. median_s / p90_s là thời gian chờ thật (wall); TTFT ≈ đọc prompt + một bước sinh.
     prefill/decode tok/s tính gộp (tổng token / tổng thời gian) → ước được độ trễ cho câu dài bất kỳ."""
@@ -163,12 +172,18 @@ def decide(cands: list[dict], max_drop: float = 0.010, max_median_s: float = 3.0
     return {"eligible": eligible, "per_model": per_model, "choice": choice, "rule": rule}
 
 
-def server_cmd(binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: int, ctx: int = 2048) -> list[str]:
+def server_cmd(binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: int, ctx: int = 2048,
+               swa_full: bool = False) -> list[str]:
     """Lệnh chạy llama-server: một slot (một người dùng), context 2048 (prompt dài nhất dev ~230 token + ngân sách
-    sinh), tắt cache prompt trong RAM (`-cram 0`; mặc định 8 GiB, làm phình RSS đo được)."""
+    sinh), tắt cache prompt trong RAM (`-cram 0`; mặc định 8 GiB, làm phình RSS đo được).
+
+    swa_full: giữ KV đầy đủ cho các lớp sliding-window (Gemma 3/4). Không có cờ này, server không dùng lại được tiền tố
+    của prompt trước với model SWA, nên `cache_prompt` vô tác dụng. Model không SWA: server bỏ qua cờ (cảnh báo).
+    """
     return [
         str(binary), "-m", str(gguf), "-c", str(ctx), "-np", "1", "-t", str(threads), "-tb", str(threads),
         "-ngl", str(n_gpu_layers), "-cram", "0", "--host", "127.0.0.1", "--port", str(port),
+        *(["--swa-full"] if swa_full else []),
     ]
 
 
@@ -176,8 +191,8 @@ class LlamaServer:
     """Chạy llama-server trong tiến trình con và gọi qua HTTP. Dùng: `with LlamaServer(...) as srv: srv.complete(...)`."""
 
     def __init__(self, binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: int,
-                 env: dict | None = None, log: Path | None = None, timeout_s: float = 600):
-        self.cmd = server_cmd(binary, gguf, threads, n_gpu_layers, port)
+                 env: dict | None = None, log: Path | None = None, timeout_s: float = 600, swa_full: bool = False):
+        self.cmd = server_cmd(binary, gguf, threads, n_gpu_layers, port, swa_full=swa_full)
         self.url = f"http://127.0.0.1:{port}"
         self.env = {**os.environ, **(env or {})}
         self.log = Path(log) if log else Path(tempfile.mkstemp(suffix=".log", prefix="llama-server-")[1])
@@ -325,7 +340,9 @@ def _bench(args) -> None:
     dev = load_split("dev")
     ids = json.loads(Path(args.ids_from).read_text())["ids"]
     # CPU thật: binary build không CUDA + ẩn GPU (bản CUDA với -ngl 0 vẫn có thể đẩy prompt lớn lên GPU).
-    with LlamaServer(args.server_bin, args.gguf, args.threads, 0, args.port, env={"CUDA_VISIBLE_DEVICES": ""}) as srv:
+    # cache_prompt cần swa_full với model SWA (Gemma 3/4); KV đầy đủ ở context 2048 chỉ tốn thêm ít RAM
+    with LlamaServer(args.server_bin, args.gguf, args.threads, 0, args.port, env={"CUDA_VISIBLE_DEVICES": ""},
+                     swa_full=args.cache_prompt) as srv:
         prompts = {i: prompt_ids(tok, dev[i].original, args.output_format) for i in ids}
 
         def run(i: int) -> Completion:
@@ -340,6 +357,7 @@ def _bench(args) -> None:
     per = [{"id": i, "prompt_len": len(prompts[i]), "text": c.text,
             **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type", "tokens")}}
            for i, c in zip(ids, comps)]
+    n_reused = check_prefix_reuse(per) if args.cache_prompt else 0
     save_json(Path(args.out), {
         "gguf": str(args.gguf),
         "gguf_mb": round(args.gguf.stat().st_size / 2**20, 1),
@@ -349,6 +367,8 @@ def _bench(args) -> None:
         "llama_cpp": args.llama_tag,
         "warmup": args.warmup,
         "cache_prompt": args.cache_prompt,
+        "swa_full": args.cache_prompt,
+        "n_prefix_reused": n_reused,
         "median_prompt_len": statistics.median(p["prompt_len"] for p in per),
         "load_s": round(srv.load_s, 2),
         "peak_rss_mb": round(rss, 1),
