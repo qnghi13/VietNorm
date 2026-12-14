@@ -143,7 +143,7 @@ def test_display_tokens_fast_on_long_dense_input():
     src, tgt = " ".join(["dt k"] * 40), " ".join(["điện thoại không"] * 40)
     t = time.perf_counter()
     out = display_tokens(src, tgt)
-    assert time.perf_counter() - t < 0.5
+    assert time.perf_counter() - t < 2.0  # bản lỗi mất ~22 s; bản sửa ~0.35 s (0.5 s quá sát khi cả suite chạy)
     assert out[:2] == ["điện thoại", "không"] and " ".join(x for x in out if x) == tgt
 
 
