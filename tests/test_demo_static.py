@@ -82,3 +82,26 @@ def test_every_error_code_has_a_message():
         m = re.search(rf'\b{code}: \["([^"]+)"', table)
         assert m, code
         assert m.group(1) in t["vi"] and m.group(1) in t["en"], code
+
+
+def test_grid_animates_transform_not_background():
+    # background-position vẽ lại lưới mỗi khung hình, các vạch 1px nhảy giữa hai hàng pixel → nhấp nháy
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    kf = re.search(r"@keyframes grid-run \{(.*?)\}\s*\}", css, re.S).group(1)
+    assert "transform" in kf and "background-position" not in kf
+    assert ".grid-floor::before" in css
+
+
+def test_input_is_autogrowing_textarea():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'<textarea id="text"[^>]*maxlength="300"', html)
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "scrollHeight" in js  # cao lên theo nội dung
+    assert "isComposing" in js  # Enter lúc bộ gõ tiếng Việt đang ghép dấu không gửi câu
+    assert re.search(r"replace\(/\\s\+/g, \" \"\)", js)  # xuống dòng khi dán thành dấu cách
+
+
+def test_changed_tiles_flip_on_click():
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "aria-pressed" in js and 't("result.flip_hint")' in js
+    assert re.search(r'closest\("\.tile\.changed"\)', js)

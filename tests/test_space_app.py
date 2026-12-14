@@ -147,6 +147,24 @@ def test_page_parts():
     assert "startVietNorm(" in p["js"] and '"backend": "zerogpu"' in p["js"]
     assert "gradioTransport(props, trigger, watch)" in p["js"] and p["js"].index("VN_EMBEDDED") < p["js"].index("function startVietNorm")
     assert "Be+Vietnam+Pro" in p["head"] and ".grid-floor" in p["css"]
+    # CSS reset của Gradio (".gradio-container-x button", "... h1") nạp SAU css của trang trên Space thật: mọi quy tắc
+    # của trang phải mang #vn-root để luôn thắng (trước đây tiêu đề còn 14px, nút "Chuẩn hóa" mất nền)
+    assert "#vn-root .go {" in p["css"] and "#vn-root .hero h1 {" in p["css"] and "#vn-root .chip {" in p["css"]
+    assert not re.search(r"^\.(go|chip|hero) ", p["css"], re.M)
+
+
+def test_scope_css():
+    from vlnorm.space_app import scope_css
+
+    css = ("/* chú thích { } */\n:root { --a: 1; }\n* { box-sizing: border-box; }\nhtml, body { margin: 0; }\n"
+           ".a, .b:hover { color: red; }\n@keyframes k { to { opacity: 0; } }\n@media (max-width: 640px) {\n  .a { x: 1; }\n}\n")
+    out = scope_css(css)
+    assert ":root { --a: 1; }" in out and "html, body { margin: 0; }" in out
+    assert "#vn-root * { box-sizing: border-box; }" in out
+    assert "#vn-root .a, #vn-root .b:hover { color: red; }" in out
+    assert "@keyframes k { to { opacity: 0; } }" in out  # khung hình giữ nguyên
+    assert "@media (max-width: 640px) {" in out and "#vn-root .a { x: 1; }" in out
+    assert "chú thích" not in out
 
 
 def test_demo_event_roundtrip():

@@ -195,6 +195,25 @@ function startVietNorm(options) {
     return el;
   }
 
+  // Ô đã sửa: lật = đang hiện chữ chuẩn hóa; bấm để lật về chữ gốc và ngược lại (aria-pressed = đang xem chữ gốc)
+  function setFlipped(el, on) {
+    el.classList.toggle("flipped", on);
+    el.setAttribute("aria-pressed", String(!on));
+  }
+
+  // Ô nhập là textarea: cao lên theo nội dung, không thanh cuộn (câu dài không bị che)
+  function fitInput() {
+    const el = $("text");
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+  }
+
+  function setInput(text) {
+    $("text").value = text;
+    fitInput();
+  }
+
   function renderPending(text) {
     const box = $("tiles");
     box.replaceChildren();
@@ -216,8 +235,12 @@ function startVietNorm(options) {
       const el = tok.changed ? tile(tok.src, merged ? tok.src : tok.out, merged ? "merged" : "") : tile(tok.src, null);
       if (tok.changed) {
         el.title = merged ? t("tile.merged") : t("tile.original", { src: tok.src });
+        el.classList.add("changed");
+        el.tabIndex = 0;
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-pressed", "true");
         const delay = reduce ? 0 : 250 + FLIP_STAGGER_MS * k++;
-        setTimeout(() => el.classList.add("flipped"), delay);
+        setTimeout(() => { if (!el.dataset.touched) setFlipped(el, true); }, delay);
       }
       box.appendChild(el);
     }
@@ -226,6 +249,7 @@ function startVietNorm(options) {
 
   function renderMeta(r) {
     const parts = [r.n_changed ? t("result.changed", { n: r.n_changed }) : t("result.none")];
+    if (r.n_changed) parts.push(t("result.flip_hint"));
     if (r.cached) {
       // kết quả lưu sẵn: nói rõ, kèm đáp án chuẩn — không bao giờ trông như một lần chạy thật
       parts.push(t("result.stored"));
@@ -246,7 +270,7 @@ function startVietNorm(options) {
 
   function showStored(r) {
     if (busy) return;
-    $("text").value = r.original;
+    setInput(r.original);
     last = r;
     setStatus(null);
     renderResult(r);
@@ -264,7 +288,7 @@ function startVietNorm(options) {
 
   async function run() {
     if (busy) return;
-    const text = $("text").value.trim();
+    const text = $("text").value.replace(/\s+/g, " ").trim(); // xuống dòng (khi dán) thành dấu cách
     if (!text) { setStatus("status.empty", "error"); return; }
     if (text.length > MAX_CHARS) { setStatus("status.too_long", "error"); return; }
     setBusy(true);
@@ -274,7 +298,7 @@ function startVietNorm(options) {
     try {
       const out = await transport.normalize(text, (key) => setStatus(key));
       // Gradio có thể vẽ lại khung HTML khi giá trị đổi: đặt lại câu nhập và chữ theo ngôn ngữ đang chọn
-      if ($("text").value !== text) $("text").value = text;
+      if ($("text").value !== text) setInput(text);
       applyLang();
       if (out.result) {
         last = out.result;
@@ -297,6 +321,12 @@ function startVietNorm(options) {
   root.addEventListener("click", async (e) => {
     const el = e.target instanceof Element ? e.target : null;
     if (!el) return;
+    const flip = el.closest(".tile.changed");
+    if (flip) {
+      flip.dataset.touched = "1";
+      setFlipped(flip, !flip.classList.contains("flipped"));
+      return;
+    }
     const langBtn = el.closest(".lang button");
     const chip = el.closest(".chip[data-example]"); // nút #random cũng có class chip
     if (langBtn) {
@@ -307,7 +337,7 @@ function startVietNorm(options) {
       const ex = DATA.examples[Number(chip.dataset.example)];
       if (!ex) return;
       if (stored) showStored(ex);
-      else { $("text").value = ex.original; run(); }
+      else { setInput(ex.original); run(); }
     } else if (el.closest("#random")) {
       const pool = DATA.samples.filter((s) => !last || s.original !== last.original);
       if (pool.length) showStored(pool[Math.floor(Math.random() * pool.length)]);
@@ -321,7 +351,26 @@ function startVietNorm(options) {
     }
   });
 
+  root.addEventListener("input", (e) => { if (e.target && e.target.id === "text") fitInput(); });
+  root.addEventListener("keydown", (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+    if (!el) return;
+    // Enter gửi câu (Shift+Enter cũng không xuống dòng: model nhận một câu). Bỏ qua khi bộ gõ tiếng Việt đang ghép
+    // dấu (isComposing / keyCode 229), nếu không Enter để chốt chữ sẽ gửi câu đang gõ dở.
+    if (el.id === "text" && e.key === "Enter" && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      const form = $("form");
+      if (form && form.requestSubmit) form.requestSubmit();
+      else run();
+    } else if ((e.key === "Enter" || e.key === " ") && el.matches(".tile.changed")) {
+      e.preventDefault();
+      el.click();
+    }
+  });
+  window.addEventListener("resize", fitInput);
+
   applyLang();
+  fitInput();
 
   // Backend "cpu": Space vừa thức dậy → báo sớm, trước khi người dùng bấm
   if (transport.health) {

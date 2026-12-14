@@ -19,19 +19,26 @@ body {
   perspective: 1000px;
 }
 
-/* Nền: lưới neon phối cảnh chạy về chân trời + quầng sáng */
+/* Nền: lưới neon phối cảnh chạy về chân trời + quầng sáng.
+   Lưới vẽ một lần ở ::before rồi trượt bằng transform (card đồ họa dịch mượt dưới 1 pixel); animate
+   background-position thì vẽ lại mỗi khung hình, vạch 1px nhảy giữa hai hàng pixel → nhấp nháy. */
 .grid-floor {
   position: fixed; left: -50%; right: -50%; bottom: -20vh; height: 80vh; z-index: 0; pointer-events: none;
+  overflow: hidden;
+  transform: rotateX(72deg); transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 85%);
+  mask-image: linear-gradient(to top, #000 25%, transparent 85%);
+}
+.grid-floor::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -48px; bottom: 0;
   background-image:
     linear-gradient(rgba(217, 70, 239, .55) 1px, transparent 1px),
     linear-gradient(90deg, rgba(217, 70, 239, .55) 1px, transparent 1px);
   background-size: 48px 48px;
-  transform: rotateX(72deg); transform-origin: bottom;
   animation: grid-run 3.2s linear infinite;
-  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 85%);
-  mask-image: linear-gradient(to top, #000 25%, transparent 85%);
+  will-change: transform;
 }
-@keyframes grid-run { to { background-position: 0 48px; } }
+@keyframes grid-run { to { transform: translateY(48px); } }
 .glow {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
@@ -64,8 +71,9 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 #text {
-  width: 100%; font: inherit; font-size: 18px; color: var(--text);
+  display: block; width: 100%; font: inherit; font-size: 18px; line-height: 1.5; color: var(--text);
   padding: 14px 16px; border-radius: 12px; outline: none;
+  resize: none; overflow: hidden; /* textarea cao lên theo nội dung (app.js fitInput) */
   background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14);
   transition: border-color .2s, box-shadow .2s;
 }
@@ -99,6 +107,9 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
   transition: transform .7s cubic-bezier(.3, 1.4, .5, 1);
 }
 .tile.flipped { transform: rotateX(180deg); }
+.tile.changed { cursor: pointer; } /* bấm để lật về chữ gốc và ngược lại */
+.tile.changed:hover .face { border-color: var(--pink); }
+.tile.changed:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 10px; }
 .face {
   grid-area: 1 / 1; display: flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 14px; border-radius: 10px; font-size: 19px; white-space: nowrap;
@@ -138,7 +149,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--pink); outline-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-floor { animation: none; }
+  .grid-floor::before { animation: none; }
   .tile { transition: none; }
   .tile.pending .face { animation: none; }
 }

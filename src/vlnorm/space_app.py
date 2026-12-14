@@ -15,6 +15,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import time
 from pathlib import Path
 from typing import Callable
@@ -114,6 +115,41 @@ body, gradio-app, .gradio-container, .gradio-container .main, .gradio-container 
 .gradio-container > footer, footer.svelte-footer, .gradio-container .footer { display: none !important; }
 """
 MARK_START, MARK_END = "<!-- vn:body:start -->", "<!-- vn:body:end -->"
+SCOPE = "#vn-root"
+_UNSCOPED = (":root", "html", "body")  # biến màu và nền trang: để nguyên
+
+
+def _block_end(css: str, start: int) -> int:
+    """Vị trí ngay sau dấu } đóng khối mở ở css[start] == "{"."""
+    depth = 0
+    for i in range(start, len(css)):
+        depth += {"{": 1, "}": -1}.get(css[i], 0)
+        if depth == 0:
+            return i + 1
+    raise ValueError("CSS thiếu dấu }")
+
+
+def scope_css(css: str, scope: str = SCOPE) -> str:
+    """Thêm `scope` vào trước mọi selector của style.css (trừ :root/html/body và nội dung @keyframes).
+    Trên Space thật, CSS reset của Gradio (".gradio-container-6-33-0 button", "... h1") nạp SAU css của trang, cùng
+    hoặc cao hơn độ ưu tiên: thiếu tiền tố thì tiêu đề còn 14px, nút và chip mất nền/viền. Chỉ cần đủ cho style.css
+    của dự án (không có chuỗi chứa dấu ngoặc nhọn)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, i = [], 0
+    while True:
+        brace = css.find("{", i)
+        if brace < 0:
+            return "".join(out)
+        prelude, end = css[i:brace].strip(), _block_end(css, brace)
+        if prelude.startswith(("@media", "@supports")):
+            out.append(f"{prelude} {{\n{scope_css(css[brace + 1:end - 1], scope)}}}\n")
+        elif prelude.startswith("@"):
+            out.append(f"{prelude} {css[brace:end]}\n")
+        else:
+            sels = [x.strip() for x in prelude.split(",")]
+            sels = [x if x in _UNSCOPED else f"{scope} {x}" for x in sels]
+            out.append(f"{', '.join(sels)} {css[brace:end]}\n")
+        i = end
 
 
 def page_parts(static_dir: Path) -> dict:
@@ -133,7 +169,7 @@ def page_parts(static_dir: Path) -> dict:
         + f"\nconst VN_BOOT = {json.dumps(boot)};\n"  # ensure_ascii: không có ký tự lạ trong mã JS
         + "startVietNorm(Object.assign(VN_BOOT, { transport: gradioTransport(props, trigger, watch), root: element }));\n"
     )
-    css = (static_dir / "style.css").read_text(encoding="utf-8") + GRADIO_CSS
+    css = scope_css((static_dir / "style.css").read_text(encoding="utf-8")) + GRADIO_CSS
     return {"html": html, "css": css, "head": FONT_HEAD, "js": js}
 
 
