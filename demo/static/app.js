@@ -22,7 +22,7 @@ function safeSet(key, value) {
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
 // Backend "cpu": POST /api/normalize; 503 "loading" → chờ /api/health rồi tự gửi lại.
-// normalize(text, onStatus) → {result} | {error: "empty" | "too_long" | "model_error" | "failed"}
+// normalize(text, onStatus) → {result} | {error: "empty" | "too_long" | "quota" | "busy" | "gpu_timeout" | "model_error" | "failed"}
 function fetchTransport() {
   async function health() {
     try {
@@ -256,6 +256,8 @@ function startVietNorm(options) {
     empty: ["status.empty", "error"],
     too_long: ["status.too_long", "error"],
     quota: ["status.quota", ""], // hết lượt GPU miễn phí: không phải lỗi của trang
+    busy: ["status.busy", ""], // ZeroGPU hết GPU trống: tạm thời
+    gpu_timeout: ["status.gpu_timeout", "error"], // chạy quá thời gian GPU đã xin: thử câu ngắn hơn
     failed: ["status.failed", "error"],
     model_error: ["status.error", "error"],
   };

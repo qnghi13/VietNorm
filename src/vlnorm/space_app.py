@@ -5,12 +5,13 @@ gửi câu qua SỰ KIỆN Gradio (`trigger("submit")`), không qua `server_func
 header `X-IP-Token` của người xem, thiếu nó thì ZeroGPU tính mọi lượt vào một quota chung cho cả Space.
 
 Giao thức (giá trị của `gr.HTML`): vào `{"id": n, "text": "…"}`; ra `{"id": n, "result": {…}}` hoặc
-`{"id": n, "error": "empty" | "too_long" | "quota" | "model_error"}`.
+`{"id": n, "error": "empty" | "too_long" | "quota" | "busy" | "gpu_timeout" | "model_error"}`.
 
 Phần đầu file không import torch / gradio / spaces (test chạy không cần GPU); phần nạp model và Gradio import muộn.
 Không ghi log nội dung câu nhập.
 """
 
+import hashlib
 import json
 import logging
 import os
@@ -27,6 +28,11 @@ log = logging.getLogger("vlnorm.space")
 # Cách ZeroGPU báo hết lượt / hết quota (thư viện `spaces`): tên lớp lỗi hoặc câu thông báo
 _QUOTA_CLASSES = ("ZeroGPUQuotaExceeded", "ZeroGPUIllegalDuration", "ZeroGPUPendingCreditsExceeded")
 _QUOTA_WORDS = ("quota", "runs limit", "gpu limit", "requested gpu duration", "zerogpu credits")
+# Chạy quá thời gian GPU đã xin (spaces dừng tác vụ): thử lại y hệt sẽ lại hỏng
+_TIMEOUT_CLASSES = ("ZeroGPUTaskAborted",)
+# Pool GPU hết chỗ (chờ quá 60 s, hoặc /schedule trả 503): lỗi tạm thời của ZeroGPU, không phải của model
+_BUSY_CLASSES = ("ZeroGPUQueueTimeout", "ZeroGPUClientError")
+_BUSY_WORDS = ("no gpu was available",)
 
 
 def gpu_seconds(text: str) -> int:
@@ -38,11 +44,20 @@ def gpu_seconds(text: str) -> int:
 
 
 def error_code(exc: BaseException) -> str:
-    """"quota" nếu là lỗi hết lượt / hết quota của ZeroGPU (kể cả khi bị bọc thành gr.Error), còn lại "model_error"."""
-    if type(exc).__name__ in _QUOTA_CLASSES:
+    """Mã lỗi cho trang: "quota" (hết lượt / hết quota ZeroGPU), "gpu_timeout" (chạy quá thời gian GPU đã xin),
+    "busy" (không còn GPU trống), còn lại "model_error". Xét tên lớp trước (lớp quota là lớp con của
+    ZeroGPUClientError), rồi đến câu thông báo (phòng khi lỗi bị bọc lại)."""
+    name = type(exc).__name__
+    if name in _QUOTA_CLASSES:
         return "quota"
+    if name in _TIMEOUT_CLASSES:
+        return "gpu_timeout"
+    if name in _BUSY_CLASSES:
+        return "busy"
     message = str(exc).lower()
-    return "quota" if any(w in message for w in _QUOTA_WORDS) else "model_error"
+    if any(w in message for w in _QUOTA_WORDS):
+        return "quota"
+    return "busy" if any(w in message for w in _BUSY_WORDS) else "model_error"
 
 
 def handle(value: str, generate: Callable[[str], str]) -> str:
@@ -141,6 +156,34 @@ def build_demo(generate: Callable[[str], str], static_dir: Path):
 
 BASE = "google/gemma-4-E2B-it"
 MODEL_REPO = "qnghi13/vilexnorm-gemma4-e2b-gguf"  # có thư mục adapter/ (LoRA gemma4-e2b_r16_s42)
+# Ghim commit: repo đổi sau này cũng không làm Space chạy một thứ chưa được chấm điểm
+BASE_REVISION = "4adf15748de9e1a0097b6274cee9c15836c41c37"
+MODEL_REVISION = "396dab364fa062e20d9283b9659eeaea9ca7c818"  # commit "LoRA adapter (gemma4-e2b_r16_s42)"
+# sha256 của adapter_model.safetensors trong results/adapters_new_models.zip (output Kaggle của lần chạy đã chấm)
+ADAPTER_SHA256 = "7d4fdbaf668e5a033e920093d1cbe8d1d65a4d7fdc8ced0a37ec79bc17987dab"
+
+
+def check_adapter(adapter_dir: Path, sha256: str = ADAPTER_SHA256) -> None:
+    """Báo lỗi nếu trọng số adapter không đúng file đã chấm."""
+    h = hashlib.sha256()
+    with open(Path(adapter_dir) / "adapter_model.safetensors", "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    if h.hexdigest() != sha256:
+        raise ValueError(f"adapter sha256 {h.hexdigest()} khác bản đã chấm {sha256}")
+
+
+def setup_logging() -> None:
+    """Chỉ bật INFO cho logger của dự án. Không bật INFO ở root: httpx ghi URL đầy đủ của mọi request ở mức INFO,
+    mà `spaces` gửi X-IP-Token của người xem trong query của POST /schedule."""
+    project = logging.getLogger("vlnorm")
+    if not project.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(name)s %(levelname)s %(message)s"))
+        project.addHandler(handler)
+    project.setLevel(logging.INFO)
+    project.propagate = False
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def load_model():
@@ -150,19 +193,20 @@ def load_model():
     import torch
     from huggingface_hub import snapshot_download
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-    from vlnorm.hf_utils import load_tokenizer
-
-    tokenizer = load_tokenizer(BASE)
+    # Không dùng infer_llm.load_for_inference: ở đây cố định fp16 (cấu hình đã chấm trên T4; trên GPU của ZeroGPU
+    # compute_dtype() sẽ chọn bf16, chưa từng được chấm), device_map="cuda" và adapter đọc vào CPU.
+    tokenizer = AutoTokenizer.from_pretrained(BASE, revision=BASE_REVISION)
     tokenizer.padding_side = "left"
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                                bnb_4bit_compute_dtype=torch.float16)
-    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=quant, dtype=torch.float16,
-                                                 device_map="cuda")
-    adapter = Path(snapshot_download(MODEL_REPO, allow_patterns=["adapter/*"])) / "adapter"
+    model = AutoModelForCausalLM.from_pretrained(BASE, revision=BASE_REVISION, quantization_config=quant,
+                                                 dtype=torch.float16, device_map="cuda")
+    adapter = Path(snapshot_download(MODEL_REPO, revision=MODEL_REVISION, allow_patterns=["adapter/*"])) / "adapter"
+    check_adapter(adapter)
     model = PeftModel.from_pretrained(model, str(adapter), torch_device="cpu")
     model.eval()
     return model, tokenizer
@@ -177,7 +221,7 @@ def default_static_dir() -> Path:
 def main() -> None:
     import spaces  # ZeroGPU: phải import trước torch
 
-    logging.basicConfig(level=logging.INFO)
+    setup_logging()
     t0 = time.perf_counter()
     model, tokenizer = load_model()
     log.info("model sẵn sàng sau %.1f s", time.perf_counter() - t0)

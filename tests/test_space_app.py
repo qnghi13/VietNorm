@@ -52,6 +52,74 @@ def test_other_errors_are_model_error():
     assert call("hello", boom)["error"] == "model_error"
 
 
+class ZeroGPUTaskAborted(Exception): ...
+
+
+class ZeroGPUQueueTimeout(Exception): ...
+
+
+class ZeroGPUClientError(Exception): ...
+
+
+@pytest.mark.parametrize("exc, code", [
+    # chạy quá thời gian GPU đã xin: thử lại y hệt cũng hỏng, nên không phải "model không phản hồi"
+    (ZeroGPUTaskAborted("GPU task aborted"), "gpu_timeout"),
+    # hết GPU trong pool: lỗi tạm thời của ZeroGPU, không phải của model
+    (ZeroGPUQueueTimeout("No GPU was available after 60s. Retry later"), "busy"),
+    (ZeroGPUClientError("No GPU was available"), "busy"),
+    (RuntimeError("No GPU was available after 60s"), "busy"),
+])
+def test_gpu_errors_map_to_their_own_codes(exc, code):
+    assert error_code(exc) == code
+
+    def boom(s):
+        raise exc
+
+    assert call("hello", boom)["error"] == code
+
+
+def test_logging_does_not_enable_library_info(monkeypatch):
+    # spaces gửi X-IP-Token của người xem trong query của POST /schedule; httpx ghi URL đầy đủ ở mức INFO
+    import logging
+
+    from vlnorm.space_app import setup_logging
+
+    root = logging.getLogger()
+    monkeypatch.setattr(root, "level", logging.WARNING)
+    project = logging.getLogger("vlnorm")
+    monkeypatch.setattr(project, "handlers", [])
+    monkeypatch.setattr(project, "level", logging.NOTSET)
+    monkeypatch.setattr(project, "propagate", True)
+    setup_logging()
+    assert root.level == logging.WARNING
+    assert not logging.getLogger("httpx").isEnabledFor(logging.INFO)
+    assert logging.getLogger("vlnorm.space").isEnabledFor(logging.INFO)
+
+
+def test_model_sources_pinned():
+    import inspect
+
+    from vlnorm import space_app
+
+    assert re.fullmatch(r"[0-9a-f]{40}", space_app.BASE_REVISION)
+    assert re.fullmatch(r"[0-9a-f]{40}", space_app.MODEL_REVISION)
+    assert re.fullmatch(r"[0-9a-f]{64}", space_app.ADAPTER_SHA256)
+    src = inspect.getsource(space_app.load_model)
+    assert src.count("revision=BASE_REVISION") == 2  # tokenizer và model
+    assert "revision=MODEL_REVISION" in src and "check_adapter(" in src
+
+
+def test_check_adapter(tmp_path):
+    import hashlib
+
+    from vlnorm.space_app import check_adapter
+
+    (tmp_path / "adapter_model.safetensors").write_bytes(b"weights")
+    check_adapter(tmp_path, hashlib.sha256(b"weights").hexdigest())
+    with pytest.raises(ValueError, match="sha256"):
+        check_adapter(tmp_path, hashlib.sha256(b"other").hexdigest())
+
+
 def test_gpu_seconds_bounds(monkeypatch):
     assert gpu_seconds("a" * 10) == 4 and gpu_seconds("a" * 300) == 13
     monkeypatch.setenv("DUR_BASE", "2")

@@ -71,3 +71,14 @@ def test_stats_rendered_from_data():
 def test_gradio_responses_matched_by_id():
     js = (STATIC / "app.js").read_text(encoding="utf-8")
     assert re.search(r"\.id\s*!==\s*", js)  # phản hồi cũ bị bỏ qua
+
+
+def test_every_error_code_has_a_message():
+    # mọi mã lỗi space_app / demo_app trả về đều có câu riêng trên trang (không rơi về "model không phản hồi")
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    table = js.split("const ERROR_STATUS")[1].split("};")[0]
+    t = json.loads((STATIC / "i18n.json").read_text(encoding="utf-8"))
+    for code in ("empty", "too_long", "quota", "busy", "gpu_timeout", "failed", "model_error"):
+        m = re.search(rf'\b{code}: \["([^"]+)"', table)
+        assert m, code
+        assert m.group(1) in t["vi"] and m.group(1) in t["en"], code
