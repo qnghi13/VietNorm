@@ -95,23 +95,25 @@ def display_tokens(original: str, normalized: str) -> list[str]:
 
 
 def normalize_one(client, tokenizer, text: str) -> dict:
-    """Chuẩn hóa một câu. `client.complete(ids, n_predict, cache_prompt=True) -> serving.Completion`.
-
-    tokens: mỗi âm tiết của câu gốc kèm chuỗi nó trở thành (`display_tokens`); out == "" nghĩa là âm tiết bị gộp
-    vào âm tiết trước (vd "x in" → "xin").
-    """
+    """Chuẩn hóa một câu. `client.complete(ids, n_predict, cache_prompt=True) -> serving.Completion`."""
     original = clean_input(text)
     comp = client.complete(prompt_ids(tokenizer, original, FORMAT), n_predict(tokenizer, original, FORMAT),
                            cache_prompt=True)
     normalized = postprocess(original, comp.text, FORMAT)
+    # prompt_tokens: số token server thật sự đọc (nhỏ khi cache prompt có tác dụng)
+    return {**build_result(original, normalized, comp.wall_s), "prompt_tokens": comp.prompt_n}
+
+
+def build_result(original: str, normalized: str, seconds: float | None) -> dict:
+    """Kết quả gửi cho trang (mọi backend, chạy thật hay lưu sẵn). tokens: mỗi âm tiết gốc kèm chuỗi nó trở thành
+    (`display_tokens`); out == "" nghĩa là âm tiết bị gộp vào âm tiết trước. seconds = None với kết quả lưu sẵn."""
     tokens = [{"src": s, "out": o, "changed": o != s} for s, o in zip(tokenize(original), display_tokens(original, normalized))]
     return {
         "original": original,
         "normalized": normalized,
         "tokens": tokens,
         "n_changed": sum(t["changed"] for t in tokens),
-        "seconds": round(comp.wall_s, 2),
-        "prompt_tokens": comp.prompt_n,  # số token server thật sự đọc (nhỏ khi cache prompt có tác dụng)
+        "seconds": None if seconds is None else round(seconds, 2),
     }
 
 

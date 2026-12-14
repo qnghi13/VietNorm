@@ -1,29 +1,7454 @@
 {
  "stats": {
-  "gguf_dev_err": 0.7809,
-  "bartpho_dev_err": 0.6099,
-  "median_s": 2.77,
-  "gguf_gb": 3.42,
-  "model": "Gemma-4-E2B",
-  "quant": "Q4_K_M",
-  "threads": 2
+  "zerogpu": [
+   {
+    "value": "0.79",
+    "l1": "stats.err.l1",
+    "l2": "stats.err.l2",
+    "vars": {
+     "bartpho": "0.61"
+    }
+   },
+   {
+    "value": "69%",
+    "l1": "stats.exact.l1",
+    "l2": "stats.exact.l2",
+    "vars": {
+     "n": 725,
+     "total": 1050
+    }
+   },
+   {
+    "value": "2B",
+    "l1": "stats.model.l1",
+    "l2": "stats.model.l2",
+    "vars": {}
+   }
+  ],
+  "cpu": [
+   {
+    "value": "0.78",
+    "l1": "stats.err.l1",
+    "l2": "stats.err.l2",
+    "vars": {
+     "bartpho": "0.61"
+    }
+   },
+   {
+    "value": "2.8 s",
+    "l1": "stats.speed.l1",
+    "l2": "stats.speed.l2",
+    "vars": {
+     "threads": 2
+    }
+   },
+   {
+    "value": "3.4 GB",
+    "l1": "stats.size.l1",
+    "l2": "stats.size.l2",
+    "vars": {
+     "model": "Gemma-4-E2B",
+     "quant": "Q4_K_M"
+    }
+   }
+  ]
  },
  "examples": [
   {
    "original": "Đáng iu zữ z chừi",
-   "normalized": "Đáng yêu dữ vậy trời"
+   "normalized": "Đáng yêu dữ vậy trời",
+   "tokens": [
+    {
+     "src": "Đáng",
+     "out": "Đáng",
+     "changed": false
+    },
+    {
+     "src": "iu",
+     "out": "yêu",
+     "changed": true
+    },
+    {
+     "src": "zữ",
+     "out": "dữ",
+     "changed": true
+    },
+    {
+     "src": "z",
+     "out": "vậy",
+     "changed": true
+    },
+    {
+     "src": "chừi",
+     "out": "trời",
+     "changed": true
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "Đáng yêu dữ vậy trời",
+   "correct": true,
+   "cached": true
   },
   {
    "original": "a tí a tèo a nào e cũng wuý",
-   "normalized": "anh tí anh tèo anh nào em cũng quý"
+   "normalized": "anh tí anh tèo anh nào em cũng quý",
+   "tokens": [
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "tí",
+     "out": "tí",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "tèo",
+     "out": "tèo",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "wuý",
+     "out": "quý",
+     "changed": true
+    }
+   ],
+   "n_changed": 5,
+   "seconds": null,
+   "gold": "anh tí anh tèo anh nào em cũng quý",
+   "correct": true,
+   "cached": true
   },
   {
    "original": "hoc hoi di anh ban",
-   "normalized": "học hỏi đi anh bạn"
+   "normalized": "học hỏi đi anh bạn",
+   "tokens": [
+    {
+     "src": "hoc",
+     "out": "học",
+     "changed": true
+    },
+    {
+     "src": "hoi",
+     "out": "hỏi",
+     "changed": true
+    },
+    {
+     "src": "di",
+     "out": "đi",
+     "changed": true
+    },
+    {
+     "src": "anh",
+     "out": "anh",
+     "changed": false
+    },
+    {
+     "src": "ban",
+     "out": "bạn",
+     "changed": true
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "học hỏi đi anh bạn",
+   "correct": true,
+   "cached": true
   },
   {
-   "original": "củm ow kác kậu đã ngke bủi tập phản biện kủa tớ:>",
-   "normalized": "cảm ơn các cậu đã nghe buổi tập phản biện của tớ:>"
+   "original": "tr đắc ơi, gặp t chắc t ngất luôn",
+   "normalized": "trời đất ơi, gặp tôi chắc tôi ngất luôn",
+   "tokens": [
+    {
+     "src": "tr",
+     "out": "trời",
+     "changed": true
+    },
+    {
+     "src": "đắc",
+     "out": "đất",
+     "changed": true
+    },
+    {
+     "src": "ơi,",
+     "out": "ơi,",
+     "changed": false
+    },
+    {
+     "src": "gặp",
+     "out": "gặp",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "chắc",
+     "out": "chắc",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "ngất",
+     "out": "ngất",
+     "changed": false
+    },
+    {
+     "src": "luôn",
+     "out": "luôn",
+     "changed": false
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "trời đất ơi, gặp tôi chắc tôi ngất luôn",
+   "correct": true,
+   "cached": true
+  }
+ ],
+ "samples": [
+  {
+   "original": "Vứt con đấy đi hành hung ng khác trong khi bản thân sai lè ra.",
+   "normalized": "Vứt con đấy đi hành hung người khác trong khi bản thân sai lè ra.",
+   "tokens": [
+    {
+     "src": "Vứt",
+     "out": "Vứt",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "đấy",
+     "out": "đấy",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "hành",
+     "out": "hành",
+     "changed": false
+    },
+    {
+     "src": "hung",
+     "out": "hung",
+     "changed": false
+    },
+    {
+     "src": "ng",
+     "out": "người",
+     "changed": true
+    },
+    {
+     "src": "khác",
+     "out": "khác",
+     "changed": false
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "khi",
+     "out": "khi",
+     "changed": false
+    },
+    {
+     "src": "bản",
+     "out": "bản",
+     "changed": false
+    },
+    {
+     "src": "thân",
+     "out": "thân",
+     "changed": false
+    },
+    {
+     "src": "sai",
+     "out": "sai",
+     "changed": false
+    },
+    {
+     "src": "lè",
+     "out": "lè",
+     "changed": false
+    },
+    {
+     "src": "ra.",
+     "out": "ra.",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Vứt con đấy đi hành hung người khác trong khi bản thân sai lè ra.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Ra ngoài ăn như thế ngta lại bảo là k được giáo dưỡng.",
+   "normalized": "Ra ngoài ăn như thế người ta lại bảo là không được giáo dưỡng.",
+   "tokens": [
+    {
+     "src": "Ra",
+     "out": "Ra",
+     "changed": false
+    },
+    {
+     "src": "ngoài",
+     "out": "ngoài",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "ngta",
+     "out": "người ta",
+     "changed": true
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "giáo",
+     "out": "giáo",
+     "changed": false
+    },
+    {
+     "src": "dưỡng.",
+     "out": "dưỡng.",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Ra ngoài ăn như thế người ta lại bảo là không được giáo dưỡng.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "K t tự tưởng tượng ra cho dễ ngủ =))",
+   "normalized": "Không tôi tự tưởng tượng ra cho dễ ngủ =))",
+   "tokens": [
+    {
+     "src": "K",
+     "out": "Không",
+     "changed": true
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "tự",
+     "out": "tự",
+     "changed": false
+    },
+    {
+     "src": "tưởng",
+     "out": "tưởng",
+     "changed": false
+    },
+    {
+     "src": "tượng",
+     "out": "tượng",
+     "changed": false
+    },
+    {
+     "src": "ra",
+     "out": "ra",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "dễ",
+     "out": "dễ",
+     "changed": false
+    },
+    {
+     "src": "ngủ",
+     "out": "ngủ",
+     "changed": false
+    },
+    {
+     "src": "=))",
+     "out": "=))",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Không tôi tự tưởng tượng ra cho dễ ngủ =))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau c à, hnao c cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
+   "normalized": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau chị à, hnao chị cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
+   "tokens": [
+    {
+     "src": "Ông",
+     "out": "Ông",
+     "changed": false
+    },
+    {
+     "src": "bà",
+     "out": "bà",
+     "changed": false
+    },
+    {
+     "src": "xưa",
+     "out": "xưa",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "câu:",
+     "out": "câu:",
+     "changed": false
+    },
+    {
+     "src": "vợ",
+     "out": "vợ",
+     "changed": false
+    },
+    {
+     "src": "chồng",
+     "out": "chồng",
+     "changed": false
+    },
+    {
+     "src": "đóng",
+     "out": "đóng",
+     "changed": false
+    },
+    {
+     "src": "cửa",
+     "out": "cửa",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "nhau",
+     "out": "nhau",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "chị",
+     "changed": true
+    },
+    {
+     "src": "à,",
+     "out": "à,",
+     "changed": false
+    },
+    {
+     "src": "hnao",
+     "out": "hnao",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "chị",
+     "changed": true
+    },
+    {
+     "src": "cứ",
+     "out": "cứ",
+     "changed": false
+    },
+    {
+     "src": "trao",
+     "out": "trao",
+     "changed": false
+    },
+    {
+     "src": "đổi",
+     "out": "đổi",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "anh,",
+     "out": "anh,",
+     "changed": false
+    },
+    {
+     "src": "góp",
+     "out": "góp",
+     "changed": false
+    },
+    {
+     "src": "ý",
+     "out": "ý",
+     "changed": false
+    },
+    {
+     "src": "dần",
+     "out": "dần",
+     "changed": false
+    },
+    {
+     "src": "dần,",
+     "out": "dần,",
+     "changed": false
+    },
+    {
+     "src": "cùng",
+     "out": "cùng",
+     "changed": false
+    },
+    {
+     "src": "nhau",
+     "out": "nhau",
+     "changed": false
+    },
+    {
+     "src": "sửa,",
+     "out": "sửa,",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau cậu à, hôm nào cậu cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "hé lô a cô ce cô le",
+   "normalized": "hé lô anh cô ce cô le",
+   "tokens": [
+    {
+     "src": "hé",
+     "out": "hé",
+     "changed": false
+    },
+    {
+     "src": "lô",
+     "out": "lô",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "cô",
+     "out": "cô",
+     "changed": false
+    },
+    {
+     "src": "ce",
+     "out": "ce",
+     "changed": false
+    },
+    {
+     "src": "cô",
+     "out": "cô",
+     "changed": false
+    },
+    {
+     "src": "le",
+     "out": "le",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "hé lô anh cô ce cô le",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi zô làm bừa làm bậy lắm.",
+   "normalized": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi vô làm bừa làm bậy lắm.",
+   "tokens": [
+    {
+     "src": "Do",
+     "out": "Do",
+     "changed": false
+    },
+    {
+     "src": "sau",
+     "out": "sau",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    },
+    {
+     "src": "các",
+     "out": "các",
+     "changed": false
+    },
+    {
+     "src": "trường",
+     "out": "trường",
+     "changed": false
+    },
+    {
+     "src": "học",
+     "out": "học",
+     "changed": false
+    },
+    {
+     "src": "ở",
+     "out": "ở",
+     "changed": false
+    },
+    {
+     "src": "miền",
+     "out": "miền",
+     "changed": false
+    },
+    {
+     "src": "tây",
+     "out": "tây",
+     "changed": false
+    },
+    {
+     "src": "hay",
+     "out": "hay",
+     "changed": false
+    },
+    {
+     "src": "bị",
+     "out": "bị",
+     "changed": false
+    },
+    {
+     "src": "trôi",
+     "out": "trôi",
+     "changed": false
+    },
+    {
+     "src": "sông",
+     "out": "sông",
+     "changed": false
+    },
+    {
+     "src": "lạc",
+     "out": "lạc",
+     "changed": false
+    },
+    {
+     "src": "chợ",
+     "out": "chợ",
+     "changed": false
+    },
+    {
+     "src": "người",
+     "out": "người",
+     "changed": false
+    },
+    {
+     "src": "quê",
+     "out": "quê",
+     "changed": false
+    },
+    {
+     "src": "quán",
+     "out": "quán",
+     "changed": false
+    },
+    {
+     "src": "xa",
+     "out": "xa",
+     "changed": false
+    },
+    {
+     "src": "xôi",
+     "out": "xôi",
+     "changed": false
+    },
+    {
+     "src": "zô",
+     "out": "vô",
+     "changed": true
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "bừa",
+     "out": "bừa",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "bậy",
+     "out": "bậy",
+     "changed": false
+    },
+    {
+     "src": "lắm.",
+     "out": "lắm.",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi vô làm bừa làm bậy lắm.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Hy vọng anh zai dc mức án cao nhất",
+   "normalized": "Hy vọng anh trai được mức án cao nhất",
+   "tokens": [
+    {
+     "src": "Hy",
+     "out": "Hy",
+     "changed": false
+    },
+    {
+     "src": "vọng",
+     "out": "vọng",
+     "changed": false
+    },
+    {
+     "src": "anh",
+     "out": "anh",
+     "changed": false
+    },
+    {
+     "src": "zai",
+     "out": "trai",
+     "changed": true
+    },
+    {
+     "src": "dc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "mức",
+     "out": "mức",
+     "changed": false
+    },
+    {
+     "src": "án",
+     "out": "án",
+     "changed": false
+    },
+    {
+     "src": "cao",
+     "out": "cao",
+     "changed": false
+    },
+    {
+     "src": "nhất",
+     "out": "nhất",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Hy vọng anh trai được mức án cao nhất",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Cần tâm sự t có mẹ và bạn thân, cần tiền t kiếm và có e t cho, bm t cho, đi chơi thì có đồng nghiệp",
+   "normalized": "Cần tâm sự tôi có mẹ và bạn thân, cần tiền tôi kiếm và có em tôi cho, ba mẹ tôi cho, đi chơi thì có đồng nghiệp",
+   "tokens": [
+    {
+     "src": "Cần",
+     "out": "Cần",
+     "changed": false
+    },
+    {
+     "src": "tâm",
+     "out": "tâm",
+     "changed": false
+    },
+    {
+     "src": "sự",
+     "out": "sự",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "mẹ",
+     "out": "mẹ",
+     "changed": false
+    },
+    {
+     "src": "và",
+     "out": "và",
+     "changed": false
+    },
+    {
+     "src": "bạn",
+     "out": "bạn",
+     "changed": false
+    },
+    {
+     "src": "thân,",
+     "out": "thân,",
+     "changed": false
+    },
+    {
+     "src": "cần",
+     "out": "cần",
+     "changed": false
+    },
+    {
+     "src": "tiền",
+     "out": "tiền",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "kiếm",
+     "out": "kiếm",
+     "changed": false
+    },
+    {
+     "src": "và",
+     "out": "và",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "cho,",
+     "out": "cho,",
+     "changed": false
+    },
+    {
+     "src": "bm",
+     "out": "ba mẹ",
+     "changed": true
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "cho,",
+     "out": "cho,",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "chơi",
+     "out": "chơi",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "đồng",
+     "out": "đồng",
+     "changed": false
+    },
+    {
+     "src": "nghiệp",
+     "out": "nghiệp",
+     "changed": false
+    }
+   ],
+   "n_changed": 6,
+   "seconds": null,
+   "gold": "Cần tâm sự tôi có mẹ và bạn thân, cần tiền tôi kiếm và có em tôi cho, ba mẹ tôi cho, đi chơi thì có đồng nghiệp",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "ngày ko dc 20 nghìn ăn xôi  , sống làm mẹ j nx",
+   "normalized": "ngày không được 20 nghìn ăn xôi , sống làm mẹ gì nữa",
+   "tokens": [
+    {
+     "src": "ngày",
+     "out": "ngày",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "dc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "20",
+     "out": "20",
+     "changed": false
+    },
+    {
+     "src": "nghìn",
+     "out": "nghìn",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "xôi",
+     "out": "xôi",
+     "changed": false
+    },
+    {
+     "src": ",",
+     "out": ",",
+     "changed": false
+    },
+    {
+     "src": "sống",
+     "out": "sống",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "mẹ",
+     "out": "mẹ",
+     "changed": false
+    },
+    {
+     "src": "j",
+     "out": "gì",
+     "changed": true
+    },
+    {
+     "src": "nx",
+     "out": "nữa",
+     "changed": true
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "ngày không được 20 nghìn ăn xôi  , sống làm mẹ gì nữa",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Độmixi lương 7 cx gia đình hạnh phúc đấy thôi",
+   "normalized": "Độmixi lương 7 cũng gia đình hạnh phúc đấy thôi",
+   "tokens": [
+    {
+     "src": "Độmixi",
+     "out": "Độmixi",
+     "changed": false
+    },
+    {
+     "src": "lương",
+     "out": "lương",
+     "changed": false
+    },
+    {
+     "src": "7",
+     "out": "7",
+     "changed": false
+    },
+    {
+     "src": "cx",
+     "out": "cũng",
+     "changed": true
+    },
+    {
+     "src": "gia",
+     "out": "gia",
+     "changed": false
+    },
+    {
+     "src": "đình",
+     "out": "đình",
+     "changed": false
+    },
+    {
+     "src": "hạnh",
+     "out": "hạnh",
+     "changed": false
+    },
+    {
+     "src": "phúc",
+     "out": "phúc",
+     "changed": false
+    },
+    {
+     "src": "đấy",
+     "out": "đấy",
+     "changed": false
+    },
+    {
+     "src": "thôi",
+     "out": "thôi",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Độmixi lương 7 củ gia đình hạnh phúc đấy thôi",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "SÁNG TỚI GIỜ Q 12",
+   "normalized": "SÁNG TỚI GIỜ Quyền 12",
+   "tokens": [
+    {
+     "src": "SÁNG",
+     "out": "SÁNG",
+     "changed": false
+    },
+    {
+     "src": "TỚI",
+     "out": "TỚI",
+     "changed": false
+    },
+    {
+     "src": "GIỜ",
+     "out": "GIỜ",
+     "changed": false
+    },
+    {
+     "src": "Q",
+     "out": "Quyền",
+     "changed": true
+    },
+    {
+     "src": "12",
+     "out": "12",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "SÁNG TỚI GIỜ Quận 12",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Bảo đi làm cái mẹ k thèm cho tiền sh lun",
+   "normalized": "Bảo đi làm cái mẹ không thèm cho tiền sao luôn",
+   "tokens": [
+    {
+     "src": "Bảo",
+     "out": "Bảo",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "mẹ",
+     "out": "mẹ",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "thèm",
+     "out": "thèm",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "tiền",
+     "out": "tiền",
+     "changed": false
+    },
+    {
+     "src": "sh",
+     "out": "sao",
+     "changed": true
+    },
+    {
+     "src": "lun",
+     "out": "luôn",
+     "changed": true
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "Bảo đi làm cái mẹ không thèm cho tiền sinh hoạt luôn",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Ai cũng đánh đc đấy",
+   "normalized": "Ai cũng đánh được đấy",
+   "tokens": [
+    {
+     "src": "Ai",
+     "out": "Ai",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "đánh",
+     "out": "đánh",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "đấy",
+     "out": "đấy",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Ai cũng đánh được đấy",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên vs khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
+   "normalized": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên với khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
+   "tokens": [
+    {
+     "src": "Nói",
+     "out": "Nói",
+     "changed": false
+    },
+    {
+     "src": "chứ,",
+     "out": "chứ,",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "vệ",
+     "out": "vệ",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "người",
+     "out": "người",
+     "changed": false
+    },
+    {
+     "src": "tiếp",
+     "out": "tiếp",
+     "changed": false
+    },
+    {
+     "src": "xúc",
+     "out": "xúc",
+     "changed": false
+    },
+    {
+     "src": "đầu",
+     "out": "đầu",
+     "changed": false
+    },
+    {
+     "src": "tiên",
+     "out": "tiên",
+     "changed": false
+    },
+    {
+     "src": "vs",
+     "out": "với",
+     "changed": true
+    },
+    {
+     "src": "khách",
+     "out": "khách",
+     "changed": false
+    },
+    {
+     "src": "hàng,",
+     "out": "hàng,",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "vệ",
+     "out": "vệ",
+     "changed": false
+    },
+    {
+     "src": "dễ",
+     "out": "dễ",
+     "changed": false
+    },
+    {
+     "src": "thương",
+     "out": "thương",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "này,",
+     "out": "này,",
+     "changed": false
+    },
+    {
+     "src": "khách",
+     "out": "khách",
+     "changed": false
+    },
+    {
+     "src": "đến",
+     "out": "đến",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "muốn",
+     "out": "muốn",
+     "changed": false
+    },
+    {
+     "src": "quay",
+     "out": "quay",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "thôi",
+     "out": "thôi",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên với khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "không có pồ nhưng khum cô độc dzui chớttttt :))",
+   "normalized": "không có bồ nhưng không cô độc vui chớ :))",
+   "tokens": [
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "pồ",
+     "out": "bồ",
+     "changed": true
+    },
+    {
+     "src": "nhưng",
+     "out": "nhưng",
+     "changed": false
+    },
+    {
+     "src": "khum",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "cô",
+     "out": "cô",
+     "changed": false
+    },
+    {
+     "src": "độc",
+     "out": "độc",
+     "changed": false
+    },
+    {
+     "src": "dzui",
+     "out": "vui",
+     "changed": true
+    },
+    {
+     "src": "chớttttt",
+     "out": "chớ",
+     "changed": true
+    },
+    {
+     "src": ":))",
+     "out": ":))",
+     "changed": false
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "không có bồ nhưng không cô độc vui chết :))",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Cái qq gì cũng làm gỏi được",
+   "normalized": "Cái qq gì cũng làm gỏi được",
+   "tokens": [
+    {
+     "src": "Cái",
+     "out": "Cái",
+     "changed": false
+    },
+    {
+     "src": "qq",
+     "out": "qq",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "gỏi",
+     "out": "gỏi",
+     "changed": false
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    }
+   ],
+   "n_changed": 0,
+   "seconds": null,
+   "gold": "Cái quần què gì cũng làm gỏi được",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "nhanh thiệt, t mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
+   "normalized": "nhanh thiệt, tôi mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
+   "tokens": [
+    {
+     "src": "nhanh",
+     "out": "nhanh",
+     "changed": false
+    },
+    {
+     "src": "thiệt,",
+     "out": "thiệt,",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "mới",
+     "out": "mới",
+     "changed": false
+    },
+    {
+     "src": "chỉ",
+     "out": "chỉ",
+     "changed": false
+    },
+    {
+     "src": "coi",
+     "out": "coi",
+     "changed": false
+    },
+    {
+     "src": "demo",
+     "out": "demo",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "phim",
+     "out": "phim",
+     "changed": false
+    },
+    {
+     "src": "lật",
+     "out": "lật",
+     "changed": false
+    },
+    {
+     "src": "mặt",
+     "out": "mặt",
+     "changed": false
+    },
+    {
+     "src": "đổi",
+     "out": "đổi",
+     "changed": false
+    },
+    {
+     "src": "đời",
+     "out": "đời",
+     "changed": false
+    },
+    {
+     "src": "này,",
+     "out": "này,",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "đã",
+     "out": "đã",
+     "changed": false
+    },
+    {
+     "src": "nhìn",
+     "out": "nhìn",
+     "changed": false
+    },
+    {
+     "src": "page",
+     "out": "page",
+     "changed": false
+    },
+    {
+     "src": "chế",
+     "out": "chế",
+     "changed": false
+    },
+    {
+     "src": "memes",
+     "out": "memes",
+     "changed": false
+    },
+    {
+     "src": "rồi",
+     "out": "rồi",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "nhanh thật, tôi mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "lỡ pé có cu anh có thương pé hok",
+   "normalized": "lỡ bé có cu anh có thương bé không",
+   "tokens": [
+    {
+     "src": "lỡ",
+     "out": "lỡ",
+     "changed": false
+    },
+    {
+     "src": "pé",
+     "out": "bé",
+     "changed": true
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "cu",
+     "out": "cu",
+     "changed": false
+    },
+    {
+     "src": "anh",
+     "out": "anh",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "thương",
+     "out": "thương",
+     "changed": false
+    },
+    {
+     "src": "pé",
+     "out": "bé",
+     "changed": true
+    },
+    {
+     "src": "hok",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "lỡ bé có cu anh có thương bé không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Khứa nào edit hình lệch 1 tí v",
+   "normalized": "Khứa nào edit hình lệch 1 tí vậy",
+   "tokens": [
+    {
+     "src": "Khứa",
+     "out": "Khứa",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "edit",
+     "out": "edit",
+     "changed": false
+    },
+    {
+     "src": "hình",
+     "out": "hình",
+     "changed": false
+    },
+    {
+     "src": "lệch",
+     "out": "lệch",
+     "changed": false
+    },
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "tí",
+     "out": "tí",
+     "changed": false
+    },
+    {
+     "src": "v",
+     "out": "vậy",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Khứa nào edit hình lệch 1 tí vậy",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "K đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
+   "normalized": "Không đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
+   "tokens": [
+    {
+     "src": "K",
+     "out": "Không",
+     "changed": true
+    },
+    {
+     "src": "đúng",
+     "out": "đúng",
+     "changed": false
+    },
+    {
+     "src": "nó",
+     "out": "nó",
+     "changed": false
+    },
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "luôn",
+     "out": "luôn",
+     "changed": false
+    },
+    {
+     "src": "á,",
+     "out": "á,",
+     "changed": false
+    },
+    {
+     "src": "chứ",
+     "out": "chứ",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "hệ",
+     "out": "hệ",
+     "changed": false
+    },
+    {
+     "src": "trước",
+     "out": "trước",
+     "changed": false
+    },
+    {
+     "src": "thôi",
+     "out": "thôi",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "chín",
+     "out": "chín",
+     "changed": false
+    },
+    {
+     "src": "bỏ",
+     "out": "bỏ",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "10,",
+     "out": "10,",
+     "changed": false
+    },
+    {
+     "src": "châm",
+     "out": "châm",
+     "changed": false
+    },
+    {
+     "src": "ngôn",
+     "out": "ngôn",
+     "changed": false
+    },
+    {
+     "src": "sếp",
+     "out": "sếp",
+     "changed": false
+    },
+    {
+     "src": "luôn",
+     "out": "luôn",
+     "changed": false
+    },
+    {
+     "src": "đúng",
+     "out": "đúng",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Không đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Tau không muốn làm gì cả vì tau không muốn làm gì cả",
+   "normalized": "Tao không muốn làm gì cả vì tao không muốn làm gì cả",
+   "tokens": [
+    {
+     "src": "Tau",
+     "out": "Tao",
+     "changed": true
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "muốn",
+     "out": "muốn",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "cả",
+     "out": "cả",
+     "changed": false
+    },
+    {
+     "src": "vì",
+     "out": "vì",
+     "changed": false
+    },
+    {
+     "src": "tau",
+     "out": "tao",
+     "changed": true
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "muốn",
+     "out": "muốn",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "cả",
+     "out": "cả",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Tao không muốn làm gì cả vì tao không muốn làm gì cả",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Xin lỗi e ko thể nào có được tôi",
+   "normalized": "Xin lỗi em không thể nào có được tôi",
+   "tokens": [
+    {
+     "src": "Xin",
+     "out": "Xin",
+     "changed": false
+    },
+    {
+     "src": "lỗi",
+     "out": "lỗi",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "thể",
+     "out": "thể",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Xin lỗi em không thể nào có được tôi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": ":') bạn tôi nó nghe ngta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
+   "normalized": ":') bạn tôi nó nghe người ta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
+   "tokens": [
+    {
+     "src": ":')",
+     "out": ":')",
+     "changed": false
+    },
+    {
+     "src": "bạn",
+     "out": "bạn",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "nó",
+     "out": "nó",
+     "changed": false
+    },
+    {
+     "src": "nghe",
+     "out": "nghe",
+     "changed": false
+    },
+    {
+     "src": "ngta",
+     "out": "người ta",
+     "changed": true
+    },
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "chuyện",
+     "out": "chuyện",
+     "changed": false
+    },
+    {
+     "src": "xong",
+     "out": "xong",
+     "changed": false
+    },
+    {
+     "src": "cười",
+     "out": "cười",
+     "changed": false
+    },
+    {
+     "src": "hô",
+     "out": "hô",
+     "changed": false
+    },
+    {
+     "src": "hố",
+     "out": "hố",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "chúng",
+     "out": "chúng",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "nên",
+     "out": "nên",
+     "changed": false
+    },
+    {
+     "src": "cười",
+     "out": "cười",
+     "changed": false
+    },
+    {
+     "src": "hay",
+     "out": "hay",
+     "changed": false
+    },
+    {
+     "src": "nên",
+     "out": "nên",
+     "changed": false
+    },
+    {
+     "src": "khóc",
+     "out": "khóc",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": ":') bạn tôi nó nghe người ta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Ăn được bát cơm mà mát lòng mát dzạ",
+   "normalized": "Ăn được bát cơm mà mát lòng mát dạ",
+   "tokens": [
+    {
+     "src": "Ăn",
+     "out": "Ăn",
+     "changed": false
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "bát",
+     "out": "bát",
+     "changed": false
+    },
+    {
+     "src": "cơm",
+     "out": "cơm",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "mát",
+     "out": "mát",
+     "changed": false
+    },
+    {
+     "src": "lòng",
+     "out": "lòng",
+     "changed": false
+    },
+    {
+     "src": "mát",
+     "out": "mát",
+     "changed": false
+    },
+    {
+     "src": "dzạ",
+     "out": "dạ",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Ăn được bát cơm mà mát lòng mát dạ",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "mốt làm sn cho 3 pé nha",
+   "normalized": "mốt làm sinh nhật cho 3 bé nha",
+   "tokens": [
+    {
+     "src": "mốt",
+     "out": "mốt",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "sn",
+     "out": "sinh nhật",
+     "changed": true
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "3",
+     "out": "3",
+     "changed": false
+    },
+    {
+     "src": "pé",
+     "out": "bé",
+     "changed": true
+    },
+    {
+     "src": "nha",
+     "out": "nha",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "mốt làm sinh nhật cho 3 bé nha",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Mưa trong tym bão trong lòng =))",
+   "normalized": "Mưa trong tim bão trong lòng =))",
+   "tokens": [
+    {
+     "src": "Mưa",
+     "out": "Mưa",
+     "changed": false
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "tym",
+     "out": "tim",
+     "changed": true
+    },
+    {
+     "src": "bão",
+     "out": "bão",
+     "changed": false
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "lòng",
+     "out": "lòng",
+     "changed": false
+    },
+    {
+     "src": "=))",
+     "out": "=))",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Mưa trong tim bão trong lòng =))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "tôi đọc fic cũng v nhớ 5:20AM ko",
+   "normalized": "tôi đọc fic cũng vậy nhớ 5:20AM không",
+   "tokens": [
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "đọc",
+     "out": "đọc",
+     "changed": false
+    },
+    {
+     "src": "fic",
+     "out": "fic",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "v",
+     "out": "vậy",
+     "changed": true
+    },
+    {
+     "src": "nhớ",
+     "out": "nhớ",
+     "changed": false
+    },
+    {
+     "src": "5:20AM",
+     "out": "5:20AM",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "tôi đọc fic cũng vậy nhớ 5:20AM không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Cái dại của bạn là b k bjo chia sẻ cho ck biết b chi tiêu ntn trong cs",
+   "normalized": "Cái dại của bạn là bạn không bao giờ chia sẻ cho chồng biết bạn chi tiêu ntn trong cuộc sống",
+   "tokens": [
+    {
+     "src": "Cái",
+     "out": "Cái",
+     "changed": false
+    },
+    {
+     "src": "dại",
+     "out": "dại",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "bạn",
+     "out": "bạn",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "b",
+     "out": "bạn",
+     "changed": true
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "bjo",
+     "out": "bao giờ",
+     "changed": true
+    },
+    {
+     "src": "chia",
+     "out": "chia",
+     "changed": false
+    },
+    {
+     "src": "sẻ",
+     "out": "sẻ",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "ck",
+     "out": "chồng",
+     "changed": true
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "b",
+     "out": "bạn",
+     "changed": true
+    },
+    {
+     "src": "chi",
+     "out": "chi",
+     "changed": false
+    },
+    {
+     "src": "tiêu",
+     "out": "tiêu",
+     "changed": false
+    },
+    {
+     "src": "ntn",
+     "out": "ntn",
+     "changed": false
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "cs",
+     "out": "cuộc sống",
+     "changed": true
+    }
+   ],
+   "n_changed": 6,
+   "seconds": null,
+   "gold": "Cái dại của bạn là bạn không bao giờ chia sẻ cho chồng biết bạn chi tiêu ntn trong cuộc sống",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Được gòi, chúng ta sẽ dừng lại ở sự đáng iu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
+   "normalized": "Được rồi, chúng ta sẽ dừng lại ở sự đáng yêu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
+   "tokens": [
+    {
+     "src": "Được",
+     "out": "Được",
+     "changed": false
+    },
+    {
+     "src": "gòi,",
+     "out": "rồi,",
+     "changed": true
+    },
+    {
+     "src": "chúng",
+     "out": "chúng",
+     "changed": false
+    },
+    {
+     "src": "ta",
+     "out": "ta",
+     "changed": false
+    },
+    {
+     "src": "sẽ",
+     "out": "sẽ",
+     "changed": false
+    },
+    {
+     "src": "dừng",
+     "out": "dừng",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "ở",
+     "out": "ở",
+     "changed": false
+    },
+    {
+     "src": "sự",
+     "out": "sự",
+     "changed": false
+    },
+    {
+     "src": "đáng",
+     "out": "đáng",
+     "changed": false
+    },
+    {
+     "src": "iu",
+     "out": "yêu",
+     "changed": true
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "chủ",
+     "out": "chủ",
+     "changed": false
+    },
+    {
+     "src": "nhật,",
+     "out": "nhật,",
+     "changed": false
+    },
+    {
+     "src": "sáng",
+     "out": "sáng",
+     "changed": false
+    },
+    {
+     "src": "mai",
+     "out": "mai",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "sẽ",
+     "out": "sẽ",
+     "changed": false
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "lướt",
+     "out": "lướt",
+     "changed": false
+    },
+    {
+     "src": "Reddit.",
+     "out": "Reddit.",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Được rồi, chúng ta sẽ dừng lại ở sự đáng yêu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "cây xoài nhà a thế nào rồi để e mang muối tôm lên nhỉ :))))))",
+   "normalized": "cây xoài nhà anh thế nào rồi để em mang muối tôm lên nhỉ :))))))",
+   "tokens": [
+    {
+     "src": "cây",
+     "out": "cây",
+     "changed": false
+    },
+    {
+     "src": "xoài",
+     "out": "xoài",
+     "changed": false
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "rồi",
+     "out": "rồi",
+     "changed": false
+    },
+    {
+     "src": "để",
+     "out": "để",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "mang",
+     "out": "mang",
+     "changed": false
+    },
+    {
+     "src": "muối",
+     "out": "muối",
+     "changed": false
+    },
+    {
+     "src": "tôm",
+     "out": "tôm",
+     "changed": false
+    },
+    {
+     "src": "lên",
+     "out": "lên",
+     "changed": false
+    },
+    {
+     "src": "nhỉ",
+     "out": "nhỉ",
+     "changed": false
+    },
+    {
+     "src": ":))))))",
+     "out": ":))))))",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "cây xoài nhà anh thế nào rồi để em mang muối tôm lên nhỉ :))))))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "kiện chết m .e nhà n đi",
+   "normalized": "kiện chết mày .e nhà nó đi",
+   "tokens": [
+    {
+     "src": "kiện",
+     "out": "kiện",
+     "changed": false
+    },
+    {
+     "src": "chết",
+     "out": "chết",
+     "changed": false
+    },
+    {
+     "src": "m",
+     "out": "mày",
+     "changed": true
+    },
+    {
+     "src": ".e",
+     "out": ".e",
+     "changed": false
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "n",
+     "out": "nó",
+     "changed": true
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "kiện chết mẹ nhà nó đi",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "đồng ý là any biết k ăn đc thịt mỡ mà k hỗ trợ là không ổn, nhưng k ăn đc thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
+   "normalized": "đồng ý là any biết không ăn được thịt mỡ mà không hỗ trợ là không ổn, nhưng không ăn được thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
+   "tokens": [
+    {
+     "src": "đồng",
+     "out": "đồng",
+     "changed": false
+    },
+    {
+     "src": "ý",
+     "out": "ý",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "any",
+     "out": "any",
+     "changed": false
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "mỡ",
+     "out": "mỡ",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "hỗ",
+     "out": "hỗ",
+     "changed": false
+    },
+    {
+     "src": "trợ",
+     "out": "trợ",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "ổn,",
+     "out": "ổn,",
+     "changed": false
+    },
+    {
+     "src": "nhưng",
+     "out": "nhưng",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "chuyển",
+     "out": "chuyển",
+     "changed": false
+    },
+    {
+     "src": "qua",
+     "out": "qua",
+     "changed": false
+    },
+    {
+     "src": "món",
+     "out": "món",
+     "changed": false
+    },
+    {
+     "src": "khác",
+     "out": "khác",
+     "changed": false
+    },
+    {
+     "src": "chứ",
+     "out": "chứ",
+     "changed": false
+    },
+    {
+     "src": "ai",
+     "out": "ai",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "bới",
+     "out": "bới",
+     "changed": false
+    },
+    {
+     "src": "trước",
+     "out": "trước",
+     "changed": false
+    },
+    {
+     "src": "mặt",
+     "out": "mặt",
+     "changed": false
+    },
+    {
+     "src": "phụ",
+     "out": "phụ",
+     "changed": false
+    },
+    {
+     "src": "huynh",
+     "out": "huynh",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "thớt",
+     "out": "thớt",
+     "changed": false
+    },
+    {
+     "src": "ơi",
+     "out": "ơi",
+     "changed": false
+    }
+   ],
+   "n_changed": 5,
+   "seconds": null,
+   "gold": "đồng ý là any biết không ăn được thịt mỡ mà không hỗ trợ là không ổn, nhưng không ăn được thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "có cho xiền đi miễn phí mình cũng ko bao giờ lựa chọn làm điểm đến du lịch",
+   "normalized": "có cho tiền đi miễn phí mình cũng không bao giờ lựa chọn làm điểm đến du lịch",
+   "tokens": [
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "xiền",
+     "out": "tiền",
+     "changed": true
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "miễn",
+     "out": "miễn",
+     "changed": false
+    },
+    {
+     "src": "phí",
+     "out": "phí",
+     "changed": false
+    },
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "bao",
+     "out": "bao",
+     "changed": false
+    },
+    {
+     "src": "giờ",
+     "out": "giờ",
+     "changed": false
+    },
+    {
+     "src": "lựa",
+     "out": "lựa",
+     "changed": false
+    },
+    {
+     "src": "chọn",
+     "out": "chọn",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "điểm",
+     "out": "điểm",
+     "changed": false
+    },
+    {
+     "src": "đến",
+     "out": "đến",
+     "changed": false
+    },
+    {
+     "src": "du",
+     "out": "du",
+     "changed": false
+    },
+    {
+     "src": "lịch",
+     "out": "lịch",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "có cho tiền đi miễn phí mình cũng không bao giờ lựa chọn làm điểm đến du lịch",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "bụi cây mãng cầu nhà a Vũ tới công chuyện",
+   "normalized": "bụi cây mãng cầu nhà anh Vũ tới công chuyện",
+   "tokens": [
+    {
+     "src": "bụi",
+     "out": "bụi",
+     "changed": false
+    },
+    {
+     "src": "cây",
+     "out": "cây",
+     "changed": false
+    },
+    {
+     "src": "mãng",
+     "out": "mãng",
+     "changed": false
+    },
+    {
+     "src": "cầu",
+     "out": "cầu",
+     "changed": false
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "Vũ",
+     "out": "Vũ",
+     "changed": false
+    },
+    {
+     "src": "tới",
+     "out": "tới",
+     "changed": false
+    },
+    {
+     "src": "công",
+     "out": "công",
+     "changed": false
+    },
+    {
+     "src": "chuyện",
+     "out": "chuyện",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "bụi cây mãng cầu nhà anh Vũ tới công chuyện",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Mai lại quỳ xuống xl.",
+   "normalized": "Mai lại quỳ xuống xin lỗi.",
+   "tokens": [
+    {
+     "src": "Mai",
+     "out": "Mai",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "quỳ",
+     "out": "quỳ",
+     "changed": false
+    },
+    {
+     "src": "xuống",
+     "out": "xuống",
+     "changed": false
+    },
+    {
+     "src": "xl.",
+     "out": "xin lỗi.",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Mai lại quỳ xuống xin lỗi.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "1 bên uống \" coa troà đoá\" 1 bên uống \" ke trè đé\"",
+   "normalized": "1 bên uống \" có trà đá\" 1 bên uống \" ke trè đá\"",
+   "tokens": [
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "bên",
+     "out": "bên",
+     "changed": false
+    },
+    {
+     "src": "uống",
+     "out": "uống",
+     "changed": false
+    },
+    {
+     "src": "\"",
+     "out": "\"",
+     "changed": false
+    },
+    {
+     "src": "coa",
+     "out": "có",
+     "changed": true
+    },
+    {
+     "src": "troà",
+     "out": "trà",
+     "changed": true
+    },
+    {
+     "src": "đoá\"",
+     "out": "đá\"",
+     "changed": true
+    },
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "bên",
+     "out": "bên",
+     "changed": false
+    },
+    {
+     "src": "uống",
+     "out": "uống",
+     "changed": false
+    },
+    {
+     "src": "\"",
+     "out": "\"",
+     "changed": false
+    },
+    {
+     "src": "ke",
+     "out": "ke",
+     "changed": false
+    },
+    {
+     "src": "trè",
+     "out": "trè",
+     "changed": false
+    },
+    {
+     "src": "đé\"",
+     "out": "đá\"",
+     "changed": true
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "1 bên uống \" ca trà đá\" 1 bên uống \" ca trà đá\"",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "dìa là than ăn cơm dới muối",
+   "normalized": "về là than ăn cơm với muối",
+   "tokens": [
+    {
+     "src": "dìa",
+     "out": "về",
+     "changed": true
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "than",
+     "out": "than",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "cơm",
+     "out": "cơm",
+     "changed": false
+    },
+    {
+     "src": "dới",
+     "out": "với",
+     "changed": true
+    },
+    {
+     "src": "muối",
+     "out": "muối",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "về là than cơm với muối",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "cái này ý kiến tui thôi nha, tui thấy vũ đạo hơi nhạt ý với bản phối nó ko đẩy cao trào high như bản gốc nhỉ",
+   "normalized": "cái này ý kiến tui thôi nha, tui thấy vũ đạo hơi nhạt ý với bản phối nó không đẩy cao trào high như bản gốc nhỉ",
+   "tokens": [
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    },
+    {
+     "src": "ý",
+     "out": "ý",
+     "changed": false
+    },
+    {
+     "src": "kiến",
+     "out": "kiến",
+     "changed": false
+    },
+    {
+     "src": "tui",
+     "out": "tui",
+     "changed": false
+    },
+    {
+     "src": "thôi",
+     "out": "thôi",
+     "changed": false
+    },
+    {
+     "src": "nha,",
+     "out": "nha,",
+     "changed": false
+    },
+    {
+     "src": "tui",
+     "out": "tui",
+     "changed": false
+    },
+    {
+     "src": "thấy",
+     "out": "thấy",
+     "changed": false
+    },
+    {
+     "src": "vũ",
+     "out": "vũ",
+     "changed": false
+    },
+    {
+     "src": "đạo",
+     "out": "đạo",
+     "changed": false
+    },
+    {
+     "src": "hơi",
+     "out": "hơi",
+     "changed": false
+    },
+    {
+     "src": "nhạt",
+     "out": "nhạt",
+     "changed": false
+    },
+    {
+     "src": "ý",
+     "out": "ý",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "bản",
+     "out": "bản",
+     "changed": false
+    },
+    {
+     "src": "phối",
+     "out": "phối",
+     "changed": false
+    },
+    {
+     "src": "nó",
+     "out": "nó",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "đẩy",
+     "out": "đẩy",
+     "changed": false
+    },
+    {
+     "src": "cao",
+     "out": "cao",
+     "changed": false
+    },
+    {
+     "src": "trào",
+     "out": "trào",
+     "changed": false
+    },
+    {
+     "src": "high",
+     "out": "high",
+     "changed": false
+    },
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "bản",
+     "out": "bản",
+     "changed": false
+    },
+    {
+     "src": "gốc",
+     "out": "gốc",
+     "changed": false
+    },
+    {
+     "src": "nhỉ",
+     "out": "nhỉ",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "cái này ý kiến tui thôi nha, tui thấy vũ đạo hơi nhạt ý với bản phối nó không đẩy cao trào high như bản gốc nhỉ",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "R chỗ tiền này rửa hộ đồng chí nào :)))))",
+   "normalized": "Rồi chỗ tiền này rửa hộ đồng chí nào :)))))",
+   "tokens": [
+    {
+     "src": "R",
+     "out": "Rồi",
+     "changed": true
+    },
+    {
+     "src": "chỗ",
+     "out": "chỗ",
+     "changed": false
+    },
+    {
+     "src": "tiền",
+     "out": "tiền",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    },
+    {
+     "src": "rửa",
+     "out": "rửa",
+     "changed": false
+    },
+    {
+     "src": "hộ",
+     "out": "hộ",
+     "changed": false
+    },
+    {
+     "src": "đồng",
+     "out": "đồng",
+     "changed": false
+    },
+    {
+     "src": "chí",
+     "out": "chí",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": ":)))))",
+     "out": ":)))))",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Rồi chỗ tiền này rửa hộ đồng chí nào :)))))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "cầu trời mai đừng có pị pốc trúng đi ạ",
+   "normalized": "cầu trời mai đừng có bị bốc trúng đi ạ",
+   "tokens": [
+    {
+     "src": "cầu",
+     "out": "cầu",
+     "changed": false
+    },
+    {
+     "src": "trời",
+     "out": "trời",
+     "changed": false
+    },
+    {
+     "src": "mai",
+     "out": "mai",
+     "changed": false
+    },
+    {
+     "src": "đừng",
+     "out": "đừng",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "pị",
+     "out": "bị",
+     "changed": true
+    },
+    {
+     "src": "pốc",
+     "out": "bốc",
+     "changed": true
+    },
+    {
+     "src": "trúng",
+     "out": "trúng",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "ạ",
+     "out": "ạ",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "cầu trời mai đừng có bị bốc trúng đi ạ",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "chúng tôi làm mẹ chứ chắc gì chúng tôi đã trưởng thành mà ko đc uống sữa ạ:))))",
+   "normalized": "chúng tôi làm mẹ chứ chắc gì chúng tôi đã trưởng thành mà không được uống sữa ạ:))))",
+   "tokens": [
+    {
+     "src": "chúng",
+     "out": "chúng",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "mẹ",
+     "out": "mẹ",
+     "changed": false
+    },
+    {
+     "src": "chứ",
+     "out": "chứ",
+     "changed": false
+    },
+    {
+     "src": "chắc",
+     "out": "chắc",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "chúng",
+     "out": "chúng",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "đã",
+     "out": "đã",
+     "changed": false
+    },
+    {
+     "src": "trưởng",
+     "out": "trưởng",
+     "changed": false
+    },
+    {
+     "src": "thành",
+     "out": "thành",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "uống",
+     "out": "uống",
+     "changed": false
+    },
+    {
+     "src": "sữa",
+     "out": "sữa",
+     "changed": false
+    },
+    {
+     "src": "ạ:))))",
+     "out": "ạ:))))",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "chúng tôi làm mẹ chứ chắc gì chúng tôi đã trưởng thành mà không được uống sữa ạ:))))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Đọc đi đọc lại vẫn thấy cuộc sống của vị huynh đài này thật mắc cừi :))))",
+   "normalized": "Đọc đi đọc lại vẫn thấy cuộc sống của vị huynh đài này thật mắc cười :))))",
+   "tokens": [
+    {
+     "src": "Đọc",
+     "out": "Đọc",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "đọc",
+     "out": "đọc",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "vẫn",
+     "out": "vẫn",
+     "changed": false
+    },
+    {
+     "src": "thấy",
+     "out": "thấy",
+     "changed": false
+    },
+    {
+     "src": "cuộc",
+     "out": "cuộc",
+     "changed": false
+    },
+    {
+     "src": "sống",
+     "out": "sống",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "vị",
+     "out": "vị",
+     "changed": false
+    },
+    {
+     "src": "huynh",
+     "out": "huynh",
+     "changed": false
+    },
+    {
+     "src": "đài",
+     "out": "đài",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    },
+    {
+     "src": "thật",
+     "out": "thật",
+     "changed": false
+    },
+    {
+     "src": "mắc",
+     "out": "mắc",
+     "changed": false
+    },
+    {
+     "src": "cừi",
+     "out": "cười",
+     "changed": true
+    },
+    {
+     "src": ":))))",
+     "out": ":))))",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Đọc đi đọc lại vẫn thấy cuộc sống của vị huynh đài này thật mắc cười :))))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "cup từ 8h sáng tới 7h tối má oiii chếc mất",
+   "normalized": "cúp từ 8h sáng tới 7h tối má ơi chết mất",
+   "tokens": [
+    {
+     "src": "cup",
+     "out": "cúp",
+     "changed": true
+    },
+    {
+     "src": "từ",
+     "out": "từ",
+     "changed": false
+    },
+    {
+     "src": "8h",
+     "out": "8h",
+     "changed": false
+    },
+    {
+     "src": "sáng",
+     "out": "sáng",
+     "changed": false
+    },
+    {
+     "src": "tới",
+     "out": "tới",
+     "changed": false
+    },
+    {
+     "src": "7h",
+     "out": "7h",
+     "changed": false
+    },
+    {
+     "src": "tối",
+     "out": "tối",
+     "changed": false
+    },
+    {
+     "src": "má",
+     "out": "má",
+     "changed": false
+    },
+    {
+     "src": "oiii",
+     "out": "ơi",
+     "changed": true
+    },
+    {
+     "src": "chếc",
+     "out": "chết",
+     "changed": true
+    },
+    {
+     "src": "mất",
+     "out": "mất",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "cúp từ 8h sáng tới 7h tối má ơi chết mất",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "kao làm vc nhà đó",
+   "normalized": "tao làm việc nhà đó",
+   "tokens": [
+    {
+     "src": "kao",
+     "out": "tao",
+     "changed": true
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "vc",
+     "out": "việc",
+     "changed": true
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "đó",
+     "out": "đó",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "tao làm vợ chồng nhà đó",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Mình có mấy thằng em, cno thịt mình tới đôi dép cuối cùng",
+   "normalized": "Mình có mấy thằng em, chúng nó thích mình tới đôi dép cuối cùng",
+   "tokens": [
+    {
+     "src": "Mình",
+     "out": "Mình",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "mấy",
+     "out": "mấy",
+     "changed": false
+    },
+    {
+     "src": "thằng",
+     "out": "thằng",
+     "changed": false
+    },
+    {
+     "src": "em,",
+     "out": "em,",
+     "changed": false
+    },
+    {
+     "src": "cno",
+     "out": "chúng nó",
+     "changed": true
+    },
+    {
+     "src": "thịt",
+     "out": "thích",
+     "changed": true
+    },
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "tới",
+     "out": "tới",
+     "changed": false
+    },
+    {
+     "src": "đôi",
+     "out": "đôi",
+     "changed": false
+    },
+    {
+     "src": "dép",
+     "out": "dép",
+     "changed": false
+    },
+    {
+     "src": "cuối",
+     "out": "cuối",
+     "changed": false
+    },
+    {
+     "src": "cùng",
+     "out": "cùng",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Mình có mấy thằng em, chúng nó thịt mình tới đôi dép cuối cùng",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "như bà nói thì lâu nay cũng nuôi con 1 mình, cũng hêt tình cảm với ông ck kia r có gì đâu mà khóc",
+   "normalized": "như bà nói thì lâu nay cũng nuôi con 1 mình, cũng hết tình cảm với ông chồng kia rồi có gì đâu mà khóc",
+   "tokens": [
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "bà",
+     "out": "bà",
+     "changed": false
+    },
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "lâu",
+     "out": "lâu",
+     "changed": false
+    },
+    {
+     "src": "nay",
+     "out": "nay",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "nuôi",
+     "out": "nuôi",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "mình,",
+     "out": "mình,",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "hêt",
+     "out": "hết",
+     "changed": true
+    },
+    {
+     "src": "tình",
+     "out": "tình",
+     "changed": false
+    },
+    {
+     "src": "cảm",
+     "out": "cảm",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "ông",
+     "out": "ông",
+     "changed": false
+    },
+    {
+     "src": "ck",
+     "out": "chồng",
+     "changed": true
+    },
+    {
+     "src": "kia",
+     "out": "kia",
+     "changed": false
+    },
+    {
+     "src": "r",
+     "out": "rồi",
+     "changed": true
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "đâu",
+     "out": "đâu",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "khóc",
+     "out": "khóc",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "như bà nói thì lâu nay cũng nuôi con 1 mình, cũng hết tình cảm với ông chồng kia rồi có gì đâu mà khóc",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "ko ngủ ở phòng thì để bố cho thuê",
+   "normalized": "không ngủ ở phòng thì để bố cho thuê",
+   "tokens": [
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ngủ",
+     "out": "ngủ",
+     "changed": false
+    },
+    {
+     "src": "ở",
+     "out": "ở",
+     "changed": false
+    },
+    {
+     "src": "phòng",
+     "out": "phòng",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "để",
+     "out": "để",
+     "changed": false
+    },
+    {
+     "src": "bố",
+     "out": "bố",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "thuê",
+     "out": "thuê",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "không ngủ ở phòng thì để bố cho thuê",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "nhìn ảnh t được dắt đi chơi ở bắc kinh nè đix",
+   "normalized": "nhìn ảnh tôi được dắt đi chơi ở bắc kinh nè đi",
+   "tokens": [
+    {
+     "src": "nhìn",
+     "out": "nhìn",
+     "changed": false
+    },
+    {
+     "src": "ảnh",
+     "out": "ảnh",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "dắt",
+     "out": "dắt",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "chơi",
+     "out": "chơi",
+     "changed": false
+    },
+    {
+     "src": "ở",
+     "out": "ở",
+     "changed": false
+    },
+    {
+     "src": "bắc",
+     "out": "bắc",
+     "changed": false
+    },
+    {
+     "src": "kinh",
+     "out": "kinh",
+     "changed": false
+    },
+    {
+     "src": "nè",
+     "out": "nè",
+     "changed": false
+    },
+    {
+     "src": "đix",
+     "out": "đi",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "nhìn ảnh tôi được dắt đi chơi ở bắc kinh nè đĩ",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "M ăn cả thế giới kệ m",
+   "normalized": "Mày ăn cả thế giới kệ mày",
+   "tokens": [
+    {
+     "src": "M",
+     "out": "Mày",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "cả",
+     "out": "cả",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "giới",
+     "out": "giới",
+     "changed": false
+    },
+    {
+     "src": "kệ",
+     "out": "kệ",
+     "changed": false
+    },
+    {
+     "src": "m",
+     "out": "mày",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Mày ăn cả thế giới kệ mày",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Tự nhiên cảm thất mợt mỏi qá",
+   "normalized": "Tự nhiên cảm thấy mệt mỏi quá",
+   "tokens": [
+    {
+     "src": "Tự",
+     "out": "Tự",
+     "changed": false
+    },
+    {
+     "src": "nhiên",
+     "out": "nhiên",
+     "changed": false
+    },
+    {
+     "src": "cảm",
+     "out": "cảm",
+     "changed": false
+    },
+    {
+     "src": "thất",
+     "out": "thấy",
+     "changed": true
+    },
+    {
+     "src": "mợt",
+     "out": "mệt",
+     "changed": true
+    },
+    {
+     "src": "mỏi",
+     "out": "mỏi",
+     "changed": false
+    },
+    {
+     "src": "qá",
+     "out": "quá",
+     "changed": true
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "Tự nhiên cảm thất mệt mỏi quá",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "mình thắc mắc cái là sao ở Pháp thì k phát hiện mà về Việt Nam lại phát hiện",
+   "normalized": "mình thắc mắc cái là sao ở Pháp thì không phát hiện mà về Việt Nam lại phát hiện",
+   "tokens": [
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "thắc",
+     "out": "thắc",
+     "changed": false
+    },
+    {
+     "src": "mắc",
+     "out": "mắc",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "sao",
+     "out": "sao",
+     "changed": false
+    },
+    {
+     "src": "ở",
+     "out": "ở",
+     "changed": false
+    },
+    {
+     "src": "Pháp",
+     "out": "Pháp",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "phát",
+     "out": "phát",
+     "changed": false
+    },
+    {
+     "src": "hiện",
+     "out": "hiện",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "về",
+     "out": "về",
+     "changed": false
+    },
+    {
+     "src": "Việt",
+     "out": "Việt",
+     "changed": false
+    },
+    {
+     "src": "Nam",
+     "out": "Nam",
+     "changed": false
+    },
+    {
+     "src": "lại",
+     "out": "lại",
+     "changed": false
+    },
+    {
+     "src": "phát",
+     "out": "phát",
+     "changed": false
+    },
+    {
+     "src": "hiện",
+     "out": "hiện",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "mình thắc mắc cái là sao ở Pháp thì không phát hiện mà về Việt Nam lại phát hiện",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Bàn tay của những người làm nghề XH",
+   "normalized": "Bàn tay của những người làm nghề xã hội",
+   "tokens": [
+    {
+     "src": "Bàn",
+     "out": "Bàn",
+     "changed": false
+    },
+    {
+     "src": "tay",
+     "out": "tay",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "những",
+     "out": "những",
+     "changed": false
+    },
+    {
+     "src": "người",
+     "out": "người",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "nghề",
+     "out": "nghề",
+     "changed": false
+    },
+    {
+     "src": "XH",
+     "out": "xã hội",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Bàn tay của những người làm nghề Xã Hội",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Chắc a ấy ph để hình anh khác ms vừa lòng",
+   "normalized": "Chắc anh ấy phải để hình anh khác mới vừa lòng",
+   "tokens": [
+    {
+     "src": "Chắc",
+     "out": "Chắc",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "ấy",
+     "out": "ấy",
+     "changed": false
+    },
+    {
+     "src": "ph",
+     "out": "phải",
+     "changed": true
+    },
+    {
+     "src": "để",
+     "out": "để",
+     "changed": false
+    },
+    {
+     "src": "hình",
+     "out": "hình",
+     "changed": false
+    },
+    {
+     "src": "anh",
+     "out": "anh",
+     "changed": false
+    },
+    {
+     "src": "khác",
+     "out": "khác",
+     "changed": false
+    },
+    {
+     "src": "ms",
+     "out": "mới",
+     "changed": true
+    },
+    {
+     "src": "vừa",
+     "out": "vừa",
+     "changed": false
+    },
+    {
+     "src": "lòng",
+     "out": "lòng",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "Chắc anh ấy phải để hình anh khác mới vừa lòng",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "giả vờ ngu xíu sẽ zui hơn",
+   "normalized": "giả vờ ngu xíu sẽ vui hơn",
+   "tokens": [
+    {
+     "src": "giả",
+     "out": "giả",
+     "changed": false
+    },
+    {
+     "src": "vờ",
+     "out": "vờ",
+     "changed": false
+    },
+    {
+     "src": "ngu",
+     "out": "ngu",
+     "changed": false
+    },
+    {
+     "src": "xíu",
+     "out": "xíu",
+     "changed": false
+    },
+    {
+     "src": "sẽ",
+     "out": "sẽ",
+     "changed": false
+    },
+    {
+     "src": "zui",
+     "out": "vui",
+     "changed": true
+    },
+    {
+     "src": "hơn",
+     "out": "hơn",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "giả vờ ngu xíu sẽ vui hơn",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Mình thì k ăn dc nên mình hạn chế gắp hoặc k ăn với nói vs bme c là con k ăn dc thịt mỡ kakaa ,mẹ c toàn mua thịt nạc với bố c ăn đỡ thịt mỡ ,dc cái hai vc k ăn thịt mỡ bh",
+   "normalized": "Mình thì không ăn được nên mình hạn chế gắp hoặc không ăn với nói với ba mẹ cậu là con không ăn được thịt mỡ kakaa ,mẹ cậu toàn mua thịt nạc với bố cậu ăn đỡ thịt mỡ ,được cái hai vợ chồng không ăn thịt mỡ bao giờ",
+   "tokens": [
+    {
+     "src": "Mình",
+     "out": "Mình",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "dc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "nên",
+     "out": "nên",
+     "changed": false
+    },
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "hạn",
+     "out": "hạn",
+     "changed": false
+    },
+    {
+     "src": "chế",
+     "out": "chế",
+     "changed": false
+    },
+    {
+     "src": "gắp",
+     "out": "gắp",
+     "changed": false
+    },
+    {
+     "src": "hoặc",
+     "out": "hoặc",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "vs",
+     "out": "với",
+     "changed": true
+    },
+    {
+     "src": "bme",
+     "out": "ba mẹ",
+     "changed": true
+    },
+    {
+     "src": "c",
+     "out": "cậu",
+     "changed": true
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "dc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "mỡ",
+     "out": "mỡ",
+     "changed": false
+    },
+    {
+     "src": "kakaa",
+     "out": "kakaa",
+     "changed": false
+    },
+    {
+     "src": ",mẹ",
+     "out": ",mẹ",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "cậu",
+     "changed": true
+    },
+    {
+     "src": "toàn",
+     "out": "toàn",
+     "changed": false
+    },
+    {
+     "src": "mua",
+     "out": "mua",
+     "changed": false
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "nạc",
+     "out": "nạc",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "bố",
+     "out": "bố",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "cậu",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "đỡ",
+     "out": "đỡ",
+     "changed": false
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "mỡ",
+     "out": "mỡ",
+     "changed": false
+    },
+    {
+     "src": ",dc",
+     "out": ",được",
+     "changed": true
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "hai",
+     "out": "hai",
+     "changed": false
+    },
+    {
+     "src": "vc",
+     "out": "vợ chồng",
+     "changed": true
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "mỡ",
+     "out": "mỡ",
+     "changed": false
+    },
+    {
+     "src": "bh",
+     "out": "bao giờ",
+     "changed": true
+    }
+   ],
+   "n_changed": 14,
+   "seconds": null,
+   "gold": "Mình thì không ăn được nên mình hạn chế gắp hoặc không ăn với nói với bố mẹ cậu là con không ăn được thịt mỡ kakaa ,mẹ cậu toàn mua thịt nạc với bố cậu ăn đỡ thịt mỡ ,được cái hai vợ chồng không ăn thịt mỡ bao giờ",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Mà nt liên quan tiền bạc là k rep",
+   "normalized": "Mà nhắn tin liên quan tiền bạc là không rep",
+   "tokens": [
+    {
+     "src": "Mà",
+     "out": "Mà",
+     "changed": false
+    },
+    {
+     "src": "nt",
+     "out": "nhắn tin",
+     "changed": true
+    },
+    {
+     "src": "liên",
+     "out": "liên",
+     "changed": false
+    },
+    {
+     "src": "quan",
+     "out": "quan",
+     "changed": false
+    },
+    {
+     "src": "tiền",
+     "out": "tiền",
+     "changed": false
+    },
+    {
+     "src": "bạc",
+     "out": "bạc",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "rep",
+     "out": "rep",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Mà nhắn tin liên quan tiền bạc là không rep",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Lúc cần thì cái gì cũng OK ok  rồi đến lúc ng ta đồi thì ố zè ố zè",
+   "normalized": "Lúc cần thì cái gì cũng OK ok rồi đến lúc người ta đồi thì ố zè ố zè",
+   "tokens": [
+    {
+     "src": "Lúc",
+     "out": "Lúc",
+     "changed": false
+    },
+    {
+     "src": "cần",
+     "out": "cần",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "OK",
+     "out": "OK",
+     "changed": false
+    },
+    {
+     "src": "ok",
+     "out": "ok",
+     "changed": false
+    },
+    {
+     "src": "rồi",
+     "out": "rồi",
+     "changed": false
+    },
+    {
+     "src": "đến",
+     "out": "đến",
+     "changed": false
+    },
+    {
+     "src": "lúc",
+     "out": "lúc",
+     "changed": false
+    },
+    {
+     "src": "ng",
+     "out": "người",
+     "changed": true
+    },
+    {
+     "src": "ta",
+     "out": "ta",
+     "changed": false
+    },
+    {
+     "src": "đồi",
+     "out": "đồi",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "ố",
+     "out": "ố",
+     "changed": false
+    },
+    {
+     "src": "zè",
+     "out": "zè",
+     "changed": false
+    },
+    {
+     "src": "ố",
+     "out": "ố",
+     "changed": false
+    },
+    {
+     "src": "zè",
+     "out": "zè",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Lúc cần thì cái gì cũng OK ok  rồi đến lúc người ta đồi thì ố dè ố dè",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "t tưởng cảnh trong phim ko á",
+   "normalized": "tôi tưởng cảnh trong phim không á",
+   "tokens": [
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "tưởng",
+     "out": "tưởng",
+     "changed": false
+    },
+    {
+     "src": "cảnh",
+     "out": "cảnh",
+     "changed": false
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "phim",
+     "out": "phim",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "á",
+     "out": "á",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "tôi tưởng cảnh trong phim không á",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Tại 1 tây là ngày nghỉ mới được thêm dô :))))",
+   "normalized": "Tại 1 tây là ngày nghỉ mới được thêm vô :))))",
+   "tokens": [
+    {
+     "src": "Tại",
+     "out": "Tại",
+     "changed": false
+    },
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "tây",
+     "out": "tây",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "ngày",
+     "out": "ngày",
+     "changed": false
+    },
+    {
+     "src": "nghỉ",
+     "out": "nghỉ",
+     "changed": false
+    },
+    {
+     "src": "mới",
+     "out": "mới",
+     "changed": false
+    },
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "thêm",
+     "out": "thêm",
+     "changed": false
+    },
+    {
+     "src": "dô",
+     "out": "vô",
+     "changed": true
+    },
+    {
+     "src": ":))))",
+     "out": ":))))",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Tại 1 tây là ngày nghỉ mới được thêm vô :))))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Những người khoe kiếm đc xxx củ trên mạng đều là bước đầu của chiến dịch lùa gà",
+   "normalized": "Những người khoe kiếm được xxx củ trên mạng đều là bước đầu của chiến dịch lùa gà",
+   "tokens": [
+    {
+     "src": "Những",
+     "out": "Những",
+     "changed": false
+    },
+    {
+     "src": "người",
+     "out": "người",
+     "changed": false
+    },
+    {
+     "src": "khoe",
+     "out": "khoe",
+     "changed": false
+    },
+    {
+     "src": "kiếm",
+     "out": "kiếm",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "xxx",
+     "out": "xxx",
+     "changed": false
+    },
+    {
+     "src": "củ",
+     "out": "củ",
+     "changed": false
+    },
+    {
+     "src": "trên",
+     "out": "trên",
+     "changed": false
+    },
+    {
+     "src": "mạng",
+     "out": "mạng",
+     "changed": false
+    },
+    {
+     "src": "đều",
+     "out": "đều",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "bước",
+     "out": "bước",
+     "changed": false
+    },
+    {
+     "src": "đầu",
+     "out": "đầu",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "chiến",
+     "out": "chiến",
+     "changed": false
+    },
+    {
+     "src": "dịch",
+     "out": "dịch",
+     "changed": false
+    },
+    {
+     "src": "lùa",
+     "out": "lùa",
+     "changed": false
+    },
+    {
+     "src": "gà",
+     "out": "gà",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Những người khoe kiếm được xxx củ trên mạng đều là bước đầu của chiến dịch lùa gà",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Nhìn khác gì nghiện ko",
+   "normalized": "Nhìn khác gì nghiện không",
+   "tokens": [
+    {
+     "src": "Nhìn",
+     "out": "Nhìn",
+     "changed": false
+    },
+    {
+     "src": "khác",
+     "out": "khác",
+     "changed": false
+    },
+    {
+     "src": "gì",
+     "out": "gì",
+     "changed": false
+    },
+    {
+     "src": "nghiện",
+     "out": "nghiện",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Nhìn khác gì nghiện không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "chuẩn mẹ iu mình chưa",
+   "normalized": "chuẩn mẹ yêu mình chưa",
+   "tokens": [
+    {
+     "src": "chuẩn",
+     "out": "chuẩn",
+     "changed": false
+    },
+    {
+     "src": "mẹ",
+     "out": "mẹ",
+     "changed": false
+    },
+    {
+     "src": "iu",
+     "out": "yêu",
+     "changed": true
+    },
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "chưa",
+     "out": "chưa",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "chuẩn mẹ yêu mình chưa",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Làm hẳn vid thay vì lưu của ng khác",
+   "normalized": "Làm hẳn vid thay vì lưu của người khác",
+   "tokens": [
+    {
+     "src": "Làm",
+     "out": "Làm",
+     "changed": false
+    },
+    {
+     "src": "hẳn",
+     "out": "hẳn",
+     "changed": false
+    },
+    {
+     "src": "vid",
+     "out": "vid",
+     "changed": false
+    },
+    {
+     "src": "thay",
+     "out": "thay",
+     "changed": false
+    },
+    {
+     "src": "vì",
+     "out": "vì",
+     "changed": false
+    },
+    {
+     "src": "lưu",
+     "out": "lưu",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "ng",
+     "out": "người",
+     "changed": true
+    },
+    {
+     "src": "khác",
+     "out": "khác",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Làm hẳn vid thay vì lưu của người khác",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "được con pet thật thà ko xem đc là nó bảo ko xem đc, rất nà ngoan",
+   "normalized": "được con pet thật thà không xem được là nó bảo không xem được, rất là ngoan",
+   "tokens": [
+    {
+     "src": "được",
+     "out": "được",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "pet",
+     "out": "pet",
+     "changed": false
+    },
+    {
+     "src": "thật",
+     "out": "thật",
+     "changed": false
+    },
+    {
+     "src": "thà",
+     "out": "thà",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "nó",
+     "out": "nó",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    },
+    {
+     "src": "đc,",
+     "out": "được,",
+     "changed": true
+    },
+    {
+     "src": "rất",
+     "out": "rất",
+     "changed": false
+    },
+    {
+     "src": "nà",
+     "out": "là",
+     "changed": true
+    },
+    {
+     "src": "ngoan",
+     "out": "ngoan",
+     "changed": false
+    }
+   ],
+   "n_changed": 5,
+   "seconds": null,
+   "gold": "được con pet thật thà không xem được là nó bảo không xem được, rất là ngoan",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Nuôi đc mà dạy k đc thì thôi đừng nuôi, nuôi con chó mà bản thân chủ còn k lôi nổi nó thì đừng nuôi.",
+   "normalized": "Nuôi được mà dạy không được thì thôi đừng nuôi, nuôi con chó mà bản thân chủ còn không lôi nổi nó thì đừng nuôi.",
+   "tokens": [
+    {
+     "src": "Nuôi",
+     "out": "Nuôi",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "dạy",
+     "out": "dạy",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "thôi",
+     "out": "thôi",
+     "changed": false
+    },
+    {
+     "src": "đừng",
+     "out": "đừng",
+     "changed": false
+    },
+    {
+     "src": "nuôi,",
+     "out": "nuôi,",
+     "changed": false
+    },
+    {
+     "src": "nuôi",
+     "out": "nuôi",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "chó",
+     "out": "chó",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "bản",
+     "out": "bản",
+     "changed": false
+    },
+    {
+     "src": "thân",
+     "out": "thân",
+     "changed": false
+    },
+    {
+     "src": "chủ",
+     "out": "chủ",
+     "changed": false
+    },
+    {
+     "src": "còn",
+     "out": "còn",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "lôi",
+     "out": "lôi",
+     "changed": false
+    },
+    {
+     "src": "nổi",
+     "out": "nổi",
+     "changed": false
+    },
+    {
+     "src": "nó",
+     "out": "nó",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "đừng",
+     "out": "đừng",
+     "changed": false
+    },
+    {
+     "src": "nuôi.",
+     "out": "nuôi.",
+     "changed": false
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "Nuôi được mà dạy không được thì thôi đừng nuôi, nuôi con chó mà bản thân chủ còn không lôi nổi nó thì đừng nuôi.",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Mẹ ăn bún mọc ko",
+   "normalized": "Mẹ ăn bún mọc không",
+   "tokens": [
+    {
+     "src": "Mẹ",
+     "out": "Mẹ",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "bún",
+     "out": "bún",
+     "changed": false
+    },
+    {
+     "src": "mọc",
+     "out": "mọc",
+     "changed": false
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Mẹ ăn bún mọc không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Sút qả tỉnh ngủ luôn",
+   "normalized": "Sút quả tỉnh ngủ luôn",
+   "tokens": [
+    {
+     "src": "Sút",
+     "out": "Sút",
+     "changed": false
+    },
+    {
+     "src": "qả",
+     "out": "quả",
+     "changed": true
+    },
+    {
+     "src": "tỉnh",
+     "out": "tỉnh",
+     "changed": false
+    },
+    {
+     "src": "ngủ",
+     "out": "ngủ",
+     "changed": false
+    },
+    {
+     "src": "luôn",
+     "out": "luôn",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Sút quả tỉnh ngủ luôn",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "nè Nga  móc cái này đii",
+   "normalized": "nè Nga móc cái này đi",
+   "tokens": [
+    {
+     "src": "nè",
+     "out": "nè",
+     "changed": false
+    },
+    {
+     "src": "Nga",
+     "out": "Nga",
+     "changed": false
+    },
+    {
+     "src": "móc",
+     "out": "móc",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    },
+    {
+     "src": "đii",
+     "out": "đi",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "nè Nga  móc cái này đi",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "ý định của m đúng k",
+   "normalized": "ý định của mày đúng không",
+   "tokens": [
+    {
+     "src": "ý",
+     "out": "ý",
+     "changed": false
+    },
+    {
+     "src": "định",
+     "out": "định",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "m",
+     "out": "mày",
+     "changed": true
+    },
+    {
+     "src": "đúng",
+     "out": "đúng",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "ý định của mày đúng không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "chị linh tương lai r",
+   "normalized": "chị linh tương lai rồi",
+   "tokens": [
+    {
+     "src": "chị",
+     "out": "chị",
+     "changed": false
+    },
+    {
+     "src": "linh",
+     "out": "linh",
+     "changed": false
+    },
+    {
+     "src": "tương",
+     "out": "tương",
+     "changed": false
+    },
+    {
+     "src": "lai",
+     "out": "lai",
+     "changed": false
+    },
+    {
+     "src": "r",
+     "out": "rồi",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "chị linh tương lai rồi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Ella mặt váy nhìn k quen cơ mà xinh cá",
+   "normalized": "Ella mặt váy nhìn không quen cơ mà xinh cá",
+   "tokens": [
+    {
+     "src": "Ella",
+     "out": "Ella",
+     "changed": false
+    },
+    {
+     "src": "mặt",
+     "out": "mặt",
+     "changed": false
+    },
+    {
+     "src": "váy",
+     "out": "váy",
+     "changed": false
+    },
+    {
+     "src": "nhìn",
+     "out": "nhìn",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "quen",
+     "out": "quen",
+     "changed": false
+    },
+    {
+     "src": "cơ",
+     "out": "cơ",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "xinh",
+     "out": "xinh",
+     "changed": false
+    },
+    {
+     "src": "cá",
+     "out": "cá",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Ella mặt váy nhìn không quen cơ mà xinh quá",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "ghép kh á c chứ thấy c hết v em buồn á :)))",
+   "normalized": "ghép không á chị chứ thấy chị hết vậy em buồn á :)))",
+   "tokens": [
+    {
+     "src": "ghép",
+     "out": "ghép",
+     "changed": false
+    },
+    {
+     "src": "kh",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "á",
+     "out": "á",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "chị",
+     "changed": true
+    },
+    {
+     "src": "chứ",
+     "out": "chứ",
+     "changed": false
+    },
+    {
+     "src": "thấy",
+     "out": "thấy",
+     "changed": false
+    },
+    {
+     "src": "c",
+     "out": "chị",
+     "changed": true
+    },
+    {
+     "src": "hết",
+     "out": "hết",
+     "changed": false
+    },
+    {
+     "src": "v",
+     "out": "vậy",
+     "changed": true
+    },
+    {
+     "src": "em",
+     "out": "em",
+     "changed": false
+    },
+    {
+     "src": "buồn",
+     "out": "buồn",
+     "changed": false
+    },
+    {
+     "src": "á",
+     "out": "á",
+     "changed": false
+    },
+    {
+     "src": ":)))",
+     "out": ":)))",
+     "changed": false
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "ghép không á chị chứ thấy chị hết vậy em buồn á :)))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "e thử cho a quần đấy xem",
+   "normalized": "em thử cho anh quần đấy xem",
+   "tokens": [
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "thử",
+     "out": "thử",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "a",
+     "out": "anh",
+     "changed": true
+    },
+    {
+     "src": "quần",
+     "out": "quần",
+     "changed": false
+    },
+    {
+     "src": "đấy",
+     "out": "đấy",
+     "changed": false
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "em thử cho anh quần đấy xem",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Ai có thông tin gia phả, điều kiện gđ đc ko ạ?",
+   "normalized": "Ai có thông tin gia phả, điều kiện gia đình được không ạ?",
+   "tokens": [
+    {
+     "src": "Ai",
+     "out": "Ai",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "thông",
+     "out": "thông",
+     "changed": false
+    },
+    {
+     "src": "tin",
+     "out": "tin",
+     "changed": false
+    },
+    {
+     "src": "gia",
+     "out": "gia",
+     "changed": false
+    },
+    {
+     "src": "phả,",
+     "out": "phả,",
+     "changed": false
+    },
+    {
+     "src": "điều",
+     "out": "điều",
+     "changed": false
+    },
+    {
+     "src": "kiện",
+     "out": "kiện",
+     "changed": false
+    },
+    {
+     "src": "gđ",
+     "out": "gia đình",
+     "changed": true
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ạ?",
+     "out": "ạ?",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "Ai có thông tin gia phả, điều kiện gia đình được không ạ?",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "nh ng ko cần biết đúng sai đã nHảy vào đánh ng ta",
+   "normalized": "những người không cần biết đúng sai đã nhảy vào đánh người ta",
+   "tokens": [
+    {
+     "src": "nh",
+     "out": "những",
+     "changed": true
+    },
+    {
+     "src": "ng",
+     "out": "người",
+     "changed": true
+    },
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "cần",
+     "out": "cần",
+     "changed": false
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "đúng",
+     "out": "đúng",
+     "changed": false
+    },
+    {
+     "src": "sai",
+     "out": "sai",
+     "changed": false
+    },
+    {
+     "src": "đã",
+     "out": "đã",
+     "changed": false
+    },
+    {
+     "src": "nHảy",
+     "out": "nhảy",
+     "changed": true
+    },
+    {
+     "src": "vào",
+     "out": "vào",
+     "changed": false
+    },
+    {
+     "src": "đánh",
+     "out": "đánh",
+     "changed": false
+    },
+    {
+     "src": "ng",
+     "out": "người",
+     "changed": true
+    },
+    {
+     "src": "ta",
+     "out": "ta",
+     "changed": false
+    }
+   ],
+   "n_changed": 5,
+   "seconds": null,
+   "gold": "những người không cần biết đúng sai đã nHảy vào đánh người ta",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Ăn cơm nhà k thích cứ thích ăn cơm nhà nước đây mà",
+   "normalized": "Ăn cơm nhà không thích cứ thích ăn cơm nhà nước đây mà",
+   "tokens": [
+    {
+     "src": "Ăn",
+     "out": "Ăn",
+     "changed": false
+    },
+    {
+     "src": "cơm",
+     "out": "cơm",
+     "changed": false
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "thích",
+     "out": "thích",
+     "changed": false
+    },
+    {
+     "src": "cứ",
+     "out": "cứ",
+     "changed": false
+    },
+    {
+     "src": "thích",
+     "out": "thích",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "cơm",
+     "out": "cơm",
+     "changed": false
+    },
+    {
+     "src": "nhà",
+     "out": "nhà",
+     "changed": false
+    },
+    {
+     "src": "nước",
+     "out": "nước",
+     "changed": false
+    },
+    {
+     "src": "đây",
+     "out": "đây",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Ăn cơm nhà không thích cứ thích ăn cơm nhà nước đây mà",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Quá xứng đáng với e",
+   "normalized": "Quá xứng đáng với em",
+   "tokens": [
+    {
+     "src": "Quá",
+     "out": "Quá",
+     "changed": false
+    },
+    {
+     "src": "xứng",
+     "out": "xứng",
+     "changed": false
+    },
+    {
+     "src": "đáng",
+     "out": "đáng",
+     "changed": false
+    },
+    {
+     "src": "với",
+     "out": "với",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Quá xứng đáng với em",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "tôi thích xem cờ đỏ nhưng chói mắt thì tôi khum chịu",
+   "normalized": "tôi thích xem cờ đỏ nhưng chói mắt thì tôi không chịu",
+   "tokens": [
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "thích",
+     "out": "thích",
+     "changed": false
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    },
+    {
+     "src": "cờ",
+     "out": "cờ",
+     "changed": false
+    },
+    {
+     "src": "đỏ",
+     "out": "đỏ",
+     "changed": false
+    },
+    {
+     "src": "nhưng",
+     "out": "nhưng",
+     "changed": false
+    },
+    {
+     "src": "chói",
+     "out": "chói",
+     "changed": false
+    },
+    {
+     "src": "mắt",
+     "out": "mắt",
+     "changed": false
+    },
+    {
+     "src": "thì",
+     "out": "thì",
+     "changed": false
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "khum",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "chịu",
+     "out": "chịu",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "tôi thích xem cờ đỏ nhưng chói mắt thì tôi không chịu",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Thy lúc nói đây là lần cuối t săn sêu",
+   "normalized": "Thấy lúc nói đây là lần cuối tôi săn sêu",
+   "tokens": [
+    {
+     "src": "Thy",
+     "out": "Thấy",
+     "changed": true
+    },
+    {
+     "src": "lúc",
+     "out": "lúc",
+     "changed": false
+    },
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "đây",
+     "out": "đây",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "lần",
+     "out": "lần",
+     "changed": false
+    },
+    {
+     "src": "cuối",
+     "out": "cuối",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "săn",
+     "out": "săn",
+     "changed": false
+    },
+    {
+     "src": "sêu",
+     "out": "sêu",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Thy lúc nói đây là lần cuối tôi săn sêu",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "đừng hỏi tớ ôn j chưa nx",
+   "normalized": "đừng hỏi tớ ôn gì chưa nữa",
+   "tokens": [
+    {
+     "src": "đừng",
+     "out": "đừng",
+     "changed": false
+    },
+    {
+     "src": "hỏi",
+     "out": "hỏi",
+     "changed": false
+    },
+    {
+     "src": "tớ",
+     "out": "tớ",
+     "changed": false
+    },
+    {
+     "src": "ôn",
+     "out": "ôn",
+     "changed": false
+    },
+    {
+     "src": "j",
+     "out": "gì",
+     "changed": true
+    },
+    {
+     "src": "chưa",
+     "out": "chưa",
+     "changed": false
+    },
+    {
+     "src": "nx",
+     "out": "nữa",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "đừng hỏi tớ ôn gì chưa nữa",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "rồi riết t tưởng có nhiều người thiệc luônn áaa",
+   "normalized": "rồi riết tôi tưởng có nhiều người thiệt luôn á",
+   "tokens": [
+    {
+     "src": "rồi",
+     "out": "rồi",
+     "changed": false
+    },
+    {
+     "src": "riết",
+     "out": "riết",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "tưởng",
+     "out": "tưởng",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "nhiều",
+     "out": "nhiều",
+     "changed": false
+    },
+    {
+     "src": "người",
+     "out": "người",
+     "changed": false
+    },
+    {
+     "src": "thiệc",
+     "out": "thiệt",
+     "changed": true
+    },
+    {
+     "src": "luônn",
+     "out": "luôn",
+     "changed": true
+    },
+    {
+     "src": "áaa",
+     "out": "á",
+     "changed": true
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "rồi riết tôi tưởng có nhiều người thiệt luôn á",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "cô gái ấy khum bíc tôi zỗi ạ",
+   "normalized": "cô gái ấy không biết tôi giỗi ạ",
+   "tokens": [
+    {
+     "src": "cô",
+     "out": "cô",
+     "changed": false
+    },
+    {
+     "src": "gái",
+     "out": "gái",
+     "changed": false
+    },
+    {
+     "src": "ấy",
+     "out": "ấy",
+     "changed": false
+    },
+    {
+     "src": "khum",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "bíc",
+     "out": "biết",
+     "changed": true
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "zỗi",
+     "out": "giỗi",
+     "changed": true
+    },
+    {
+     "src": "ạ",
+     "out": "ạ",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "cô gái ấy không biết tôi dỗi ạ",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "nói thế chứ chắc t sẽ là cái con ăn nh nhất cho mà xem ==\"",
+   "normalized": "nói thế chứ chắc tôi sẽ là cái con ăn nh nhất cho mà xem ==\"",
+   "tokens": [
+    {
+     "src": "nói",
+     "out": "nói",
+     "changed": false
+    },
+    {
+     "src": "thế",
+     "out": "thế",
+     "changed": false
+    },
+    {
+     "src": "chứ",
+     "out": "chứ",
+     "changed": false
+    },
+    {
+     "src": "chắc",
+     "out": "chắc",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "sẽ",
+     "out": "sẽ",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "cái",
+     "out": "cái",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "nh",
+     "out": "nh",
+     "changed": false
+    },
+    {
+     "src": "nhất",
+     "out": "nhất",
+     "changed": false
+    },
+    {
+     "src": "cho",
+     "out": "cho",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    },
+    {
+     "src": "==\"",
+     "out": "==\"",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "nói thế chứ chắc tôi sẽ là cái con ăn nhiều nhất cho mà xem ==\"",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "mốt hai đứa cãi nhau phải đi mua vé số thui",
+   "normalized": "mốt hai đứa cãi nhau phải đi mua vé số thôi",
+   "tokens": [
+    {
+     "src": "mốt",
+     "out": "mốt",
+     "changed": false
+    },
+    {
+     "src": "hai",
+     "out": "hai",
+     "changed": false
+    },
+    {
+     "src": "đứa",
+     "out": "đứa",
+     "changed": false
+    },
+    {
+     "src": "cãi",
+     "out": "cãi",
+     "changed": false
+    },
+    {
+     "src": "nhau",
+     "out": "nhau",
+     "changed": false
+    },
+    {
+     "src": "phải",
+     "out": "phải",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "mua",
+     "out": "mua",
+     "changed": false
+    },
+    {
+     "src": "vé",
+     "out": "vé",
+     "changed": false
+    },
+    {
+     "src": "số",
+     "out": "số",
+     "changed": false
+    },
+    {
+     "src": "thui",
+     "out": "thôi",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "mốt hai đứa cãi nhau phải đi mua vé số thôi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Bà Thiến nay bả chịu cừ rùi",
+   "normalized": "Bà Thiến nay bả chịu cười rồi",
+   "tokens": [
+    {
+     "src": "Bà",
+     "out": "Bà",
+     "changed": false
+    },
+    {
+     "src": "Thiến",
+     "out": "Thiến",
+     "changed": false
+    },
+    {
+     "src": "nay",
+     "out": "nay",
+     "changed": false
+    },
+    {
+     "src": "bả",
+     "out": "bả",
+     "changed": false
+    },
+    {
+     "src": "chịu",
+     "out": "chịu",
+     "changed": false
+    },
+    {
+     "src": "cừ",
+     "out": "cười",
+     "changed": true
+    },
+    {
+     "src": "rùi",
+     "out": "rồi",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Bà Thiến nay bả chịu cười rồi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "ko biết khi tui đổi đời sẽ như nào nữa, mong k đen như này",
+   "normalized": "không biết khi tui đổi đời sẽ như nào nữa, mong không đen như này",
+   "tokens": [
+    {
+     "src": "ko",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "khi",
+     "out": "khi",
+     "changed": false
+    },
+    {
+     "src": "tui",
+     "out": "tui",
+     "changed": false
+    },
+    {
+     "src": "đổi",
+     "out": "đổi",
+     "changed": false
+    },
+    {
+     "src": "đời",
+     "out": "đời",
+     "changed": false
+    },
+    {
+     "src": "sẽ",
+     "out": "sẽ",
+     "changed": false
+    },
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "nữa,",
+     "out": "nữa,",
+     "changed": false
+    },
+    {
+     "src": "mong",
+     "out": "mong",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "đen",
+     "out": "đen",
+     "changed": false
+    },
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "không biết khi tui đổi đời sẽ như nào nữa, mong không đen như này",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Sợ v, tôi cũng k ăn dc thịt mỡ, bảo sao h vẫn ế",
+   "normalized": "Sợ vậy, tôi cũng không ăn được thịt mỡ, bảo sao giờ vẫn ế",
+   "tokens": [
+    {
+     "src": "Sợ",
+     "out": "Sợ",
+     "changed": false
+    },
+    {
+     "src": "v,",
+     "out": "vậy,",
+     "changed": true
+    },
+    {
+     "src": "tôi",
+     "out": "tôi",
+     "changed": false
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "dc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "thịt",
+     "out": "thịt",
+     "changed": false
+    },
+    {
+     "src": "mỡ,",
+     "out": "mỡ,",
+     "changed": false
+    },
+    {
+     "src": "bảo",
+     "out": "bảo",
+     "changed": false
+    },
+    {
+     "src": "sao",
+     "out": "sao",
+     "changed": false
+    },
+    {
+     "src": "h",
+     "out": "giờ",
+     "changed": true
+    },
+    {
+     "src": "vẫn",
+     "out": "vẫn",
+     "changed": false
+    },
+    {
+     "src": "ế",
+     "out": "ế",
+     "changed": false
+    }
+   ],
+   "n_changed": 4,
+   "seconds": null,
+   "gold": "Sợ vậy, tôi cũng không ăn được thịt mỡ, bảo sao giờ vẫn ế",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "chắc hông coá âu ha",
+   "normalized": "chắc không có đâu ha",
+   "tokens": [
+    {
+     "src": "chắc",
+     "out": "chắc",
+     "changed": false
+    },
+    {
+     "src": "hông",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "coá",
+     "out": "có",
+     "changed": true
+    },
+    {
+     "src": "âu",
+     "out": "đâu",
+     "changed": true
+    },
+    {
+     "src": "ha",
+     "out": "ha",
+     "changed": false
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "chắc không có đâu ha",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "rất là tốn thời gian và dung lượng đt",
+   "normalized": "rất là tốn thời gian và dung lượng điện thoại",
+   "tokens": [
+    {
+     "src": "rất",
+     "out": "rất",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "tốn",
+     "out": "tốn",
+     "changed": false
+    },
+    {
+     "src": "thời",
+     "out": "thời",
+     "changed": false
+    },
+    {
+     "src": "gian",
+     "out": "gian",
+     "changed": false
+    },
+    {
+     "src": "và",
+     "out": "và",
+     "changed": false
+    },
+    {
+     "src": "dung",
+     "out": "dung",
+     "changed": false
+    },
+    {
+     "src": "lượng",
+     "out": "lượng",
+     "changed": false
+    },
+    {
+     "src": "đt",
+     "out": "điện thoại",
+     "changed": true
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "rất là tốn thời gian và dung lượng điện thoại",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Con mình k qli để chạy linh tinh xong còn đánh nta",
+   "normalized": "Con mình không quản lý để chạy linh tinh xong còn đánh người ta",
+   "tokens": [
+    {
+     "src": "Con",
+     "out": "Con",
+     "changed": false
+    },
+    {
+     "src": "mình",
+     "out": "mình",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    },
+    {
+     "src": "qli",
+     "out": "quản lý",
+     "changed": true
+    },
+    {
+     "src": "để",
+     "out": "để",
+     "changed": false
+    },
+    {
+     "src": "chạy",
+     "out": "chạy",
+     "changed": false
+    },
+    {
+     "src": "linh",
+     "out": "linh",
+     "changed": false
+    },
+    {
+     "src": "tinh",
+     "out": "tinh",
+     "changed": false
+    },
+    {
+     "src": "xong",
+     "out": "xong",
+     "changed": false
+    },
+    {
+     "src": "còn",
+     "out": "còn",
+     "changed": false
+    },
+    {
+     "src": "đánh",
+     "out": "đánh",
+     "changed": false
+    },
+    {
+     "src": "nta",
+     "out": "người ta",
+     "changed": true
+    }
+   ],
+   "n_changed": 3,
+   "seconds": null,
+   "gold": "Con mình không quản lí để chạy linh tinh xong còn đánh người ta",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "sữa của con phải mua liên tọi hoá ra là như vầy",
+   "normalized": "sữa của con phải mua liên tục hoá ra là như vầy",
+   "tokens": [
+    {
+     "src": "sữa",
+     "out": "sữa",
+     "changed": false
+    },
+    {
+     "src": "của",
+     "out": "của",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "phải",
+     "out": "phải",
+     "changed": false
+    },
+    {
+     "src": "mua",
+     "out": "mua",
+     "changed": false
+    },
+    {
+     "src": "liên",
+     "out": "liên",
+     "changed": false
+    },
+    {
+     "src": "tọi",
+     "out": "tục",
+     "changed": true
+    },
+    {
+     "src": "hoá",
+     "out": "hoá",
+     "changed": false
+    },
+    {
+     "src": "ra",
+     "out": "ra",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "như",
+     "out": "như",
+     "changed": false
+    },
+    {
+     "src": "vầy",
+     "out": "vầy",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "sữa của con phải mua liên tục hoá ra là như vậy",
+   "correct": false,
+   "cached": true
+  },
+  {
+   "original": "Nhà t từ ck đến con ai ăn mà bới là xog vs t",
+   "normalized": "Nhà tôi từ chồng đến con ai ăn mà bới là xong với tôi",
+   "tokens": [
+    {
+     "src": "Nhà",
+     "out": "Nhà",
+     "changed": false
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "từ",
+     "out": "từ",
+     "changed": false
+    },
+    {
+     "src": "ck",
+     "out": "chồng",
+     "changed": true
+    },
+    {
+     "src": "đến",
+     "out": "đến",
+     "changed": false
+    },
+    {
+     "src": "con",
+     "out": "con",
+     "changed": false
+    },
+    {
+     "src": "ai",
+     "out": "ai",
+     "changed": false
+    },
+    {
+     "src": "ăn",
+     "out": "ăn",
+     "changed": false
+    },
+    {
+     "src": "mà",
+     "out": "mà",
+     "changed": false
+    },
+    {
+     "src": "bới",
+     "out": "bới",
+     "changed": false
+    },
+    {
+     "src": "là",
+     "out": "là",
+     "changed": false
+    },
+    {
+     "src": "xog",
+     "out": "xong",
+     "changed": true
+    },
+    {
+     "src": "vs",
+     "out": "với",
+     "changed": true
+    },
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    }
+   ],
+   "n_changed": 5,
+   "seconds": null,
+   "gold": "Nhà tôi từ chồng đến con ai ăn mà bới là xong với tôi",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "Chứ 4 hộp e súc miệng",
+   "normalized": "Chứ 4 hộp em súc miệng",
+   "tokens": [
+    {
+     "src": "Chứ",
+     "out": "Chứ",
+     "changed": false
+    },
+    {
+     "src": "4",
+     "out": "4",
+     "changed": false
+    },
+    {
+     "src": "hộp",
+     "out": "hộp",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "súc",
+     "out": "súc",
+     "changed": false
+    },
+    {
+     "src": "miệng",
+     "out": "miệng",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Chứ 4 hộp em súc miệng",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "tự nhiên đc đổi địa chỉ làm",
+   "normalized": "tự nhiên được đổi địa chỉ làm",
+   "tokens": [
+    {
+     "src": "tự",
+     "out": "tự",
+     "changed": false
+    },
+    {
+     "src": "nhiên",
+     "out": "nhiên",
+     "changed": false
+    },
+    {
+     "src": "đc",
+     "out": "được",
+     "changed": true
+    },
+    {
+     "src": "đổi",
+     "out": "đổi",
+     "changed": false
+    },
+    {
+     "src": "địa",
+     "out": "địa",
+     "changed": false
+    },
+    {
+     "src": "chỉ",
+     "out": "chỉ",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "tự nhiên được đổi địa chỉ làm",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "A biết thằng nào không e xin fb :)))",
+   "normalized": "Anh biết thằng nào không em xin fb :)))",
+   "tokens": [
+    {
+     "src": "A",
+     "out": "Anh",
+     "changed": true
+    },
+    {
+     "src": "biết",
+     "out": "biết",
+     "changed": false
+    },
+    {
+     "src": "thằng",
+     "out": "thằng",
+     "changed": false
+    },
+    {
+     "src": "nào",
+     "out": "nào",
+     "changed": false
+    },
+    {
+     "src": "không",
+     "out": "không",
+     "changed": false
+    },
+    {
+     "src": "e",
+     "out": "em",
+     "changed": true
+    },
+    {
+     "src": "xin",
+     "out": "xin",
+     "changed": false
+    },
+    {
+     "src": "fb",
+     "out": "fb",
+     "changed": false
+    },
+    {
+     "src": ":)))",
+     "out": ":)))",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Anh biết thằng nào không em xin fb :)))",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "T từng vô spa làm thời vụ hồi thất nghiệp",
+   "normalized": "Tôi từng vô spa làm thời vụ hồi thất nghiệp",
+   "tokens": [
+    {
+     "src": "T",
+     "out": "Tôi",
+     "changed": true
+    },
+    {
+     "src": "từng",
+     "out": "từng",
+     "changed": false
+    },
+    {
+     "src": "vô",
+     "out": "vô",
+     "changed": false
+    },
+    {
+     "src": "spa",
+     "out": "spa",
+     "changed": false
+    },
+    {
+     "src": "làm",
+     "out": "làm",
+     "changed": false
+    },
+    {
+     "src": "thời",
+     "out": "thời",
+     "changed": false
+    },
+    {
+     "src": "vụ",
+     "out": "vụ",
+     "changed": false
+    },
+    {
+     "src": "hồi",
+     "out": "hồi",
+     "changed": false
+    },
+    {
+     "src": "thất",
+     "out": "thất",
+     "changed": false
+    },
+    {
+     "src": "nghiệp",
+     "out": "nghiệp",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "Tôi từng vô spa làm thời vụ hồi thất nghiệp",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "t cũng có 1 miếng",
+   "normalized": "tôi cũng có 1 miếng",
+   "tokens": [
+    {
+     "src": "t",
+     "out": "tôi",
+     "changed": true
+    },
+    {
+     "src": "cũng",
+     "out": "cũng",
+     "changed": false
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "1",
+     "out": "1",
+     "changed": false
+    },
+    {
+     "src": "miếng",
+     "out": "miếng",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "tôi cũng có 1 miếng",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "ny giờ mới học lớp 4 cứ từ từ",
+   "normalized": "người yêu giờ mới học lớp 4 cứ từ từ",
+   "tokens": [
+    {
+     "src": "ny",
+     "out": "người yêu",
+     "changed": true
+    },
+    {
+     "src": "giờ",
+     "out": "giờ",
+     "changed": false
+    },
+    {
+     "src": "mới",
+     "out": "mới",
+     "changed": false
+    },
+    {
+     "src": "học",
+     "out": "học",
+     "changed": false
+    },
+    {
+     "src": "lớp",
+     "out": "lớp",
+     "changed": false
+    },
+    {
+     "src": "4",
+     "out": "4",
+     "changed": false
+    },
+    {
+     "src": "cứ",
+     "out": "cứ",
+     "changed": false
+    },
+    {
+     "src": "từ",
+     "out": "từ",
+     "changed": false
+    },
+    {
+     "src": "từ",
+     "out": "từ",
+     "changed": false
+    }
+   ],
+   "n_changed": 1,
+   "seconds": null,
+   "gold": "người yêu giờ mới học lớp 4 cứ từ từ",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "thử đi xem shop n có cấm cửa k",
+   "normalized": "thử đi xem shop nó có cấm cửa không",
+   "tokens": [
+    {
+     "src": "thử",
+     "out": "thử",
+     "changed": false
+    },
+    {
+     "src": "đi",
+     "out": "đi",
+     "changed": false
+    },
+    {
+     "src": "xem",
+     "out": "xem",
+     "changed": false
+    },
+    {
+     "src": "shop",
+     "out": "shop",
+     "changed": false
+    },
+    {
+     "src": "n",
+     "out": "nó",
+     "changed": true
+    },
+    {
+     "src": "có",
+     "out": "có",
+     "changed": false
+    },
+    {
+     "src": "cấm",
+     "out": "cấm",
+     "changed": false
+    },
+    {
+     "src": "cửa",
+     "out": "cửa",
+     "changed": false
+    },
+    {
+     "src": "k",
+     "out": "không",
+     "changed": true
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "thử đi xem shop nó có cấm cửa không",
+   "correct": true,
+   "cached": true
+  },
+  {
+   "original": "E thấy ck trong bức ảnh này",
+   "normalized": "Em thấy chồng trong bức ảnh này",
+   "tokens": [
+    {
+     "src": "E",
+     "out": "Em",
+     "changed": true
+    },
+    {
+     "src": "thấy",
+     "out": "thấy",
+     "changed": false
+    },
+    {
+     "src": "ck",
+     "out": "chồng",
+     "changed": true
+    },
+    {
+     "src": "trong",
+     "out": "trong",
+     "changed": false
+    },
+    {
+     "src": "bức",
+     "out": "bức",
+     "changed": false
+    },
+    {
+     "src": "ảnh",
+     "out": "ảnh",
+     "changed": false
+    },
+    {
+     "src": "này",
+     "out": "này",
+     "changed": false
+    }
+   ],
+   "n_changed": 2,
+   "seconds": null,
+   "gold": "Em thấy chồng trong bức ảnh này",
+   "correct": true,
+   "cached": true
   }
  ]
 }
