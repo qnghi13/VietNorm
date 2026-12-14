@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViLexNorm — chuẩn hóa tiếng Việt mạng xã hội</title>
+  <meta name="description" content="Vietnamese social-media text normalization demo: z anh mua dthoai k → vậy anh mua điện thoại không">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22%3E%3Cstop offset=%220%22 stop-color=%22%23f472b6%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a78bfa%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%223%22 y=%227%22 width=%2226%22 height=%2218%22 rx=%225%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22sans-serif%22 font-size=%2213%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%2314051f%22%3EVi%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <span class="logo">ViLexNorm</span>
+    <div class="nav-right">
+      <div class="lang" role="group" data-i18n-aria="lang.label">
+        <button type="button" data-lang="vi">VI</button><span aria-hidden="true">|</span><button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="gh" href="https://github.com/qnghi13/VietNorm" target="_blank" rel="noopener" data-i18n="nav.github">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero.title">Chuẩn hóa tiếng Việt mạng xã hội</h1>
+      <p data-i18n="hero.sub">Gõ một câu kiểu bình luận Facebook — model sửa viết tắt, teencode, thiếu dấu.</p>
+    </section>
+
+    <section class="box">
+      <form id="form" autocomplete="off">
+        <input id="text" type="text" maxlength="300" spellcheck="false"
+               data-i18n-placeholder="input.placeholder" data-i18n-aria="input.label" placeholder="vd: z anh mua dthoai k">
+        <div class="row">
+          <div class="chips"><span class="chips-label" data-i18n="examples.label">Thử:</span><span id="examples"></span></div>
+          <button id="run" class="go" type="submit" data-i18n="btn.run">Chuẩn hóa</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <div id="tiles" class="tiles" aria-live="polite"></div>
+      <div id="meta" class="meta" hidden>
+        <span id="meta-text"></span>
+        <button id="copy" type="button" class="copy" data-i18n="btn.copy">Sao chép</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="n" id="stat-err">–</div><div class="l"><span data-i18n="stats.err.l1">ERR trên tập dev</span><br><span id="stat-err-l2"></span></div></div>
+      <div class="stat"><div class="n" id="stat-speed">–</div><div class="l"><span data-i18n="stats.speed.l1">trung vị mỗi câu</span><br><span id="stat-speed-l2"></span></div></div>
+      <div class="stat"><div class="n" id="stat-size">–</div><div class="l"><span id="stat-size-l1"></span><br><span id="stat-size-l2"></span></div></div>
+    </section>
+    <p class="note" data-i18n="stats.note"></p>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footer.data">Dữ liệu: ViLexNorm (EACL 2024)</span> ·
+    <span data-i18n="footer.license">Model CC BY-NC-SA 4.0 · code MIT</span> ·
+    <span data-i18n="footer.privacy">Không lưu câu bạn nhập.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
