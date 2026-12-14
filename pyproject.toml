@@ -23,6 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ipykernel", "nbconvert"]
+demo = ["fastapi", "uvicorn", "httpx"]  # demo HF Space (vlnorm.demo_app); image Space không cài torch
 
 [tool.setuptools.packages.find]
 where = ["src"]
