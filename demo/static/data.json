@@ -1,0 +1,29 @@
+{
+ "stats": {
+  "gguf_dev_err": 0.7809,
+  "bartpho_dev_err": 0.6099,
+  "median_s": 2.77,
+  "gguf_gb": 3.42,
+  "model": "Gemma-4-E2B",
+  "quant": "Q4_K_M",
+  "threads": 2
+ },
+ "examples": [
+  {
+   "original": "Đáng iu zữ z chừi",
+   "normalized": "Đáng yêu dữ vậy trời"
+  },
+  {
+   "original": "a tí a tèo a nào e cũng wuý",
+   "normalized": "anh tí anh tèo anh nào em cũng quý"
+  },
+  {
+   "original": "hoc hoi di anh ban",
+   "normalized": "học hỏi đi anh bạn"
+  },
+  {
+   "original": "củm ow kác kậu đã ngke bủi tập phản biện kủa tớ:>",
+   "normalized": "cảm ơn các cậu đã nghe buổi tập phản biện của tớ:>"
+  }
+ ]
+}
