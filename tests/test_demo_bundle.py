@@ -59,3 +59,30 @@ def test_bundle_runs_without_torch(tmp_path):
                        env={**os.environ, "PYTHONPATH": str(out)})
     assert r.returncode == 0, r.stderr
     assert r.stdout.strip().splitlines()[-1] == str(want)  # image không torch dựng đúng prompt như lúc chấm dev
+
+
+def test_zerogpu_bundle(tmp_path):
+    import ast
+
+    from vlnorm.demo_bundle import bundle
+
+    out = bundle(tmp_path / "zg", target="zerogpu")
+    files = {p.name for p in (out / "vlnorm").glob("*.py")}
+    for f in (out / "vlnorm").glob("*.py"):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("vlnorm."):
+                assert node.module.split(".")[1] + ".py" in files, (f.name, node.module)
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    assert "sdk: gradio" in readme and "sdk_version: 6.33.0" in readme and 'python_version: "3.12"' in readme
+    req = (out / "requirements.txt").read_text(encoding="utf-8").split()
+    assert "transformers==5.25.1" in req and not any(r.startswith(("torch", "gradio", "spaces")) for r in req)
+    assert (out / "static" / "app.js").exists() and "space_app" in (out / "app.py").read_text(encoding="utf-8")
+    assert not (out / "Dockerfile").exists()
+
+
+def test_zerogpu_requirements_match_constraints():
+    from vlnorm import REPO_ROOT
+
+    pins = {l.split("==")[0]: l for l in (REPO_ROOT / "constraints-kaggle.txt").read_text().split() if "==" in l}
+    for req in (REPO_ROOT / "demo" / "zerogpu" / "requirements.txt").read_text().split():
+        assert req == pins[req.split("==")[0]], req  # Space chạy đúng phiên bản HF stack đã train/chấm điểm

@@ -7,6 +7,15 @@ Chuẩn hóa bình luận mạng xã hội tiếng Việt (teencode, viết tắ
 Dự án so sánh BARTpho / ViT5 với LLM nhỏ fine-tune bằng QLoRA trên bộ dữ liệu
 [ViLexNorm (EACL 2024)](https://aclanthology.org/2024.eacl-long.85).
 
+## Demo
+
+**[huggingface.co/spaces/qnghi13/VietNorm](https://huggingface.co/spaces/qnghi13/VietNorm)** — Gemma-4-E2B + LoRA
+(4-bit, dev ERR 0.786) chạy trên ZeroGPU miễn phí. Câu tự gõ chạy trên GPU thật (khách chưa đăng nhập HF chỉ có vài
+lượt mỗi ngày); câu mẫu và "câu ngẫu nhiên" là đầu ra đã chạy sẵn của chính model này trên tập dev. Model:
+[qnghi13/vilexnorm-gemma4-e2b-gguf](https://huggingface.co/qnghi13/vilexnorm-gemma4-e2b-gguf) (adapter LoRA + GGUF
+Q4_K_M cho CPU). Bản Docker chạy GGUF bằng llama.cpp trên CPU vẫn có trong repo (`--target docker`), nhưng Space
+Docker trên CPU miễn phí nay cần tài khoản HF PRO.
+
 ## Kết quả
 
 _(sẽ cập nhật)_

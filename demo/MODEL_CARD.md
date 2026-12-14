@@ -7,16 +7,26 @@ pipeline_tag: text-generation
 tags:
   - gguf
   - llama.cpp
+  - peft
+  - lora
   - lexical-normalization
   - vietnamese
   - social-media
 ---
 
-# ViLexNorm Gemma-4-E2B (GGUF Q4_K_M)
+# ViLexNorm Gemma-4-E2B (LoRA adapter + GGUF Q4_K_M)
 
 Vietnamese social-media lexical normalization: `z anh mua dthoai k` → `vậy anh mua điện thoại không`.
-Gemma-4-E2B-it fine-tuned with QLoRA (r=16, seed 42) on the ViLexNorm train split, LoRA merged into the bf16 base,
-converted and quantized to GGUF **Q4_K_M** with llama.cpp `b10999`.
+Gemma-4-E2B-it fine-tuned with QLoRA (r=16, seed 42) on the ViLexNorm train split.
+
+## Files
+
+- `adapter/` — the LoRA adapter (peft). Load `google/gemma-4-E2B-it` in 4-bit NF4 (double quant, fp16 compute) and
+  apply it: this is the configuration scored at dev ERR **0.786**, and the one the live demo runs (on ZeroGPU).
+- `gemma4-e2b-vilexnorm-Q4_K_M.gguf` — the LoRA merged into the bf16 base, converted and quantized to **Q4_K_M** with
+  llama.cpp `b10999`, for CPU inference (dev ERR 0.781).
+- `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja` — from the base model; prompts must be built with
+  this chat template and `enable_thinking=False`, exactly as in training.
 
 - Demo: https://huggingface.co/spaces/HF_USER/VietNorm
 - Code, evaluator, all experiments and the model-selection write-up: https://github.com/qnghi13/VietNorm
