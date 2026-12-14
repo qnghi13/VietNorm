@@ -105,3 +105,10 @@ def test_changed_tiles_flip_on_click():
     js = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "aria-pressed" in js and 't("result.flip_hint")' in js
     assert re.search(r'closest\("\.tile\.changed"\)', js)
+
+
+def test_changed_tile_marked_on_original_side():
+    # lật về chữ gốc thì ô đã sửa vẫn phải khác ô không sửa (không thì mất dấu chữ nào đã được chuẩn hóa)
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.tile\.changed \.face\.front \{([^}]*)\}", css)
+    assert rule and "dashed" in rule.group(1) and "wavy" in rule.group(1)

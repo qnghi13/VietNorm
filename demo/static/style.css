@@ -108,6 +108,11 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
 }
 .tile.flipped { transform: rotateX(180deg); }
 .tile.changed { cursor: pointer; } /* bấm để lật về chữ gốc và ngược lại */
+/* mặt chữ gốc của ô đã sửa: viền nét đứt + gạch chân lượn sóng kiểu lỗi chính tả, để lật lại vẫn biết ô nào được sửa */
+.tile.changed .face.front {
+  border: 1px dashed rgba(244, 114, 182, .75); background: rgba(244, 114, 182, .08); color: #f9a8d4;
+  text-decoration: underline wavy rgba(244, 114, 182, .85); text-decoration-skip-ink: none; text-underline-offset: 6px;
+}
 .tile.changed:hover .face { border-color: var(--pink); }
 .tile.changed:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 10px; }
 .face {
