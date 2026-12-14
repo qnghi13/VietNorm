@@ -22,3 +22,6 @@ results/*.zip
 
 # Sổ theo dõi tiến độ của Claude (superpowers)
 .superpowers/
+
+# thư mục Space do `python -m vlnorm.demo_bundle` gom ra (sinh lại được)
+build/

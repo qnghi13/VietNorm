@@ -173,6 +173,10 @@ def main() -> None:
         atexit.register(srv.__exit__, None, None, None)
         state["client"] = srv
         log.info("model sẵn sàng sau %.1f s", srv.load_s)
+        # Luồng này phải sống cùng app: llama-server nhận SIGTERM khi luồng đã tạo nó kết thúc (PR_SET_PDEATHSIG).
+        code = srv.proc.wait()
+        state["client"] = None  # server sập → health báo ready=false thay vì trả lỗi khó hiểu
+        log.error("llama-server dừng (code %s)", code)
 
     threading.Thread(target=start_server, daemon=True).start()  # API trả "loading" trong lúc nạp model
     static = os.environ.get("STATIC_DIR")

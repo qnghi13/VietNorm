@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -102,6 +103,18 @@ def server_cmd(binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: 
     ]
 
 
+def _die_with_parent() -> None:
+    """Chạy trong tiến trình con trước exec (Linux): nhận SIGTERM khi luồng cha kết thúc → không để llama-server mồ côi
+    giữ cổng và RAM khi app bị kill. Lưu ý: tính theo LUỒNG đã tạo tiến trình con, nên luồng đó phải sống đủ lâu."""
+    import ctypes
+    import signal
+
+    try:
+        ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)  # 1 = PR_SET_PDEATHSIG
+    except OSError:
+        pass
+
+
 class LlamaServer:
     """Chạy llama-server trong tiến trình con và gọi qua HTTP. Dùng: `with LlamaServer(...) as srv: srv.complete(...)`."""
 
@@ -119,7 +132,8 @@ class LlamaServer:
         self.log.parent.mkdir(parents=True, exist_ok=True)
         t0 = time.perf_counter()
         with open(self.log, "w") as f:
-            self.proc = subprocess.Popen(self.cmd, stdout=f, stderr=subprocess.STDOUT, env=self.env)
+            self.proc = subprocess.Popen(self.cmd, stdout=f, stderr=subprocess.STDOUT, env=self.env,
+                                         preexec_fn=_die_with_parent if sys.platform.startswith("linux") else None)
         while True:
             if self.proc.poll() is not None:
                 raise RuntimeError(f"llama-server thoát (code {self.proc.returncode}):\n{self._log_tail()}")
