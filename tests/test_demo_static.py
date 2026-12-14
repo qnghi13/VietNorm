@@ -31,3 +31,16 @@ def test_index_links_assets():
 
 def test_reduced_motion_supported():
     assert "prefers-reduced-motion" in (STATIC / "style.css").read_text(encoding="utf-8")
+
+
+def test_localstorage_guarded():
+    # iframe *.hf.space trong trình duyệt chặn bộ nhớ bên thứ ba: đọc localStorage ném SecurityError
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert js.count("localStorage") == js.count("safeStorage") == 0 or "function safeGet" in js
+    assert "localStorage.getItem" not in js.split("function safeGet")[0]
+
+
+def test_stats_labels_say_where_measured():
+    t = json.loads((STATIC / "i18n.json").read_text(encoding="utf-8"))
+    assert "Kaggle" in t["vi"]["stats.speed.l2"] and "Kaggle" in t["en"]["stats.speed.l2"]
+    assert "status.failed" in t["vi"] and "status.failed" in t["en"]

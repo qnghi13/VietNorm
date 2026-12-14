@@ -25,3 +25,20 @@ def test_infer_llm_reexports_prompt_helpers():
     import vlnorm.prompts as p
 
     assert i.build_conversation is p.build_conversation and i.max_new_tokens is p.max_new_tokens
+
+
+def test_pdeathsig_preexec_does_not_dlopen_in_child(monkeypatch):
+    # review: dlopen trong tiến trình con của tiến trình nhiều luồng có thể deadlock trước exec
+    import ctypes
+
+    import vlnorm.serving as s
+
+    import subprocess
+    import sys
+
+    preexec = s.pdeathsig_preexec()  # gọi ở tiến trình cha: tìm prctl một lần
+    if sys.platform.startswith("linux"):
+        assert preexec is not None
+    monkeypatch.setattr(ctypes, "CDLL", lambda *a, **k: (_ for _ in ()).throw(AssertionError("dlopen trong con")))
+    # preexec chạy trong tiến trình con: nếu nó gọi CDLL, Popen ném SubprocessError
+    subprocess.run(["true"], preexec_fn=preexec, check=True)

@@ -32,8 +32,9 @@ converted and quantized to GGUF **Q4_K_M** with llama.cpp `b10999`.
 ERR = share of errors fixed relative to leaving the text unchanged (0 = do nothing, 1 = perfect). The paper reports no
 evaluation script, so only numbers from this repo's evaluator are comparable with each other.
 
-On CPU (2 threads, as on the free Space) with prompt caching, ~5% of outputs differ from the GPU-scored ones in a
-near-tie token; the dev ERR of the exact CPU configuration was not measured. Median latency on a 2-core Kaggle CPU
+On CPU (2 threads, as on the free Space), 6 of 100 sampled dev sentences come out different from the GPU-scored
+outputs (with or without prompt caching), each in a near-tie token; the dev ERR of the exact CPU configuration was not
+measured. Median latency on a 2-core Kaggle CPU
 with prompt caching: 2.8 s per sentence (p90 5.8 s).
 
 ## Usage

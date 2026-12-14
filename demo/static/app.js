@@ -5,13 +5,23 @@
 const MAX_CHARS = 300;
 const FLIP_STAGGER_MS = 120;
 const HEALTH_POLL_MS = 5000;
+const HEALTH_MAX_POLLS = 60; // ~5 phút: quá thế thì báo lỗi thay vì "đang khởi động" mãi
 
 const $ = (id) => document.getElementById(id);
 let I18N = { vi: {}, en: {} };
 let DATA = { stats: null, examples: [] };
-let lang = localStorage.getItem("lang") === "en" ? "en" : "vi";
+// HF nhúng Space trong iframe *.hf.space: trình duyệt chặn bộ nhớ bên thứ ba thì chạm vào localStorage ném lỗi
+function safeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function safeSet(key, value) {
+  try { window.localStorage.setItem(key, value); } catch (_) { /* không lưu được: chỉ mất lựa chọn ngôn ngữ */ }
+}
+
+let lang = safeGet("lang") === "en" ? "en" : "vi";
 let last = null; // kết quả gần nhất, để vẽ lại dòng meta khi đổi ngôn ngữ
 let statusKey = null;
+let statusIsError = false;
 let busy = false;
 
 function t(key, vars = {}) {
@@ -28,12 +38,13 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   renderStats();
   if (last) renderMeta(last);
-  if (statusKey) setStatus(statusKey, statusKey === "status.error");
+  if (statusKey) setStatus(statusKey, statusIsError);
   if (busy) $("run").textContent = t("btn.running");
 }
 
 function setStatus(key, isError = false) {
   statusKey = key;
+  statusIsError = isError;
   const el = $("status");
   if (!key) { el.hidden = true; el.textContent = ""; return; }
   el.hidden = false;
@@ -129,14 +140,20 @@ function setBusy(on) {
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
+// true khi model sẵn sàng; false khi server báo hỏng ("failed") hoặc chờ quá ~5 phút
 async function waitUntilReady() {
-  for (;;) {
+  for (let i = 0; i < HEALTH_MAX_POLLS; i++) {
     try {
       const r = await fetch("/api/health", { cache: "no-store" });
-      if (r.ok && (await r.json()).ready) return;
+      if (r.ok) {
+        const h = await r.json();
+        if (h.ready) return true;
+        if (h.state === "failed") return false;
+      }
     } catch (_) { /* Space đang khởi động lại: thử tiếp */ }
     await sleep(HEALTH_POLL_MS);
   }
+  return false;
 }
 
 async function run() {
@@ -164,8 +181,10 @@ async function run() {
       const detail = (await resp.json().catch(() => ({}))).detail;
       if (resp.status === 503 && detail === "loading") {
         setStatus("status.loading");
-        await waitUntilReady();
-        continue; // model đã sẵn sàng: tự gửi lại câu
+        if (await waitUntilReady()) continue; // model đã sẵn sàng: tự gửi lại câu
+        setStatus("status.failed", true);
+        $("tiles").replaceChildren();
+        return;
       }
       if (resp.status === 422) setStatus(detail === "too_long" ? "status.too_long" : "status.empty", true);
       else setStatus("status.error", true);
@@ -192,7 +211,7 @@ async function init() {
 
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
     lang = b.dataset.lang;
-    localStorage.setItem("lang", lang);
+    safeSet("lang", lang);
     applyLang();
   }));
   $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
@@ -207,10 +226,12 @@ async function init() {
 
   // Space vừa thức dậy: báo sớm, trước khi người dùng bấm
   fetch("/api/health", { cache: "no-store" }).then((r) => r.json()).then((h) => {
-    if (!h.ready && !busy) {
-      setStatus("status.warming");
-      waitUntilReady().then(() => { if (statusKey === "status.warming") setStatus(null); });
-    }
+    if (h.ready || busy) return;
+    if (h.state === "failed") { setStatus("status.failed", true); return; }
+    setStatus("status.warming");
+    waitUntilReady().then((ok) => {
+      if (statusKey === "status.warming") setStatus(ok ? null : "status.failed", !ok);
+    });
   }).catch(() => {});
 }
 

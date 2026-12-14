@@ -103,16 +103,23 @@ def server_cmd(binary: Path, gguf: Path, threads: int, n_gpu_layers: int, port: 
     ]
 
 
-def _die_with_parent() -> None:
-    """Chạy trong tiến trình con trước exec (Linux): nhận SIGTERM khi luồng cha kết thúc → không để llama-server mồ côi
-    giữ cổng và RAM khi app bị kill. Lưu ý: tính theo LUỒNG đã tạo tiến trình con, nên luồng đó phải sống đủ lâu."""
+def pdeathsig_preexec():
+    """preexec_fn cho Popen (Linux): tiến trình con nhận SIGTERM khi luồng cha kết thúc → không để llama-server mồ côi
+    giữ cổng và RAM khi app bị kill. Lưu ý: tính theo LUỒNG đã tạo tiến trình con, nên luồng đó phải sống đủ lâu.
+
+    `prctl` được tìm (dlopen) ngay ở tiến trình cha; trong con chỉ còn một lời gọi C: dlopen giữa fork và exec của
+    tiến trình nhiều luồng có thể deadlock. Trả None ngoài Linux hoặc khi không có libc."""
+    if not sys.platform.startswith("linux"):
+        return None
     import ctypes
+    import functools
     import signal
 
     try:
-        ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)  # 1 = PR_SET_PDEATHSIG
-    except OSError:
-        pass
+        prctl = ctypes.CDLL("libc.so.6", use_errno=True).prctl
+    except (OSError, AttributeError):
+        return None
+    return functools.partial(prctl, 1, signal.SIGTERM)  # 1 = PR_SET_PDEATHSIG
 
 
 class LlamaServer:
@@ -133,7 +140,7 @@ class LlamaServer:
         t0 = time.perf_counter()
         with open(self.log, "w") as f:
             self.proc = subprocess.Popen(self.cmd, stdout=f, stderr=subprocess.STDOUT, env=self.env,
-                                         preexec_fn=_die_with_parent if sys.platform.startswith("linux") else None)
+                                         preexec_fn=pdeathsig_preexec())
         while True:
             if self.proc.poll() is not None:
                 raise RuntimeError(f"llama-server thoát (code {self.proc.returncode}):\n{self._log_tail()}")

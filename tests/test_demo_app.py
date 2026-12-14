@@ -92,11 +92,11 @@ def test_loading_returns_503_and_health_false(gemma_tok):
     c = TestClient(create_app(lambda: None, gemma_tok))
     r = c.post("/api/normalize", json={"text": TEXT})
     assert r.status_code == 503 and r.json()["detail"] == "loading"
-    assert c.get("/api/health").json() == {"ready": False}
+    assert c.get("/api/health").json() == {"ready": False, "state": "loading"}
 
 
 def test_health_true_when_client_ready(gemma_tok):
-    assert client_for(gemma_tok, FakeClient()).get("/api/health").json() == {"ready": True}
+    assert client_for(gemma_tok, FakeClient()).get("/api/health").json() == {"ready": True, "state": "ready"}
 
 
 def test_llama_failure_returns_503_without_traceback(gemma_tok):
@@ -132,3 +132,66 @@ def test_display_tokens_split_multi_token_replacements():
     assert display_tokens("x in chào", "xin chào") == ["xin", "", "chào"]  # n-1: giữ quy ước, âm tiết đầu nhận cả
     assert display_tokens("ko bik j", "không biết gì") == ["không", "biết", "gì"]
     assert display_tokens("e đag ăn", "em đang ăn cơm") == ["em", "đang", "ăn cơm"]  # chèn: nối vào âm tiết trước
+
+
+def test_display_tokens_fast_on_long_dense_input():
+    # review: DP O(n·m²) làm treo request ~22 s với 80→120 âm tiết; giới hạn nhóm đích ≤ 4 âm tiết
+    import time
+
+    from vlnorm.demo_app import display_tokens
+
+    src, tgt = " ".join(["dt k"] * 40), " ".join(["điện thoại không"] * 40)
+    t = time.perf_counter()
+    out = display_tokens(src, tgt)
+    assert time.perf_counter() - t < 0.5
+    assert out[:2] == ["điện thoại", "không"] and " ".join(x for x in out if x) == tgt
+
+
+def test_health_reports_failed_state(gemma_tok):
+    c = TestClient(create_app(lambda: None, gemma_tok, get_state=lambda: "failed"))
+    assert c.get("/api/health").json() == {"ready": False, "state": "failed"}
+    r = c.post("/api/normalize", json={"text": TEXT})
+    assert r.status_code == 503 and r.json()["detail"] == "model_error"  # trang hiện lỗi, không "đang khởi động" mãi
+
+
+class FakeProc:
+    def __init__(self, code=1):
+        self.code = code
+
+    def wait(self):
+        return self.code
+
+
+class FakeServer:
+    """Thay LlamaServer trong supervise: lần __enter__ lỗi hoặc thành công rồi tiến trình chết ngay."""
+
+    def __init__(self, fail):
+        self.fail, self.proc, self.load_s = fail, FakeProc(), 0.0
+
+    def __enter__(self):
+        if self.fail:
+            raise RuntimeError("không khởi động được")
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+    def _log_tail(self, n=40):
+        return "log"
+
+
+def test_supervise_restarts_and_reports_failure():
+    from vlnorm.demo_app import supervise
+
+    plan = iter([True, True, True, False, True])  # 3 lần lỗi → failed; lần 4 chạy rồi chết; lần 5 lỗi
+    seen, sleeps = [], []
+    state = {"client": None, "state": "loading"}
+
+    def make():
+        srv = FakeServer(next(plan))
+        seen.append(dict(state))
+        return srv
+
+    supervise(make, state, sleep=sleeps.append, fail_after=3, rounds=5)
+    assert [s["state"] for s in seen] == ["loading", "loading", "loading", "failed", "loading"]
+    assert state["client"] is None and len(sleeps) == 4 and all(s <= 60 for s in sleeps)

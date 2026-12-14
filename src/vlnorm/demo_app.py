@@ -15,6 +15,7 @@ import difflib
 import logging
 import os
 import threading
+import time
 import unicodedata
 from pathlib import Path
 from typing import Callable
@@ -23,6 +24,7 @@ from vlnorm.align import tokenize
 from vlnorm.prompts import postprocess
 from vlnorm.serving import LlamaServer, n_predict, prompt_ids
 
+MAX_GROUP = 4  # một âm tiết viết tắt nhận tối đa 4 âm tiết đích khi hiển thị (giữ DP gần tuyến tính theo m)
 MAX_CHARS = 300  # câu dev dài nhất 365 ký tự, 99% dưới 213; dài hơn thì chờ quá lâu trên CPU 2 nhân
 FORMAT = "sentence"
 log = logging.getLogger("vlnorm.demo")
@@ -49,7 +51,10 @@ def _skeleton(s: str) -> str:
 
 
 def _split_block(src: list[str], tgt: list[str]) -> list[str]:
-    """Chia đoạn đích (m âm tiết) cho n âm tiết gốc thành n nhóm liền nhau (có thể rỗng), tối đa tổng độ giống."""
+    """Chia đoạn đích (m âm tiết) cho n âm tiết gốc thành n nhóm liền nhau (có thể rỗng), tối đa tổng độ giống.
+
+    Nhóm của mọi âm tiết trừ âm tiết cuối có tối đa MAX_GROUP âm tiết: không giới hạn thì DP là O(n·m²) phép so chuỗi
+    và một câu dài viết tắt dày đặc treo request hàng chục giây."""
     n, m = len(src), len(tgt)
     sim = lambda a, b: difflib.SequenceMatcher(a=_skeleton(a), b=_skeleton(b), autojunk=False).ratio()  # noqa: E731
     best = {(0, 0): (0.0, [])}  # (i âm tiết gốc đã chia, j âm tiết đích đã dùng) → (điểm, các nhóm)
@@ -58,7 +63,7 @@ def _split_block(src: list[str], tgt: list[str]) -> list[str]:
             if (i, j) not in best:
                 continue
             score, groups = best[(i, j)]
-            for k in range(j, m + 1) if i < n - 1 else [m]:  # âm tiết gốc cuối nhận phần còn lại
+            for k in range(j, min(j + MAX_GROUP, m) + 1) if i < n - 1 else [m]:  # âm tiết gốc cuối nhận phần còn lại
                 g = " ".join(tgt[j:k])
                 cand = (score + (sim(src[i], g) if g else 0.0), [*groups, g])
                 if (i + 1, k) not in best or cand[0] > best[(i + 1, k)][0]:
@@ -110,8 +115,13 @@ def normalize_one(client, tokenizer, text: str) -> dict:
     }
 
 
-def create_app(get_client: Callable[[], object | None], tokenizer, static_dir: Path | None = None):
-    """App FastAPI. get_client() trả None khi model còn đang nạp (Space vừa thức dậy)."""
+def create_app(get_client: Callable[[], object | None], tokenizer, static_dir: Path | None = None,
+               get_state: Callable[[], str] | None = None):
+    """App FastAPI. get_client() trả None khi model chưa dùng được; get_state() nói vì sao: "loading" (Space vừa thức
+    dậy hoặc đang khởi động lại server) hay "failed" (server hỏng nhiều lần liên tiếp). Không có get_state thì suy từ
+    get_client."""
+    if get_state is None:
+        get_state = lambda: "ready" if get_client() is not None else "loading"  # noqa: E731
     from fastapi import FastAPI, HTTPException
     from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
@@ -125,7 +135,8 @@ def create_app(get_client: Callable[[], object | None], tokenizer, static_dir: P
 
     @app.get("/api/health")
     def health() -> dict:
-        return {"ready": get_client() is not None}
+        state = get_state()
+        return {"ready": state == "ready" and get_client() is not None, "state": state}
 
     @app.post("/api/normalize")
     def normalize(req: NormalizeRequest) -> dict:
@@ -135,7 +146,7 @@ def create_app(get_client: Callable[[], object | None], tokenizer, static_dir: P
             raise HTTPException(422, str(e)) from None
         client = get_client()
         if client is None:
-            raise HTTPException(503, "loading")
+            raise HTTPException(503, "model_error" if get_state() == "failed" else "loading")
         try:
             return normalize_one(client, tokenizer, req.text)
         except (OSError, RuntimeError, ValueError):  # URLError/HTTPError là OSError
@@ -153,34 +164,56 @@ def create_app(get_client: Callable[[], object | None], tokenizer, static_dir: P
     return app
 
 
+def supervise(make_server: Callable[[], LlamaServer], state: dict, sleep=time.sleep, fail_after: int = 3,
+              rounds: int | None = None) -> None:
+    """Giữ llama-server chạy: khởi động, chờ tới khi nó dừng, rồi khởi động lại với thời gian chờ tăng dần (tối đa 60 s).
+
+    state["client"] là server đang chạy hoặc None; state["state"] là "loading" / "ready" / "failed" ("failed" sau
+    `fail_after` lần liên tiếp không khởi động được hoặc chết, để trang báo lỗi thay vì "đang khởi động" mãi; vẫn thử
+    lại). Phải chạy trong một luồng sống cùng app: llama-server nhận SIGTERM khi luồng đã tạo nó kết thúc
+    (PR_SET_PDEATHSIG). `rounds` chỉ để test."""
+    failures, n = 0, 0
+    while rounds is None or n < rounds:
+        n += 1
+        srv = make_server()
+        try:
+            srv.__enter__()
+        except Exception:  # noqa: BLE001 — lý do (log của llama-server) nằm trong thông điệp lỗi
+            log.exception("không khởi động được llama-server")
+            srv.__exit__(None, None, None)  # hết giờ chờ nạp thì tiến trình có thể còn sống
+        else:
+            failures = 0
+            state["client"], state["state"] = srv, "ready"
+            log.info("model sẵn sàng sau %.1f s", srv.load_s)
+            code = srv.proc.wait()
+            state["client"] = None
+            log.error("llama-server dừng (code %s):\n%s", code, srv._log_tail())
+            srv.__exit__(None, None, None)
+        failures += 1
+        state["state"] = "failed" if failures >= fail_after else "loading"
+        if rounds is None or n < rounds:
+            sleep(min(60, 5 * 2 ** (failures - 1)))
+
+
 def main() -> None:
     import uvicorn
     from transformers import AutoTokenizer
 
     logging.basicConfig(level=logging.INFO)
     tokenizer = AutoTokenizer.from_pretrained(os.environ["TOKENIZER_DIR"])
-    state: dict = {"client": None}
+    state: dict = {"client": None, "state": "loading"}
 
-    def start_server() -> None:
+    def make_server() -> LlamaServer:
         srv = LlamaServer(Path(os.environ["LLAMA_SERVER"]), Path(os.environ["MODEL_PATH"]),
                           threads=int(os.environ.get("THREADS", "2")), n_gpu_layers=0,
                           port=int(os.environ.get("LLAMA_PORT", "8081")), swa_full=True)
-        try:
-            srv.__enter__()
-        except Exception:  # noqa: BLE001 — health tiếp tục báo ready=false; lý do nằm trong log
-            log.exception("không khởi động được llama-server")
-            return
         atexit.register(srv.__exit__, None, None, None)
-        state["client"] = srv
-        log.info("model sẵn sàng sau %.1f s", srv.load_s)
-        # Luồng này phải sống cùng app: llama-server nhận SIGTERM khi luồng đã tạo nó kết thúc (PR_SET_PDEATHSIG).
-        code = srv.proc.wait()
-        state["client"] = None  # server sập → health báo ready=false thay vì trả lỗi khó hiểu
-        log.error("llama-server dừng (code %s)", code)
+        return srv
 
-    threading.Thread(target=start_server, daemon=True).start()  # API trả "loading" trong lúc nạp model
     static = os.environ.get("STATIC_DIR")
-    app = create_app(lambda: state["client"], tokenizer, Path(static) if static else None)
+    app = create_app(lambda: state["client"], tokenizer, Path(static) if static else None,
+                     get_state=lambda: state["state"])
+    threading.Thread(target=supervise, args=(make_server, state), daemon=True).start()  # API trả "loading" lúc nạp
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "7860")), access_log=False)
 
 

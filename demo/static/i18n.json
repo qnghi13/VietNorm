@@ -22,17 +22,18 @@
   "status.error": "Model không phản hồi. Bạn thử lại sau ít phút nhé.",
   "status.empty": "Hãy nhập một câu.",
   "status.too_long": "Câu dài quá 300 ký tự.",
-  "stats.err.l1": "ERR trên tập dev (bản chạy ở đây)",
+  "stats.err.l1": "ERR trên tập dev (file GGUF này, chấm trên GPU)",
   "stats.err.l2": "BARTpho: {bartpho}",
   "stats.speed.l1": "trung vị mỗi câu",
-  "stats.speed.l2": "CPU miễn phí, {threads} nhân",
+  "stats.speed.l2": "đo trên CPU Kaggle, {threads} luồng",
   "stats.size.l1": "{model}, lượng tử 4-bit",
   "stats.size.l2": "LoRA → GGUF {quant}",
   "stats.note": "ERR = tỉ lệ lỗi được sửa so với để nguyên câu gốc: 0 là không làm gì, 1 là hoàn hảo.",
   "footer.data": "Dữ liệu: ViLexNorm (EACL 2024)",
   "footer.license": "Model CC BY-NC-SA 4.0 · code MIT",
   "footer.privacy": "Không lưu câu bạn nhập.",
-  "status.warming": "Model đang khởi động (Space vừa thức dậy), khoảng 1 phút…"
+  "status.warming": "Model đang khởi động (Space vừa thức dậy), khoảng 1 phút…",
+  "status.failed": "Model không khởi động được. Bạn thử tải lại trang sau ít phút nhé."
  },
  "en": {
   "doc.title": "ViLexNorm — Vietnamese social-media text normalization",
@@ -57,16 +58,17 @@
   "status.error": "The model did not respond. Please try again in a minute.",
   "status.empty": "Please type a sentence.",
   "status.too_long": "The sentence is longer than 300 characters.",
-  "stats.err.l1": "error reduction rate on dev (this build)",
+  "stats.err.l1": "error reduction rate on dev (this GGUF file, scored on GPU)",
   "stats.err.l2": "BARTpho: {bartpho}",
   "stats.speed.l1": "median per sentence",
-  "stats.speed.l2": "free CPU, {threads} cores",
+  "stats.speed.l2": "measured on a Kaggle CPU, {threads} threads",
   "stats.size.l1": "{model}, 4-bit quantized",
   "stats.size.l2": "LoRA → GGUF {quant}",
   "stats.note": "ERR = share of errors fixed relative to leaving the text as is: 0 means doing nothing, 1 is perfect.",
   "footer.data": "Data: ViLexNorm (EACL 2024)",
   "footer.license": "Model CC BY-NC-SA 4.0 · code MIT",
   "footer.privacy": "Your input is not stored.",
-  "status.warming": "The model is starting (the Space was asleep), about a minute…"
+  "status.warming": "The model is starting (the Space was asleep), about a minute…",
+  "status.failed": "The model could not start. Please reload the page in a few minutes."
  }
 }
