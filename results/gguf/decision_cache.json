@@ -1,0 +1,53 @@
+{
+  "eligible": [
+    {
+      "model": "gemma4-e2b_r16_s42",
+      "quant": "Q4_K_M",
+      "err": 0.7808988764044945,
+      "hf_err": 0.7860486891385766,
+      "median_s": 2.7657266779999645,
+      "p90_s": 5.806384856000022,
+      "gguf_mb": 3257.9,
+      "diff_vs_hf": -0.005149812734082104,
+      "ci": [
+        -0.019783325482807035,
+        0.009456264775413503
+      ]
+    }
+  ],
+  "per_model": {
+    "gemma4-e2b_r16_s42": {
+      "model": "gemma4-e2b_r16_s42",
+      "quant": "Q4_K_M",
+      "err": 0.7808988764044945,
+      "hf_err": 0.7860486891385766,
+      "median_s": 2.7657266779999645,
+      "p90_s": 5.806384856000022,
+      "gguf_mb": 3257.9,
+      "diff_vs_hf": -0.005149812734082104,
+      "ci": [
+        -0.019783325482807035,
+        0.009456264775413503
+      ]
+    }
+  },
+  "choice": {
+    "model": "gemma4-e2b_r16_s42",
+    "quant": "Q4_K_M",
+    "err": 0.7808988764044945,
+    "hf_err": 0.7860486891385766,
+    "median_s": 2.7657266779999645,
+    "p90_s": 5.806384856000022,
+    "gguf_mb": 3257.9,
+    "diff_vs_hf": -0.005149812734082104,
+    "ci": [
+      -0.019783325482807035,
+      0.009456264775413503
+    ]
+  },
+  "rule": "đủ điều kiện: err ≥ hf_err − 0.01 và median_s ≤ 3.0; mỗi model lấy quant nhỏ nhất đủ điều kiện (Q4_K_M < Q8_0); giữa các model lấy ERR cao nhất, chênh < 0.01 thì lấy cái nhanh hơn; trung vị đo có cache prompt; ≥95% câu sinh ra giống khi không cache",
+  "output_agreement": 0.95,
+  "min_agreement": 0.95,
+  "median_s_nocache": 5.5804512829998885,
+  "llama_cpp": "b10999"
+}
