@@ -40,3 +40,12 @@ Chạy bằng llama.cpp (GGUF), không dùng transformers + bitsandbytes (bnb 4-
 
 ## Để người xây quyết
 Tag llama.cpp cụ thể; cách gửi prompt thô (ví dụ `Llama.create_completion` với token id đã tokenize bằng llama.cpp vocab, kiểm tra trùng token id với tokenizer HF); dtype khi gộp.
+
+## Bổ sung sau lần 1 (2026-12-14)
+
+Lần 1 không chọn được model (`results/gguf/run1_summary.md`): Qwen-1.5B edits sụt ERR quá ngưỡng; Gemma-4-E2B Q4_K_M
+đạt độ chính xác nhưng trung vị 4.00 s, phần lớn là đọc prompt, mà 64/83 token prompt là phần cố định. Thêm một lần đo
+(**quyết định sau khi thấy kết quả**, ghi rõ khi viết bài): `vlnorm.gguf bench --cache_prompt` dùng lại KV của tiền tố
+chung giữa các câu, như một Space thật. Luật lần 2, đặt trước khi chạy `notebooks/kaggle_gguf_cache.ipynb`: chọn Gemma-4-E2B
+Q4_K_M nếu dev ERR ≥ hàng HF − 0.010, trung vị có cache ≤ 3.0 s, và ≥ 95/100 câu benchmark sinh ra giống khi không cache.
+Không cache được đo lại cùng phiên làm đối chứng.

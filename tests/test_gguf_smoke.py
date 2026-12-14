@@ -110,3 +110,23 @@ def test_bench_cli(artifacts, tmp_path):
     r = json.loads((tmp_path / "bench.json").read_text())
     assert r["median_s"] > 0 and r["peak_rss_mb"] > 0 and r["load_s"] > 0
     assert len(r["per_sentence"]) == 5 and r["threads"] == 2
+
+
+def test_bench_cache_prompt_reuses_prefix(artifacts, tmp_path):
+    from vlnorm.gguf import main, output_agreement
+
+    ids = json.loads(Path("results/edits_benchmark/latency_t4.json").read_text())["ids"][:5]
+    (tmp_path / "ids.json").write_text(json.dumps({"ids": ids}))
+    runs = {}
+    for port, flag in ((8096, []), (8097, ["--cache_prompt"])):
+        out = tmp_path / f"bench_{port}.json"
+        main(["bench", "--gguf", str(artifacts / "q8.gguf"), "--base", BASE, "--format", "sentence",
+              "--server_bin", str(SERVER), "--threads", "2", "--ids_from", str(tmp_path / "ids.json"),
+              "--warmup", "1", "--port", str(port), "--out", str(out), "--llama_tag", "local", *flag])
+        runs[bool(flag)] = json.loads(out.read_text())
+    nc, c = runs[False], runs[True]
+    assert nc["cache_prompt"] is False and c["cache_prompt"] is True
+    # không cache: server đọc lại cả prompt; có cache: chỉ phần sau tiền tố chung (câu của người dùng)
+    assert all(p["prompt_n"] == p["prompt_len"] for p in nc["per_sentence"])
+    assert all(p["prompt_n"] < p["prompt_len"] for p in c["per_sentence"])
+    assert output_agreement(nc["per_sentence"], c["per_sentence"]) == 1.0  # cache không đổi câu sinh ra

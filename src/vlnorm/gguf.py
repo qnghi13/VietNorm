@@ -78,10 +78,15 @@ def n_predict(tokenizer, original: str, output_format: str) -> int:
     return max_new_tokens(len(tokenizer(original, add_special_tokens=False).input_ids), output_format)
 
 
-def completion_payload(ids: list[int], n_predict: int) -> dict:
-    """Body của POST /completion."""
+def completion_payload(ids: list[int], n_predict: int, cache_prompt: bool = False) -> dict:
+    """Body của POST /completion.
+
+    cache_prompt=True: server dùng lại KV của tiền tố chung với prompt trước (system prompt + khung chat,
+    giống nhau ở mọi câu) và chỉ đọc phần còn lại — cách một demo thật chạy. Mặc định tắt: đo đủ thời gian đọc prompt.
+    """
     # return_tokens: server không in token đặc biệt (thẻ chat) vào content, nên kiểm tra sinh tràn phải dựa vào id
-    return {"prompt": ids, "n_predict": n_predict, **GREEDY_PAYLOAD, "return_tokens": True}
+    return {"prompt": ids, "n_predict": n_predict, **GREEDY_PAYLOAD, "cache_prompt": cache_prompt,
+            "return_tokens": True}
 
 
 def parse_completion(resp: dict, wall_s: float) -> Completion:
@@ -107,6 +112,15 @@ def special_leak(comp: Completion, specials: set[int]) -> bool:
     """Có token đặc biệt nằm trước token cuối → model không dừng ở cuối lượt mà sinh tiếp (vd sang lượt user).
     Token cuối được bỏ qua vì đó là token dừng bình thường."""
     return any(t in specials for t in comp.tokens[:-1])
+
+
+def output_agreement(per_a: list[dict], per_b: list[dict]) -> float:
+    """Tỉ lệ câu (khớp theo id) mà hai lần đo sinh ra cùng một text, vd. có cache vs không cache."""
+    a = {p["id"]: p["text"] for p in per_a}
+    b = {p["id"]: p["text"] for p in per_b}
+    if a.keys() != b.keys():
+        raise ValueError("hai lần đo không cùng tập câu")
+    return sum(a[i] == b[i] for i in a) / len(a)
 
 
 def latency_summary(comps: list[Completion]) -> dict:
@@ -210,9 +224,9 @@ class LlamaServer:
         with urllib.request.urlopen(req, timeout=600) as r:
             return json.loads(r.read())
 
-    def complete(self, ids: list[int], n_predict: int) -> Completion:
+    def complete(self, ids: list[int], n_predict: int, cache_prompt: bool = False) -> Completion:
         t = time.perf_counter()
-        resp = self._post("/completion", completion_payload(ids, n_predict))
+        resp = self._post("/completion", completion_payload(ids, n_predict, cache_prompt))
         return parse_completion(resp, time.perf_counter() - t)
 
     def tokenize(self, text: str) -> list[int]:
@@ -312,15 +326,20 @@ def _bench(args) -> None:
     ids = json.loads(Path(args.ids_from).read_text())["ids"]
     # CPU thật: binary build không CUDA + ẩn GPU (bản CUDA với -ngl 0 vẫn có thể đẩy prompt lớn lên GPU).
     with LlamaServer(args.server_bin, args.gguf, args.threads, 0, args.port, env={"CUDA_VISIBLE_DEVICES": ""}) as srv:
+        prompts = {i: prompt_ids(tok, dev[i].original, args.output_format) for i in ids}
+
         def run(i: int) -> Completion:
-            o = dev[i].original
-            return srv.complete(prompt_ids(tok, o, args.output_format), n_predict(tok, o, args.output_format))
+            return srv.complete(prompts[i], n_predict(tok, dev[i].original, args.output_format), args.cache_prompt)
 
         for i in ids[: args.warmup]:
-            run(i)  # khởi động: không tính
+            run(i)  # khởi động: không tính (với cache: cũng nạp sẵn tiền tố chung, như một Space đã chạy)
         comps = [run(i) for i in ids]
         rss = srv.peak_rss_mb()
-    per = [{"id": i, **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type", "tokens")}} for i, c in zip(ids, comps)]
+    # prompt_n = số token server thật sự đọc; prompt_len = độ dài cả prompt (bằng nhau khi không cache)
+    # text: để so câu sinh ra giữa hai lần đo (output_agreement)
+    per = [{"id": i, "prompt_len": len(prompts[i]), "text": c.text,
+            **{k: v for k, v in asdict(c).items() if k not in ("text", "stop_type", "tokens")}}
+           for i, c in zip(ids, comps)]
     save_json(Path(args.out), {
         "gguf": str(args.gguf),
         "gguf_mb": round(args.gguf.stat().st_size / 2**20, 1),
@@ -329,13 +348,15 @@ def _bench(args) -> None:
         "cpu": _cpu_name(),
         "llama_cpp": args.llama_tag,
         "warmup": args.warmup,
+        "cache_prompt": args.cache_prompt,
+        "median_prompt_len": statistics.median(p["prompt_len"] for p in per),
         "load_s": round(srv.load_s, 2),
         "peak_rss_mb": round(rss, 1),
         **latency_summary(comps),
         "per_sentence": per,
     })
     s = latency_summary(comps)
-    print(f"{args.gguf.name}: median {s['median_s']:.2f}s p90 {s['p90_s']:.2f}s TTFT {s['median_ttft_s']:.2f}s"
+    print(f"{args.gguf.name} (cache_prompt={args.cache_prompt}): median {s['median_s']:.2f}s p90 {s['p90_s']:.2f}s TTFT {s['median_ttft_s']:.2f}s"
           f" decode {s['decode_tok_s']:.1f} tok/s RSS {rss:.0f} MB")
 
 
@@ -373,6 +394,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             p.add_argument("--threads", type=int, default=2)
             p.add_argument("--ids_from", type=Path, default=Path("results/edits_benchmark/latency_t4.json"))
             p.add_argument("--warmup", type=int, default=3)
+            p.add_argument("--cache_prompt", action="store_true",
+                           help="dùng lại KV của tiền tố prompt chung giữa các câu (như demo thật)")
             p.add_argument("--out", type=Path, required=True, help="file JSON kết quả")
     return ap.parse_args(argv)
 

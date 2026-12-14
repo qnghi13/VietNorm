@@ -8,6 +8,7 @@ from vlnorm.gguf import (
     decide,
     latency_summary,
     n_predict,
+    output_agreement,
     parse_args,
     parse_completion,
     special_ids,
@@ -142,3 +143,23 @@ def test_score_config_uses_output_format_key():
     args = parse_args(["score", "--gguf", "m.gguf", "--base", "b", "--format", "edits", "--server_bin", "s",
                        "--out", "o"])
     assert args.output_format == "edits"
+
+
+def test_payload_cache_prompt_is_opt_in():
+    # demo thật dùng lại KV của phần prompt cố định (system + khung chat); đo riêng, không phải mặc định
+    assert completion_payload([1, 2], 8, cache_prompt=True)["cache_prompt"] is True
+    assert completion_payload([1, 2], 8)["cache_prompt"] is False
+
+
+def test_bench_cache_prompt_flag():
+    base = ["bench", "--gguf", "m.gguf", "--base", "b", "--format", "sentence", "--server_bin", "s", "--out", "o.json"]
+    assert parse_args(base).cache_prompt is False
+    assert parse_args([*base, "--cache_prompt"]).cache_prompt is True
+
+
+def test_output_agreement_matches_by_id():
+    a = [{"id": 1, "text": "x"}, {"id": 2, "text": "y"}, {"id": 3, "text": "z"}, {"id": 4, "text": "w"}]
+    b = [{"id": 4, "text": "w"}, {"id": 3, "text": "Z"}, {"id": 2, "text": "y"}, {"id": 1, "text": "x"}]
+    assert output_agreement(a, b) == 0.75
+    with pytest.raises(ValueError):
+        output_agreement(a, b[:3])  # hai lần đo phải cùng tập câu
