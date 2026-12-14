@@ -195,3 +195,11 @@ def test_supervise_restarts_and_reports_failure():
     supervise(make, state, sleep=sleeps.append, fail_after=3, rounds=5)
     assert [s["state"] for s in seen] == ["loading", "loading", "loading", "failed", "loading"]
     assert state["client"] is None and len(sleeps) == 4 and all(s <= 60 for s in sleeps)
+
+
+def test_build_result_shape():
+    from vlnorm.demo_app import build_result
+
+    r = build_result("x in", "xin", 1.234)
+    assert r["tokens"] == [{"src": "x", "out": "xin", "changed": True}, {"src": "in", "out": "", "changed": True}]
+    assert r["n_changed"] == 2 and r["seconds"] == 1.23 and build_result("a", "a", None)["seconds"] is None
