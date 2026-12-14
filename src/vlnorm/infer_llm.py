@@ -20,7 +20,13 @@ from vlnorm.data import Pair, load_split
 from vlnorm.evaluate import evaluate_file
 from vlnorm.hf_utils import GREEDY_KWARGS, load_causal_lm, load_tokenizer
 from vlnorm.io_utils import save_json, write_preds
-from vlnorm.prompts import CHAT_TEMPLATE_KWARGS, build_messages, build_sft_example, postprocess
+from vlnorm.prompts import (  # noqa: F401  (build_conversation, max_new_tokens: import cũ vẫn chạy)
+    CHAT_TEMPLATE_KWARGS,
+    build_conversation,
+    build_sft_example,
+    max_new_tokens,
+    postprocess,
+)
 
 
 def few_shot_messages(train: list[Pair], k: int, seed: int, output_format: str) -> list[dict]:
@@ -34,11 +40,6 @@ def few_shot_messages(train: list[Pair], k: int, seed: int, output_format: str) 
     return turns
 
 
-def build_conversation(original: str, shots: list[dict], output_format: str) -> list[dict]:
-    system, user = build_messages(original, output_format=output_format)
-    return [system, *shots, user]
-
-
 def stop_token_ids(model, tokenizer) -> list[int]:
     """Token dừng sinh = token dừng trong generation_config của model ∪ token kết thúc của tokenizer.
     Qwen3.5 không có generation_config.json, config đặt eos = <|endoftext|>, trong khi lượt trả lời trong
@@ -47,14 +48,6 @@ def stop_token_ids(model, tokenizer) -> list[int]:
     ids = model.generation_config.eos_token_id
     ids = [] if ids is None else ([ids] if isinstance(ids, int) else list(ids))
     return sorted({*ids, tokenizer.eos_token_id})
-
-
-def max_new_tokens(longest: int, output_format: str) -> int:
-    """Số token tối đa được sinh, theo số subword của câu gốc dài nhất trong batch.
-    sentence: output thường dài ≈ input → cho dư gấp đôi (ngân sách của mọi run cũ, giữ nguyên).
-    edits: câu gần như token nào cũng sửa thì "k → không | bt → biết" dài hơn cả câu chuẩn → gấp ba
-    (gấp đôi cắt cụt 2 câu train và 1 câu dev). Sinh dừng ở token kết thúc, nên ngân sách lớn không làm chậm."""
-    return (3 if output_format == "edits" else 2) * longest + 16
 
 
 def generate_batch(

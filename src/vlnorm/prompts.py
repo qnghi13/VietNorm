@@ -39,6 +39,19 @@ def build_messages(original: str, glossary: str | None = None, output_format: st
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+def build_conversation(original: str, shots: list[dict], output_format: str) -> list[dict]:
+    system, user = build_messages(original, output_format=output_format)
+    return [system, *shots, user]
+
+
+def max_new_tokens(longest: int, output_format: str) -> int:
+    """Số token tối đa được sinh, theo số subword của câu gốc dài nhất trong batch.
+    sentence: output thường dài ≈ input → cho dư gấp đôi (ngân sách của mọi run cũ, giữ nguyên).
+    edits: câu gần như token nào cũng sửa thì "k → không | bt → biết" dài hơn cả câu chuẩn → gấp ba
+    (gấp đôi cắt cụt 2 câu train và 1 câu dev). Sinh dừng ở token kết thúc, nên ngân sách lớn không làm chậm."""
+    return (3 if output_format == "edits" else 2) * longest + 16
+
+
 def format_edits(original: str, normalized: str) -> str:
     """"z anh mua dthoai" + "vậy anh mua điện thoại" → "z → vậy | dthoai → điện thoại"."""
     src, out = tokenize(original), token_outputs(original, normalized)
