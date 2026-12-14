@@ -80,6 +80,9 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
   max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .chip:hover { background: rgba(244, 114, 182, .16); }
+.chip.random { color: #c4b5fd; border-color: rgba(167, 139, 250, .45); background: rgba(167, 139, 250, .08); }
+.chip.random::before { content: "⟳ "; }
+.chip[hidden] { display: none; }
 .go {
   font: inherit; font-size: 15px; font-weight: 600; padding: 11px 26px; border-radius: 999px; border: 0; cursor: pointer;
   background: var(--grad); color: #14051f; box-shadow: 0 0 24px rgba(244, 114, 182, .35);

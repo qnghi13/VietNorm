@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <!-- vn:body:start -->
   <div class="grid-floor" aria-hidden="true"></div>
   <div class="glow" aria-hidden="true"></div>
 
@@ -36,7 +37,7 @@
         <input id="text" type="text" maxlength="300" spellcheck="false"
                data-i18n-placeholder="input.placeholder" data-i18n-aria="input.label" placeholder="vd: z anh mua dthoai k">
         <div class="row">
-          <div class="chips"><span class="chips-label" data-i18n="examples.label">Thử:</span><span id="examples"></span></div>
+          <div class="chips"><span class="chips-label" data-i18n="examples.label">Thử:</span><span id="examples"></span><button id="random" type="button" class="chip random" data-i18n="btn.random" hidden>Câu ngẫu nhiên từ tập dev</button></div>
           <button id="run" class="go" type="submit" data-i18n="btn.run">Chuẩn hóa</button>
         </div>
       </form>
@@ -48,11 +49,7 @@
       </div>
     </section>
 
-    <section class="stats">
-      <div class="stat"><div class="n" id="stat-err">–</div><div class="l"><span data-i18n="stats.err.l1">ERR trên tập dev</span><br><span id="stat-err-l2"></span></div></div>
-      <div class="stat"><div class="n" id="stat-speed">–</div><div class="l"><span data-i18n="stats.speed.l1">trung vị mỗi câu</span><br><span id="stat-speed-l2"></span></div></div>
-      <div class="stat"><div class="n" id="stat-size">–</div><div class="l"><span id="stat-size-l1"></span><br><span id="stat-size-l2"></span></div></div>
-    </section>
+    <section class="stats" id="stats" aria-live="off"></section>
     <p class="note" data-i18n="stats.note"></p>
   </main>
 
@@ -61,6 +58,7 @@
     <span data-i18n="footer.license">Model CC BY-NC-SA 4.0 · code MIT</span> ·
     <span data-i18n="footer.privacy">Không lưu câu bạn nhập.</span>
   </footer>
+  <!-- vn:body:end -->
 
   <script src="/static/app.js"></script>
 </body>

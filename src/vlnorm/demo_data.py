@@ -56,7 +56,7 @@ def site_stats(results: Path = RESULTS) -> dict:
             _stat("2B", "stats.model.l1", "stats.model.l2"),
         ],
         "cpu": [
-            _stat(f"{choice['err']:.2f}", "stats.err.l1", "stats.err.l2", bartpho=bartpho),
+            _stat(f"{choice['err']:.2f}", "stats.err.l1", "stats.err_gguf.l2", bartpho=bartpho),
             _stat(f"{choice['median_s']:.1f} s", "stats.speed.l1", "stats.speed.l2", threads=2),
             _stat(f"{choice['gguf_mb'] * 2**20 / 1e9:.1f} GB", "stats.size.l1", "stats.size.l2",
                   model="Gemma-4-E2B", quant=choice["quant"]),

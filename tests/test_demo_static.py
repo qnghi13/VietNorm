@@ -43,4 +43,31 @@ def test_localstorage_guarded():
 def test_stats_labels_say_where_measured():
     t = json.loads((STATIC / "i18n.json").read_text(encoding="utf-8"))
     assert "Kaggle" in t["vi"]["stats.speed.l2"] and "Kaggle" in t["en"]["stats.speed.l2"]
-    assert "status.failed" in t["vi"] and "status.failed" in t["en"]
+    for key in ("status.failed", "stats.exact.l1", "stats.model.l1", "status.quota", "status.gpu", "btn.random",
+                "result.stored", "result.gpu"):
+        assert key in t["vi"] and key in t["en"], key
+
+
+def test_stat_keys_from_data_have_translations():
+    t = json.loads((STATIC / "i18n.json").read_text(encoding="utf-8"))
+    data = json.loads((STATIC / "data.json").read_text(encoding="utf-8"))
+    keys = {s[k] for stats in data["stats"].values() for s in stats for k in ("l1", "l2")}
+    assert keys <= set(t["vi"]) and keys <= set(t["en"])
+
+
+def test_body_markers_and_transports():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert html.count("<!-- vn:body:start -->") == 1 and html.count("<!-- vn:body:end -->") == 1
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    for name in ("function startVietNorm", "function fetchTransport", "function gradioTransport", 'trigger("submit")'):
+        assert name in js
+
+
+def test_stats_rendered_from_data():
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "gguf_dev_err" not in js and "median_s" not in js  # số liệu lấy từ data.stats[backend]
+
+
+def test_gradio_responses_matched_by_id():
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert re.search(r"\.id\s*!==\s*", js)  # phản hồi cũ bị bỏ qua

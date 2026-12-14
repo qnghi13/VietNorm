@@ -29,7 +29,7 @@
    {
     "value": "0.78",
     "l1": "stats.err.l1",
-    "l2": "stats.err.l2",
+    "l2": "stats.err_gguf.l2",
     "vars": {
      "bartpho": "0.61"
     }

@@ -1,4 +1,7 @@
-// Trang demo ViLexNorm: gọi /api/normalize, vẽ ô âm tiết (ô bị sửa lật sang mặt sau), song ngữ VI/EN.
+// Trang demo VietNorm: vẽ ô âm tiết (ô bị sửa lật sang mặt sau), song ngữ VI/EN, chạy trên hai backend:
+//  - "cpu": app FastAPI + llama.cpp (Docker), gọi /api/normalize bằng fetch — fetchTransport();
+//  - "zerogpu": Space Gradio ZeroGPU, trang nằm trong gr.HTML và gửi câu qua SỰ KIỆN Gradio — gradioTransport().
+//    (Chỉ sự kiện xếp hàng mới mang header quota của người xem; câu mẫu dùng kết quả lưu sẵn, không tốn lượt GPU.)
 // Mọi chữ từ người dùng / model chỉ gán bằng textContent (không chèn HTML) → chuỗi chứa thẻ HTML hiện nguyên văn.
 "use strict";
 
@@ -6,10 +9,8 @@ const MAX_CHARS = 300;
 const FLIP_STAGGER_MS = 120;
 const HEALTH_POLL_MS = 5000;
 const HEALTH_MAX_POLLS = 60; // ~5 phút: quá thế thì báo lỗi thay vì "đang khởi động" mãi
+const GRADIO_TIMEOUT_MS = 120000; // sự kiện Gradio không bao giờ trả lời (mất kết nối…) → báo lỗi, mở lại nút
 
-const $ = (id) => document.getElementById(id);
-let I18N = { vi: {}, en: {} };
-let DATA = { stats: null, examples: [] };
 // HF nhúng Space trong iframe *.hf.space: trình duyệt chặn bộ nhớ bên thứ ba thì chạm vào localStorage ném lỗi
 function safeGet(key) {
   try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -18,221 +19,325 @@ function safeSet(key, value) {
   try { window.localStorage.setItem(key, value); } catch (_) { /* không lưu được: chỉ mất lựa chọn ngôn ngữ */ }
 }
 
-let lang = safeGet("lang") === "en" ? "en" : "vi";
-let last = null; // kết quả gần nhất, để vẽ lại dòng meta khi đổi ngôn ngữ
-let statusKey = null;
-let statusIsError = false;
-let busy = false;
-
-function t(key, vars = {}) {
-  const s = (I18N[lang] && I18N[lang][key]) || (I18N.vi && I18N.vi[key]) || key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
-}
-
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.title = t("doc.title");
-  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
-  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  renderStats();
-  if (last) renderMeta(last);
-  if (statusKey) setStatus(statusKey, statusIsError);
-  if (busy) $("run").textContent = t("btn.running");
-}
-
-function setStatus(key, isError = false) {
-  statusKey = key;
-  statusIsError = isError;
-  const el = $("status");
-  if (!key) { el.hidden = true; el.textContent = ""; return; }
-  el.hidden = false;
-  el.textContent = t(key);
-  el.classList.toggle("error", isError);
-}
-
-function renderStats() {
-  const s = DATA.stats;
-  if (!s) return;
-  $("stat-err").textContent = s.gguf_dev_err.toFixed(2);
-  $("stat-err-l2").textContent = t("stats.err.l2", { bartpho: s.bartpho_dev_err.toFixed(2) });
-  $("stat-speed").textContent = `${s.median_s.toFixed(1)} s`;
-  $("stat-speed-l2").textContent = t("stats.speed.l2", { threads: s.threads });
-  $("stat-size").textContent = `${s.gguf_gb.toFixed(1)} GB`;
-  $("stat-size-l1").textContent = t("stats.size.l1", { model: s.model });
-  $("stat-size-l2").textContent = t("stats.size.l2", { quant: s.quant });
-}
-
-function renderExamples() {
-  const box = $("examples");
-  box.replaceChildren();
-  for (const ex of DATA.examples) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.textContent = ex.original;
-    b.addEventListener("click", () => { $("text").value = ex.original; run(); });
-    box.appendChild(b);
-  }
-}
-
-function tile(front, back, cls) {
-  const el = document.createElement("div");
-  el.className = "tile";
-  const f = document.createElement("span");
-  f.className = "face front";
-  f.textContent = front;
-  el.appendChild(f);
-  if (back !== null) {
-    const b = document.createElement("span");
-    b.className = "face back" + (cls ? ` ${cls}` : "");
-    b.textContent = back;
-    el.appendChild(b);
-  }
-  return el;
-}
-
-function renderPending(text) {
-  const box = $("tiles");
-  box.replaceChildren();
-  for (const syl of text.trim().split(/\s+/)) {
-    const el = tile(syl, null);
-    el.classList.add("pending");
-    box.appendChild(el);
-  }
-  $("meta").hidden = true;
-}
-
-function renderResult(r) {
-  const box = $("tiles");
-  box.replaceChildren();
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let k = 0;
-  for (const tok of r.tokens) {
-    const merged = tok.out === "";
-    const el = tok.changed ? tile(tok.src, merged ? tok.src : tok.out, merged ? "merged" : "") : tile(tok.src, null);
-    if (tok.changed) {
-      el.title = merged ? t("tile.merged") : t("tile.original", { src: tok.src });
-      const delay = reduce ? 0 : 250 + FLIP_STAGGER_MS * k++;
-      setTimeout(() => el.classList.add("flipped"), delay);
-    }
-    box.appendChild(el);
-  }
-  renderMeta(r);
-}
-
-function renderMeta(r) {
-  const parts = [
-    r.n_changed ? t("result.changed", { n: r.n_changed }) : t("result.none"),
-    t("result.time", { s: r.seconds.toFixed(1) }),
-    t("result.cpu", { threads: DATA.stats ? DATA.stats.threads : 2 }),
-  ];
-  $("meta-text").textContent = parts.join(" · ");
-  $("meta").hidden = false;
-}
-
-function setBusy(on) {
-  busy = on;
-  $("run").disabled = on;
-  $("run").textContent = on ? t("btn.running") : t("btn.run");
-}
-
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
-// true khi model sẵn sàng; false khi server báo hỏng ("failed") hoặc chờ quá ~5 phút
-async function waitUntilReady() {
-  for (let i = 0; i < HEALTH_MAX_POLLS; i++) {
+// Backend "cpu": POST /api/normalize; 503 "loading" → chờ /api/health rồi tự gửi lại.
+// normalize(text, onStatus) → {result} | {error: "empty" | "too_long" | "model_error" | "failed"}
+function fetchTransport() {
+  async function health() {
     try {
       const r = await fetch("/api/health", { cache: "no-store" });
-      if (r.ok) {
-        const h = await r.json();
-        if (h.ready) return true;
-        if (h.state === "failed") return false;
-      }
-    } catch (_) { /* Space đang khởi động lại: thử tiếp */ }
-    await sleep(HEALTH_POLL_MS);
+      return r.ok ? await r.json() : null;
+    } catch (_) { return null; } // Space đang khởi động lại
   }
-  return false;
+  // true khi model sẵn sàng; false khi server báo hỏng ("failed") hoặc chờ quá ~5 phút
+  async function waitUntilReady() {
+    for (let i = 0; i < HEALTH_MAX_POLLS; i++) {
+      const h = await health();
+      if (h && h.ready) return true;
+      if (h && h.state === "failed") return false;
+      await sleep(HEALTH_POLL_MS);
+    }
+    return false;
+  }
+  async function normalize(text, onStatus) {
+    try {
+      for (;;) {
+        const resp = await fetch("/api/normalize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+        if (resp.ok) return { result: await resp.json() };
+        const detail = (await resp.json().catch(() => ({}))).detail;
+        if (resp.status === 503 && detail === "loading") {
+          onStatus("status.loading");
+          if (await waitUntilReady()) continue; // model đã sẵn sàng: tự gửi lại câu
+          return { error: "failed" };
+        }
+        if (resp.status === 422) return { error: detail === "too_long" ? "too_long" : "empty" };
+        return { error: "model_error" };
+      }
+    } catch (_) {
+      return { error: "model_error" };
+    }
+  }
+  return { normalize, health, waitUntilReady };
 }
 
-async function run() {
-  if (busy) return;
-  const text = $("text").value.trim();
-  if (!text) { setStatus("status.empty", true); return; }
-  if (text.length > MAX_CHARS) { setStatus("status.too_long", true); return; }
-  setBusy(true);
-  setStatus(null);
-  last = null;
-  renderPending(text);
-  try {
-    for (;;) {
-      const resp = await fetch("/api/normalize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
-      if (resp.ok) {
-        last = await resp.json();
+// Backend "zerogpu": giá trị của gr.HTML là kênh dữ liệu. Gửi {id, text} rồi trigger("submit"); Python trả
+// {id, result} hoặc {id, error}. Chỉ nhận phản hồi có đúng id đang chờ (phản hồi cũ bị bỏ qua).
+function gradioTransport(props, trigger, watch) {
+  let nextId = 1;
+  let pending = null; // {id, resolve}
+  watch("value", () => {
+    let v;
+    try { v = JSON.parse(props.value || "{}"); } catch (_) { return; }
+    if (!pending || v.id !== pending.id) return;
+    if (!("result" in v) && !("error" in v)) return; // chính giá trị mình vừa gửi đi
+    const { resolve } = pending;
+    pending = null;
+    resolve(v.error ? { error: v.error } : { result: v.result });
+  });
+  function normalize(text) {
+    const id = nextId++;
+    return new Promise((resolve) => {
+      pending = { id, resolve };
+      setTimeout(() => {
+        if (pending && pending.id === id) { pending = null; resolve({ error: "model_error" }); }
+      }, GRADIO_TIMEOUT_MS);
+      props.value = JSON.stringify({ id, text });
+      trigger("submit");
+    });
+  }
+  return { normalize };
+}
+
+// options: {i18n, data, backend: "cpu" | "zerogpu", transport: {normalize, health?, waitUntilReady?}, root?}
+function startVietNorm(options) {
+  const I18N = options.i18n || { vi: {}, en: {} };
+  const DATA = options.data || { stats: {}, examples: [], samples: [] };
+  const backend = options.backend;
+  const transport = options.transport;
+  const root = options.root || document;
+  const stored = backend === "zerogpu"; // câu mẫu = kết quả lưu sẵn (không tốn lượt GPU)
+  const $ = (id) => document.getElementById(id);
+
+  let lang = safeGet("lang") === "en" ? "en" : "vi";
+  let last = null; // kết quả đang hiện, để vẽ lại dòng meta khi đổi ngôn ngữ
+  let statusKey = null;
+  let statusClass = "";
+  let busy = false;
+
+  function t(key, vars = {}) {
+    const s = (I18N[lang] && I18N[lang][key]) || (I18N.vi && I18N.vi[key]) || key;
+    return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    if (!options.root) document.title = t("doc.title");
+    root.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    root.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    root.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    renderStats();
+    renderExamples();
+    if (last) renderMeta(last);
+    if (statusKey) setStatus(statusKey, statusClass);
+    if (busy) $("run").textContent = t("btn.running");
+  }
+
+  // cls: "" (thông tin), "error" (đỏ)
+  function setStatus(key, cls = "") {
+    statusKey = key;
+    statusClass = cls;
+    const el = $("status");
+    if (!el) return;
+    if (!key) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = t(key);
+    el.classList.toggle("error", cls === "error");
+  }
+
+  function renderStats() {
+    const box = $("stats");
+    const stats = (DATA.stats && DATA.stats[backend]) || [];
+    if (!box) return;
+    box.replaceChildren();
+    for (const s of stats) {
+      const card = document.createElement("div");
+      card.className = "stat";
+      const n = document.createElement("div");
+      n.className = "n";
+      n.textContent = s.value;
+      const l = document.createElement("div");
+      l.className = "l";
+      const l1 = document.createElement("span");
+      l1.textContent = t(s.l1, s.vars);
+      const l2 = document.createElement("span");
+      l2.textContent = t(s.l2, s.vars);
+      l.append(l1, document.createElement("br"), l2);
+      card.append(n, l);
+      box.appendChild(card);
+    }
+  }
+
+  function renderExamples() {
+    const box = $("examples");
+    if (!box) return;
+    box.replaceChildren();
+    DATA.examples.forEach((ex, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.example = String(i);
+      b.textContent = ex.original;
+      box.appendChild(b);
+    });
+    const rnd = $("random");
+    if (rnd) rnd.hidden = !(stored && DATA.samples && DATA.samples.length);
+  }
+
+  function tile(front, back, cls) {
+    const el = document.createElement("div");
+    el.className = "tile";
+    const f = document.createElement("span");
+    f.className = "face front";
+    f.textContent = front;
+    el.appendChild(f);
+    if (back !== null) {
+      const b = document.createElement("span");
+      b.className = "face back" + (cls ? ` ${cls}` : "");
+      b.textContent = back;
+      el.appendChild(b);
+    }
+    return el;
+  }
+
+  function renderPending(text) {
+    const box = $("tiles");
+    box.replaceChildren();
+    for (const syl of text.trim().split(/\s+/)) {
+      const el = tile(syl, null);
+      el.classList.add("pending");
+      box.appendChild(el);
+    }
+    $("meta").hidden = true;
+  }
+
+  function renderResult(r) {
+    const box = $("tiles");
+    box.replaceChildren();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let k = 0;
+    for (const tok of r.tokens) {
+      const merged = tok.out === "";
+      const el = tok.changed ? tile(tok.src, merged ? tok.src : tok.out, merged ? "merged" : "") : tile(tok.src, null);
+      if (tok.changed) {
+        el.title = merged ? t("tile.merged") : t("tile.original", { src: tok.src });
+        const delay = reduce ? 0 : 250 + FLIP_STAGGER_MS * k++;
+        setTimeout(() => el.classList.add("flipped"), delay);
+      }
+      box.appendChild(el);
+    }
+    renderMeta(r);
+  }
+
+  function renderMeta(r) {
+    const parts = [r.n_changed ? t("result.changed", { n: r.n_changed }) : t("result.none")];
+    if (r.cached) {
+      // kết quả lưu sẵn: nói rõ, kèm đáp án chuẩn — không bao giờ trông như một lần chạy thật
+      parts.push(t("result.stored"));
+      parts.push(r.correct ? t("result.correct") : t("result.gold", { gold: r.gold }));
+    } else {
+      parts.push(t("result.time", { s: r.seconds.toFixed(1) }));
+      parts.push(t(backend === "zerogpu" ? "result.gpu" : "result.cpu"));
+    }
+    $("meta-text").textContent = parts.join(" · ");
+    $("meta").hidden = false;
+  }
+
+  function setBusy(on) {
+    busy = on;
+    $("run").disabled = on;
+    $("run").textContent = on ? t("btn.running") : t("btn.run");
+  }
+
+  function showStored(r) {
+    if (busy) return;
+    $("text").value = r.original;
+    last = r;
+    setStatus(null);
+    renderResult(r);
+  }
+
+  const ERROR_STATUS = {
+    empty: ["status.empty", "error"],
+    too_long: ["status.too_long", "error"],
+    quota: ["status.quota", ""], // hết lượt GPU miễn phí: không phải lỗi của trang
+    failed: ["status.failed", "error"],
+    model_error: ["status.error", "error"],
+  };
+
+  async function run() {
+    if (busy) return;
+    const text = $("text").value.trim();
+    if (!text) { setStatus("status.empty", "error"); return; }
+    if (text.length > MAX_CHARS) { setStatus("status.too_long", "error"); return; }
+    setBusy(true);
+    setStatus(backend === "zerogpu" ? "status.gpu" : null);
+    last = null;
+    renderPending(text);
+    try {
+      const out = await transport.normalize(text, (key) => setStatus(key));
+      // Gradio có thể vẽ lại khung HTML khi giá trị đổi: đặt lại câu nhập và chữ theo ngôn ngữ đang chọn
+      if ($("text").value !== text) $("text").value = text;
+      applyLang();
+      if (out.result) {
+        last = out.result;
         setStatus(null);
         renderResult(last);
-        return;
-      }
-      const detail = (await resp.json().catch(() => ({}))).detail;
-      if (resp.status === 503 && detail === "loading") {
-        setStatus("status.loading");
-        if (await waitUntilReady()) continue; // model đã sẵn sàng: tự gửi lại câu
-        setStatus("status.failed", true);
+      } else {
+        const [key, cls] = ERROR_STATUS[out.error] || ERROR_STATUS.model_error;
+        setStatus(key, cls);
         $("tiles").replaceChildren();
-        return;
       }
-      if (resp.status === 422) setStatus(detail === "too_long" ? "status.too_long" : "status.empty", true);
-      else setStatus("status.error", true);
-      $("tiles").replaceChildren();
-      return;
+    } finally {
+      setBusy(false);
     }
-  } catch (_) {
-    setStatus("status.error", true);
-    $("tiles").replaceChildren();
-  } finally {
-    setBusy(false);
+  }
+
+  // Bắt sự kiện ở phần tử gốc (không gắn vào từng nút): nút nào bị vẽ lại vẫn bấm được
+  root.addEventListener("submit", (e) => {
+    if (e.target && e.target.id === "form") { e.preventDefault(); run(); }
+  });
+  root.addEventListener("click", async (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+    if (!el) return;
+    const langBtn = el.closest(".lang button");
+    const chip = el.closest(".chip");
+    if (langBtn) {
+      lang = langBtn.dataset.lang === "en" ? "en" : "vi";
+      safeSet("lang", lang);
+      applyLang();
+    } else if (chip) {
+      const ex = DATA.examples[Number(chip.dataset.example)];
+      if (!ex) return;
+      if (stored) showStored(ex);
+      else { $("text").value = ex.original; run(); }
+    } else if (el.closest("#random")) {
+      const pool = DATA.samples.filter((s) => !last || s.original !== last.original);
+      if (pool.length) showStored(pool[Math.floor(Math.random() * pool.length)]);
+    } else if (el.closest("#copy")) {
+      if (!last) return;
+      try {
+        await navigator.clipboard.writeText(last.normalized);
+        $("copy").textContent = t("btn.copied");
+        setTimeout(() => { $("copy").textContent = t("btn.copy"); }, 1500);
+      } catch (_) { /* trình duyệt chặn clipboard: bỏ qua */ }
+    }
+  });
+
+  applyLang();
+
+  // Backend "cpu": Space vừa thức dậy → báo sớm, trước khi người dùng bấm
+  if (transport.health) {
+    transport.health().then((h) => {
+      if (!h || h.ready || busy) return;
+      if (h.state === "failed") { setStatus("status.failed", "error"); return; }
+      setStatus("status.warming");
+      transport.waitUntilReady().then((ok) => {
+        if (statusKey === "status.warming") setStatus(ok ? null : "status.failed", ok ? "" : "error");
+      });
+    });
   }
 }
 
-async function init() {
-  const [i18n, data] = await Promise.all([
+// Chạy độc lập (index.html của app FastAPI). Trong Space Gradio, space_app đặt VN_EMBEDDED và tự gọi startVietNorm.
+if (typeof window !== "undefined" && !window.VN_EMBEDDED && document.getElementById("form")) {
+  Promise.all([
     fetch("/static/i18n.json").then((r) => r.json()),
-    fetch("/static/data.json").then((r) => r.json()).catch(() => ({ stats: null, examples: [] })),
-  ]);
-  I18N = i18n;
-  DATA = data;
-  renderExamples();
-  applyLang();
-
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
-    lang = b.dataset.lang;
-    safeSet("lang", lang);
-    applyLang();
-  }));
-  $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
-  $("copy").addEventListener("click", async () => {
-    if (!last) return;
-    try {
-      await navigator.clipboard.writeText(last.normalized);
-      $("copy").textContent = t("btn.copied");
-      setTimeout(() => { $("copy").textContent = t("btn.copy"); }, 1500);
-    } catch (_) { /* trình duyệt chặn clipboard: bỏ qua */ }
-  });
-
-  // Space vừa thức dậy: báo sớm, trước khi người dùng bấm
-  fetch("/api/health", { cache: "no-store" }).then((r) => r.json()).then((h) => {
-    if (h.ready || busy) return;
-    if (h.state === "failed") { setStatus("status.failed", true); return; }
-    setStatus("status.warming");
-    waitUntilReady().then((ok) => {
-      if (statusKey === "status.warming") setStatus(ok ? null : "status.failed", !ok);
-    });
-  }).catch(() => {});
+    fetch("/static/data.json").then((r) => r.json()).catch(() => ({ stats: {}, examples: [], samples: [] })),
+  ]).then(([i18n, data]) => startVietNorm({ i18n, data, backend: "cpu", transport: fetchTransport() }));
 }
-
-init();
