@@ -24,6 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "ipykernel", "nbconvert"]
 demo = ["fastapi", "uvicorn", "httpx"]  # demo HF Space (vlnorm.demo_app); image Space không cài torch
+space = ["gradio==6.33.0"]  # Space Gradio ZeroGPU (vlnorm.space_app); torch và spaces do HF cài sẵn trên Space
 
 [tool.setuptools.packages.find]
 where = ["src"]

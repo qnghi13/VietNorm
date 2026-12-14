@@ -296,7 +296,7 @@ function startVietNorm(options) {
     const el = e.target instanceof Element ? e.target : null;
     if (!el) return;
     const langBtn = el.closest(".lang button");
-    const chip = el.closest(".chip");
+    const chip = el.closest(".chip[data-example]"); // nút #random cũng có class chip
     if (langBtn) {
       lang = langBtn.dataset.lang === "en" ? "en" : "vi";
       safeSet("lang", lang);

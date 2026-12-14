@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 
@@ -64,3 +65,32 @@ def test_space_app_imports_without_torch():
 
     code = "import sys; sys.modules['torch'] = None; sys.modules['gradio'] = None; import vlnorm.space_app"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+STATIC = __import__("vlnorm").REPO_ROOT / "demo" / "static"
+
+
+def test_page_parts():
+    from vlnorm.space_app import page_parts
+
+    p = page_parts(STATIC)
+    assert 'id="tiles"' in p["html"] and "<script" not in p["html"] and not re.search(r"<head[\s>]", p["html"])
+    assert "${" not in p["html"] and "{{" not in p["html"] and "`" not in p["html"]  # html_template là template JS
+    assert "startVietNorm(" in p["js"] and '"backend": "zerogpu"' in p["js"]
+    assert "gradioTransport(props, trigger, watch)" in p["js"] and p["js"].index("VN_EMBEDDED") < p["js"].index("function startVietNorm")
+    assert "Be+Vietnam+Pro" in p["head"] and ".grid-floor" in p["css"]
+
+
+def test_demo_event_roundtrip():
+    pytest.importorskip("gradio")
+    from gradio_client import Client
+
+    from vlnorm.space_app import build_demo
+
+    demo = build_demo(lambda s: s.upper(), STATIC)
+    _, url, _ = demo.launch(prevent_thread_lock=True, quiet=True)
+    try:
+        out = json.loads(Client(url, verbose=False).predict(json.dumps({"id": 1, "text": "abc"}), api_name="/normalize"))
+        assert out == {"id": 1, "result": out["result"]} and out["result"]["normalized"] == "ABC"
+    finally:
+        demo.close()

@@ -15,6 +15,7 @@ import json
 import logging
 import os
 import time
+from pathlib import Path
 from typing import Callable
 
 from vlnorm.demo_app import InputError, build_result, clean_input
@@ -68,3 +69,128 @@ def handle(value: str, generate: Callable[[str], str]) -> str:
     log.info("xong sau %.2f s (%d ký tự)", seconds, len(original))
     return json.dumps({"id": req_id, "result": build_result(original, postprocess(original, raw, FORMAT), seconds)},
                       ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- trang trong gr.HTML
+
+FONT_HEAD = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">'
+)
+# Bỏ khung mặc định của Gradio để trang neon chiếm trọn iframe
+GRADIO_CSS = """
+body, gradio-app, .gradio-container, .gradio-container .main, .gradio-container .wrap, .gradio-container .contain {
+  background: var(--bg) !important;
+}
+.gradio-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+.gradio-container .main, .gradio-container .wrap, .gradio-container .contain, .gradio-container .column {
+  padding: 0 !important; gap: 0 !important;
+}
+.gradio-container .contain { max-width: none !important; width: 100% !important; margin: 0 !important; }
+#vn-root, #vn-root > div { padding: 0 !important; border: 0 !important; background: transparent !important;
+  width: 100% !important; max-width: none !important; }
+/* theme sáng của Gradio tô chữ màu tối: đặt lại màu và font của trang ở gốc (phần tử con có màu riêng vẫn giữ) */
+#vn-root, #vn-root > div, #vn-root .prose { color: var(--text) !important; font-family: var(--font) !important; }
+#vn-root .hero h1 { color: var(--text) !important; }
+/* Trang độc lập lấy phối cảnh từ body (điểm nhìn ở giữa màn hình); trong Gradio lưới không nằm ngay dưới body nên
+   tự mang perspective: dời điểm nhìn từ mép dưới lưới (120vh) lên giữa màn hình (50vh) = dịch 70vh quanh perspective */
+#vn-root .grid-floor { transform: translateY(-70vh) perspective(1000px) translateY(70vh) rotateX(72deg) !important; }
+.gradio-container > footer, footer.svelte-footer, .gradio-container .footer { display: none !important; }
+"""
+MARK_START, MARK_END = "<!-- vn:body:start -->", "<!-- vn:body:end -->"
+
+
+def page_parts(static_dir: Path) -> dict:
+    """Các phần để đặt `demo/static` vào Gradio: html (thân trang giữa hai dấu mốc), css, head (font), js (app.js +
+    lệnh khởi động với i18n/data nhúng sẵn, transport = sự kiện Gradio)."""
+    static_dir = Path(static_dir)
+    index = (static_dir / "index.html").read_text(encoding="utf-8")
+    html = index[index.index(MARK_START) + len(MARK_START): index.index(MARK_END)].strip()
+    boot = {
+        "backend": "zerogpu",
+        "i18n": json.loads((static_dir / "i18n.json").read_text(encoding="utf-8")),
+        "data": json.loads((static_dir / "data.json").read_text(encoding="utf-8")),
+    }
+    js = (
+        "window.VN_EMBEDDED = true;\n"  # app.js không tự khởi động kiểu trang độc lập
+        + (static_dir / "app.js").read_text(encoding="utf-8")
+        + f"\nconst VN_BOOT = {json.dumps(boot)};\n"  # ensure_ascii: không có ký tự lạ trong mã JS
+        + "startVietNorm(Object.assign(VN_BOOT, { transport: gradioTransport(props, trigger, watch), root: element }));\n"
+    )
+    css = (static_dir / "style.css").read_text(encoding="utf-8") + GRADIO_CSS
+    return {"html": html, "css": css, "head": FONT_HEAD, "js": js}
+
+
+def build_demo(generate: Callable[[str], str], static_dir: Path):
+    """App Gradio: một gr.HTML chứa cả trang; sự kiện `submit` của nó chạy `handle` (qua hàng đợi Gradio, nên mang
+    header quota ZeroGPU của người xem). css/head cần truyền vào launch: xem `demo.vn_parts`."""
+    import gradio as gr
+
+    parts = page_parts(static_dir)
+    with gr.Blocks(title="VietNorm — chuẩn hóa tiếng Việt mạng xã hội") as demo:
+        page = gr.HTML(value="{}", html_template=parts["html"], js_on_load=parts["js"], apply_default_css=False,
+                       container=False, padding=False, elem_id="vn-root")
+        page.submit(lambda value: handle(value, generate), inputs=page, outputs=page, api_name="normalize",
+                    show_progress="hidden")
+    demo.vn_parts = parts
+    return demo
+
+
+# ---------------------------------------------------------------- model (chỉ chạy trên Space)
+
+BASE = "google/gemma-4-E2B-it"
+MODEL_REPO = "qnghi13/vilexnorm-gemma4-e2b-gguf"  # có thư mục adapter/ (LoRA gemma4-e2b_r16_s42)
+
+
+def load_model():
+    """Nạp đúng cấu hình đã chấm dev (ERR 0.786): base 4-bit NF4, double quant, tính fp16 (như T4), + LoRA.
+    Lúc khởi động ZeroGPU chưa cấp GPU thật: "cuda" chỉ là giả lập, riêng adapter phải đọc vào CPU (peft mặc định
+    đọc thẳng vào GPU → lỗi "No CUDA GPUs are available")."""
+    import torch
+    from huggingface_hub import snapshot_download
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+    from vlnorm.hf_utils import load_tokenizer
+
+    tokenizer = load_tokenizer(BASE)
+    tokenizer.padding_side = "left"
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                               bnb_4bit_compute_dtype=torch.float16)
+    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=quant, dtype=torch.float16,
+                                                 device_map="cuda")
+    adapter = Path(snapshot_download(MODEL_REPO, allow_patterns=["adapter/*"])) / "adapter"
+    model = PeftModel.from_pretrained(model, str(adapter), torch_device="cpu")
+    model.eval()
+    return model, tokenizer
+
+
+def default_static_dir() -> Path:
+    """Trong thư mục Space: <space>/static; trong repo: demo/static."""
+    here = Path(__file__).resolve().parent.parent
+    return here / "static" if (here / "static").is_dir() else here.parent / "demo" / "static"
+
+
+def main() -> None:
+    import spaces  # ZeroGPU: phải import trước torch
+
+    logging.basicConfig(level=logging.INFO)
+    t0 = time.perf_counter()
+    model, tokenizer = load_model()
+    log.info("model sẵn sàng sau %.1f s", time.perf_counter() - t0)
+
+    import torch
+
+    from vlnorm.infer_llm import generate_batch
+    from vlnorm.prompts import build_conversation
+
+    @spaces.GPU(duration=gpu_seconds)  # hàm duration nhận cùng tham số với generate
+    def generate(text: str) -> str:
+        with torch.inference_mode():
+            return generate_batch(model, tokenizer, [build_conversation(text, [], FORMAT)], [text])[0]
+
+    demo = build_demo(generate, Path(os.environ.get("STATIC_DIR", default_static_dir())))
+    demo.launch(css=demo.vn_parts["css"], head=demo.vn_parts["head"], footer_links=[])
