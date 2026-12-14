@@ -1,6 +1,6 @@
 {
  "vi": {
-  "doc.title": "ViLexNorm — chuẩn hóa tiếng Việt mạng xã hội",
+  "doc.title": "VietNorm — chuẩn hóa tiếng Việt mạng xã hội",
   "lang.label": "Ngôn ngữ",
   "nav.github": "GitHub ↗",
   "hero.title": "Chuẩn hóa tiếng Việt mạng xã hội",
@@ -36,7 +36,7 @@
   "status.failed": "Model không khởi động được. Bạn thử tải lại trang sau ít phút nhé."
  },
  "en": {
-  "doc.title": "ViLexNorm — Vietnamese social-media text normalization",
+  "doc.title": "VietNorm — Vietnamese social-media text normalization",
   "lang.label": "Language",
   "nav.github": "GitHub ↗",
   "hero.title": "Vietnamese social-media text normalization",

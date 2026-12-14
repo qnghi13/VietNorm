@@ -18,7 +18,7 @@ Vietnamese social-media lexical normalization: `z anh mua dthoai k` → `vậy a
 Gemma-4-E2B-it fine-tuned with QLoRA (r=16, seed 42) on the ViLexNorm train split, LoRA merged into the bf16 base,
 converted and quantized to GGUF **Q4_K_M** with llama.cpp `b10999`.
 
-- Demo: https://huggingface.co/spaces/HF_USER/vilexnorm
+- Demo: https://huggingface.co/spaces/HF_USER/VietNorm
 - Code, evaluator, all experiments and the model-selection write-up: https://github.com/qnghi13/VietNorm
 
 ## Results (ViLexNorm dev, syllable-level ERR, evaluator from the repo above)
@@ -72,3 +72,25 @@ re-reads the whole prompt for every sentence.
 Trained on ViLexNorm (Nguyen et al., EACL 2024), released under CC BY-NC-SA 4.0; this model is therefore
 **CC BY-NC-SA 4.0** (non-commercial, share-alike). Use is also subject to the license of the base model
 `google/gemma-4-E2B-it`. Code in the GitHub repo is MIT.
+
+## Citation
+
+This model is trained on the ViLexNorm corpus. If you use it, please cite the dataset paper:
+
+```bibtex
+@inproceedings{nguyen-etal-2024-vilexnorm,
+    title = "{V}i{L}ex{N}orm: A Lexical Normalization Corpus for {V}ietnamese Social Media Text",
+    author = "Nguyen, Thanh-Nhi  and
+      Le, Thanh-Phong  and
+      Nguyen, Kiet",
+    editor = "Graham, Yvette  and
+      Purver, Matthew",
+    booktitle = "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    month = mar,
+    year = "2024",
+    address = "St. Julian{'}s, Malta",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.eacl-long.85",
+    pages = "1421--1437",
+}
+```
