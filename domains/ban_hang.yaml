@@ -1,0 +1,72 @@
+# Từ điển ngành bán hàng / phân tích dữ liệu shop (giai đoạn B), bản nháp 2026-12-15.
+#
+# viết tắt (chữ thường) → các nghĩa, nghĩa hay gặp nhất trong ngữ cảnh shop đứng trước.
+# Mục có từ 2 nghĩa trở lên là "viết tắt nhập nhằng": độ chính xác trên các mục này được đo riêng.
+# Danh sách này phải cố định trước khi chạy test; sửa sau đó thì ghi lại trong spec.
+#
+# Nguồn: câu hỏi của các business dev (dev_001, 005, 007, 009, 013, 014), rulebook của dataset1, hiểu biết chung về
+# viết tắt kinh doanh. KHÔNG lấy từ câu test hay dataset2 (xem
+# docs/superpowers/specs/2026-12-15-da-queries-normalization-design.md).
+# Teencode chung (đc, ko, z, mik…) không đưa vào: model đã học từ ViLexNorm.
+
+# --- tiền, kết quả kinh doanh
+dthu: [doanh thu]
+dt: [doanh thu, điện thoại, diện tích]
+ds: [doanh số, danh sách]
+ln: [lợi nhuận]
+lnhuan: [lợi nhuận]
+cp: [chi phí, cổ phần]
+gv: [giá vốn, giáo viên]
+tb: [trung bình, thông báo]
+tbinh: [trung bình]
+bq: [bình quân]
+gg: [giảm giá]
+km: [khuyến mãi, ki-lô-mét]
+tt: [thanh toán, tổng tiền, thông tin]
+ck: [chuyển khoản, chiết khấu]
+ckhoan: [chuyển khoản]
+tm: [tiền mặt, thương mại]
+cn: [công nợ, chi nhánh, chủ nhật]
+tg: [trả góp, thời gian]
+
+# --- đơn, hàng, kho
+đh: [đơn hàng, đồng hồ, đại học]
+dh: [đơn hàng, đại học]
+hđ: [hóa đơn, hợp đồng, hoạt động]
+hd: [hóa đơn, hợp đồng, hướng dẫn]
+sp: [sản phẩm]
+mh: [mặt hàng]
+hh: [hàng hóa]
+sl: [số lượng]
+dv: [đơn vị, dịch vụ]
+đv: [đơn vị]
+pn: [phiếu nhập]
+tk: [tồn kho, tài khoản]
+hsd: [hạn sử dụng]
+ncc: [nhà cung cấp]
+bh: [bảo hành, bán hàng, bảo hiểm]
+sc: [sửa chữa]
+vlxd: [vật liệu xây dựng]
+
+# --- người
+kh: [khách hàng, kế hoạch]
+nv: [nhân viên]
+ch: [cửa hàng, câu hỏi]
+bn: [bao nhiêu, bạn]
+sđt: [số điện thoại]
+sdt: [số điện thoại]
+
+# --- thời gian (chỉ khai triển chữ, không đổi phần số: th7/2025 → tháng 7/2025)
+th: [tháng, thứ]
+thg: [tháng]
+t: [tháng, thứ]
+q: [quý, quận]
+t2: [thứ hai, tháng 2]
+t3: [thứ ba, tháng 3]
+t4: [thứ tư, tháng 4]
+t5: [thứ năm, tháng 5]
+t6: [thứ sáu, tháng 6]
+t7: [thứ bảy, tháng 7]
+hnay: [hôm nay]
+hqua: [hôm qua]
+bnhiu: [bao nhiêu]
