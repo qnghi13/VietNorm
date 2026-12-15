@@ -6,10 +6,9 @@ data/ (không commit).
 
 python -m vlnorm.da_data sheets --questions data/new/dataset1/questions.jsonl \\
     --drafts <drafts.jsonl ngoài data/labeling> --out data/labeling
-→ test_blind.csv          50 câu test gán TRƯỚC, không có nháp
-  test_rest.csv           các câu test còn lại, gold điền sẵn bằng nháp
-  dev.csv                 100 câu dev, gold điền sẵn bằng nháp
-  HIDDEN_test_blind_drafts.csv   nháp của 50 câu gán mù: KHÔNG mở trước khi gán xong test_blind.csv
+→ dev.csv    100 câu dev (gán trước: cần cho bước chọn cấu hình)
+  test.csv   625 câu test (gán song song khi chạy dev; xong hết trước khi chạy cấu hình nào trên test)
+Cả hai: gold điền sẵn bằng nháp của Claude, người gán sửa câu sai rồi đặt done = 1.
 """
 
 from __future__ import annotations
@@ -27,12 +26,7 @@ TEST_BUSINESSES = ["dev_002", "dev_003", "dev_004", "dev_006", "dev_008", "dev_0
 DEV_BUSINESSES = ["dev_001", "dev_005", "dev_007", "dev_009", "dev_013", "dev_014"]
 
 COLUMNS = ["id", "business_id", "original", "draft", "gold", "done", "note"]
-SHEETS = {
-    "blind": "test_blind.csv",
-    "test_rest": "test_rest.csv",
-    "dev": "dev.csv",
-    "blind_drafts": "HIDDEN_test_blind_drafts.csv",
-}
+SHEETS = {"dev": "dev.csv", "test": "test.csv"}
 
 
 def load_questions(path: str | Path) -> list[dict]:
@@ -81,14 +75,11 @@ def make_sheets(
     out_dir: str | Path,
     notes: dict[str, str] | None = None,
     n_dev: int = 100,
-    n_blind: int = 50,
     seed_dev: int = 0,
-    seed_blind: int = 1,
 ) -> dict[str, Path]:
     """Tạo các file gán nhãn (xem docstring module). Không ghi đè file đã có: nhãn gán tay không được mất."""
     test = [r for r in rows if r["business_id"] in TEST_BUSINESSES]
     dev = random.Random(seed_dev).sample([r for r in rows if r["business_id"] in DEV_BUSINESSES], n_dev)
-    blind_ids = {r["id"] for r in random.Random(seed_blind).sample(test, n_blind)}
 
     missing = [r["id"] for r in test + dev if r["id"] not in drafts]
     if missing:
@@ -103,17 +94,12 @@ def make_sheets(
 
     notes = notes or {}
 
-    def row(r: dict, draft: str, gold: str, note: str) -> dict:
-        return {"id": r["id"], "business_id": r["business_id"], "original": r["question"],
-                "draft": draft, "gold": gold, "done": "", "note": note}
-
     def drafted(r: dict) -> dict:  # gold điền sẵn bằng nháp; ghi chú của nháp ("khó: …") vào cột note
-        return row(r, drafts[r["id"]], drafts[r["id"]], notes.get(r["id"], ""))
+        return {"id": r["id"], "business_id": r["business_id"], "original": r["question"],
+                "draft": drafts[r["id"]], "gold": drafts[r["id"]], "done": "", "note": notes.get(r["id"], "")}
 
-    _write(paths["blind"], [row(r, "", "", "") for r in test if r["id"] in blind_ids])  # không lộ cả ghi chú
-    _write(paths["blind_drafts"], [drafted(r) for r in test if r["id"] in blind_ids])
-    _write(paths["test_rest"], [drafted(r) for r in test if r["id"] not in blind_ids])
     _write(paths["dev"], [drafted(r) for r in dev])
+    _write(paths["test"], [drafted(r) for r in test])
     return paths
 
 
@@ -122,7 +108,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sheets", help="tạo file gán nhãn")
     s.add_argument("--questions", default="data/new/dataset1/questions.jsonl")
-    s.add_argument("--drafts", required=True, help='JSONL {"id", "draft", "note"?}; chứa nháp của câu gán mù, để ngoài data/labeling')
+    s.add_argument("--drafts", required=True, help='JSONL {"id", "draft", "note"?}')
     s.add_argument("--out", default="data/labeling")
     args = ap.parse_args(argv)
 

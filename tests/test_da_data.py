@@ -46,50 +46,43 @@ def test_load_questions_nfc(tmp_path):
     assert load_questions(p)[0]["question"] == "Doanh thu hôm nay"
 
 
-def test_make_sheets_hides_blind_drafts(tmp_path):
+def test_make_sheets_prefills_gold_with_drafts(tmp_path):
     rows = _rows({b: 2 for b in TEST_BUSINESSES + DEV_BUSINESSES})
     drafts = {r["id"]: r["question"].upper() for r in rows}
-    out = make_sheets(rows, drafts, tmp_path, n_dev=3, n_blind=4)
-    blind = read_sheet(out["blind"])
-    rest = read_sheet(out["test_rest"])
-    dev = read_sheet(out["dev"])
-    hidden = read_sheet(out["blind_drafts"])
-    assert len(blind) == 4 and all(r["draft"] == "" and r["gold"] == "" and r["done"] == "" for r in blind)
-    assert len(blind) + len(rest) == 2 * len(TEST_BUSINESSES)
-    assert not {r["id"] for r in blind} & {r["id"] for r in rest}
-    # gold điền sẵn bằng nháp (chỉ sửa câu sai), done để trống cho tới khi duyệt
-    assert all(r["draft"] == r["gold"] == drafts[r["id"]] and r["done"] == "" for r in rest + dev)
+    out = make_sheets(rows, drafts, tmp_path, n_dev=3)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["dev.csv", "test.csv"]
+    test, dev = read_sheet(out["test"]), read_sheet(out["dev"])
+    assert len(test) == 2 * len(TEST_BUSINESSES) and all(r["business_id"] in TEST_BUSINESSES for r in test)
     assert len(dev) == 3 and all(r["business_id"] in DEV_BUSINESSES for r in dev)
-    assert {r["id"] for r in hidden} == {r["id"] for r in blind}
-    assert all(r["draft"] == drafts[r["id"]] for r in hidden)
+    # gold điền sẵn bằng nháp (chỉ sửa câu sai), done để trống cho tới khi duyệt
+    assert all(r["draft"] == r["gold"] == drafts[r["id"]] and r["done"] == "" for r in test + dev)
 
 
 def test_make_sheets_requires_every_draft(tmp_path):
     rows = _rows({b: 1 for b in TEST_BUSINESSES + DEV_BUSINESSES})
     with pytest.raises(ValueError, match="thiếu nháp"):
-        make_sheets(rows, {}, tmp_path, n_dev=2, n_blind=2)
+        make_sheets(rows, {}, tmp_path, n_dev=2)
 
 
 def test_make_sheets_refuses_to_overwrite(tmp_path):
     rows = _rows({b: 2 for b in TEST_BUSINESSES + DEV_BUSINESSES})
     drafts = {r["id"]: r["question"] for r in rows}
-    make_sheets(rows, drafts, tmp_path, n_dev=2, n_blind=2)
+    make_sheets(rows, drafts, tmp_path, n_dev=2)
     with pytest.raises(FileExistsError):
-        make_sheets(rows, drafts, tmp_path, n_dev=2, n_blind=2)
+        make_sheets(rows, drafts, tmp_path, n_dev=2)
 
 
 def test_sheet_opens_in_excel_with_bom(tmp_path):
     rows = _rows({b: 2 for b in TEST_BUSINESSES + DEV_BUSINESSES})
-    out = make_sheets(rows, {r["id"]: r["question"] for r in rows}, tmp_path, n_dev=2, n_blind=2)
+    out = make_sheets(rows, {r["id"]: r["question"] for r in rows}, tmp_path, n_dev=2)
     assert out["dev"].read_bytes()[:3] == b"\xef\xbb\xbf"
     with open(out["dev"], encoding="utf-8-sig", newline="") as f:
         assert next(csv.reader(f)) == ["id", "business_id", "original", "draft", "gold", "done", "note"]
 
 
-def test_notes_go_to_drafted_sheets_but_not_blind(tmp_path):
+def test_notes_go_to_note_column(tmp_path):
     rows = _rows({b: 2 for b in TEST_BUSINESSES + DEV_BUSINESSES})
     drafts = {r["id"]: r["question"] for r in rows}
     notes = {r["id"]: "khó: th" for r in rows}
-    out = make_sheets(rows, drafts, tmp_path, notes=notes, n_dev=2, n_blind=2)
-    assert all(r["note"] == "" for r in read_sheet(out["blind"]))
-    assert all(r["note"] == "khó: th" for r in read_sheet(out["blind_drafts"]) + read_sheet(out["test_rest"]))
+    out = make_sheets(rows, drafts, tmp_path, notes=notes, n_dev=2)
+    assert all(r["note"] == "khó: th" for r in read_sheet(out["dev"]) + read_sheet(out["test"]))

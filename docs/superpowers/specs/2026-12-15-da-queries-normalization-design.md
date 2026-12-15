@@ -48,12 +48,15 @@ chỉ chứa metric và config; prediction nằm ở `data/` hoặc `outputs/`.
   của nháp, nên nhãn sẽ nghiêng về model viết nháp.
 - Hệ quả: **Claude không được làm baseline** trong bảng kết quả. Hàng "LLM lớn zero-shot + từ điển" (nếu có) dùng model
   của hãng khác.
-- **Chỉ một người gán nhãn**, nên thay cho đồng thuận giữa hai người:
-  1. 50 câu test (ngẫu nhiên, seed 1) gán **trước**, không có nháp.
-  2. 575 câu còn lại gán có nháp.
-  3. Sau ít nhất 7 ngày, gán lại 50 câu ở bước 1 **có nháp**. Chênh lệch giữa hai lần gán cùng câu đo chung độ
-     nhất quán của người gán và mức bị nháp kéo theo. Báo cáo cả số token khác nhau và các ví dụ.
-- README ghi rõ: nhãn do một người gán, có nháp của Claude.
+- **Chỉ một người gán nhãn, mọi câu đều có nháp** (`dev.csv` 100 câu, `test.csv` 625 câu; người gán sửa cột `gold`
+  rồi đặt `done` = 1).
+  - Thứ tự: `dev.csv` trước (cần cho bước chọn cấu hình), `test.csv` gán song song trong lúc chạy dev.
+  - **Nhãn test khóa trước khi chạy test**: mọi câu `done` = 1 trước khi chạy cấu hình nào trên test, và không sửa
+    gold sau khi đã xem output test của model (nếu không, nhãn sẽ nghiêng về model). Sửa nhãn sau đó chỉ khi phát
+    hiện lỗi gán rõ ràng, ghi lại câu nào và lý do.
+  - Bản nháp trước có 50 câu test gán mù để đo mức bị nháp kéo theo; người dùng bỏ bước này (15/12/2026) để kịp tiến
+    độ. Vì vậy độ tin cậy của nhãn chưa được đo; README ghi rõ: nhãn do một người gán, duyệt từ nháp của Claude,
+    chưa đo độ đồng thuận.
 
 ## Thí nghiệm
 
@@ -67,6 +70,14 @@ r16 (tốt nhất), seed 42; cấu hình cuối chạy 3 seed nếu có train.
 | 2 | model giai đoạn A, có từ điển trong prompt | không |
 | 3 | train thêm dữ liệu tổng hợp nghiệp vụ, không từ điển | có |
 | 4 | train thêm dữ liệu tổng hợp nghiệp vụ, có từ điển | có |
+
+Cài đặt cấu hình 1–2 (`vlnorm.da_eval`, notebook `notebooks/kaggle_da.ipynb`):
+- Ô `Từ điển:` chỉ chứa các mục có viết tắt xuất hiện trong câu, dạng `dt = doanh thu / điện thoại; th = tháng / thứ`
+  (nghĩa hay gặp đứng trước). Câu không khớp mục nào nhận `(không có)` y như lúc train, nên cấu hình 1 và 2 chỉ khác
+  nhau ở các câu có khớp (54/100 câu dev). Token khớp khóa cụ thể nhất: `T5/2025` → `t5`, `th7` → `th`.
+- `postprocess` dùng ngưỡng độ dài 2,0 thay cho 1,5: mở rộng viết tắt làm chính gold dài 1,6 lần ở 3/100 câu dev,
+  ngưỡng 1,5 sẽ trả về câu gốc cho output đúng. Output thô được lưu nên đổi ngưỡng chỉ cần chấm lại.
+- Từ điển xây từ chính các business dev, nên mức cải thiện nhờ từ điển trên dev là lạc quan; con số thật là test.
 
 Cấu hình 1–2 làm trước; 3–4 chỉ làm nếu 1–2 cho thấy còn chỗ cải thiện (luật dừng đặt trước khi chạy cấu hình 2 trên test).
 

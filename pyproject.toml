@@ -19,6 +19,7 @@ dependencies = [
     "sentencepiece",
     "pandas",
     "matplotlib",
+    "pyyaml",  # từ điển domains/*.yaml (giai đoạn B)
 ]
 
 [project.optional-dependencies]

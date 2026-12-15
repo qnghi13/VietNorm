@@ -75,3 +75,4 @@ tên sản phẩm cụ thể, tên người, tên đường thì theo phương �
 | 2026-12-15 | `Q1/2026` → `Quý 1/2026` như `th`/`T` (bản nháp đầu ghi giữ nguyên `Q3/2025`) |
 | 2026-12-15 | `T`/`th` đầu câu viết hoa, giữa câu viết thường; thêm dấu theo kiểu mới (`hủy`), dấu kiểu cũ có sẵn giữ nguyên |
 | 2026-12-15 | phương ngữ theo ViLexNorm train: từ địa phương có thật giữ nguyên (`mô`, `rứa`, `chi`, `mần`), biến âm thì sửa (`ni`, `hông`, `dìa`). Bản nháp đầu ghi sai `mô → nào`, `rứa → vậy`, `chi → gì` |
+| 2026-12-15 | sau khi gán dev: xác nhận giữ `mô` (không đổi thành `nào`) dù đọc tự nhiên muốn sửa; ViLexNorm train giữ `mô` 10/10 lần |
