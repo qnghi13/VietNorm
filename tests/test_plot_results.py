@@ -19,8 +19,18 @@ def test_chart_rows_keep_known_models_best_first_and_skip_lai(tmp_path):
     assert rows[1]["err_range"] == [0.60, 0.62]
 
 
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
 def test_main_writes_png(tmp_path):
     _write(tmp_path, "vit5_s42", 0.68)
     out = tmp_path / "chart.png"
-    main(["--results", str(tmp_path), "--split", "test", "--out", str(out)])
-    assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    main(["--results", str(tmp_path), "--split", "test", "--lang", "en", "--out", str(out)])
+    assert out.read_bytes()[:8] == PNG
+
+
+def test_main_default_writes_both_languages(tmp_path):
+    _write(tmp_path, "vit5_s42", 0.68)
+    main(["--results", str(tmp_path), "--split", "test"])
+    assert (tmp_path / "test_err.png").read_bytes()[:8] == PNG
+    assert (tmp_path / "test_err_en.png").read_bytes()[:8] == PNG

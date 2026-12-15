@@ -1,110 +1,128 @@
-# VietNorm: chuẩn hóa văn bản mạng xã hội tiếng Việt bằng LLM nhỏ + QLoRA
+# VietNorm: Vietnamese social-media text normalization with small LLMs + QLoRA
+
+[Tiếng Việt](README.vi.md) · **English**
 
 [![tests](https://github.com/qnghi13/VietNorm/actions/workflows/tests.yml/badge.svg)](https://github.com/qnghi13/VietNorm/actions/workflows/tests.yml)
 [![demo](https://img.shields.io/badge/🤗%20demo-VietNorm-yellow)](https://huggingface.co/spaces/qnghi13/VietNorm)
 [![model](https://img.shields.io/badge/🤗%20model-Gemma--4--E2B%20LoRA%20%2B%20GGUF-blue)](https://huggingface.co/qnghi13/vilexnorm-gemma4-e2b-gguf)
 
-Chuẩn hóa bình luận mạng xã hội tiếng Việt (teencode, viết tắt, thiếu dấu, phương ngữ…) về dạng chuẩn:
+This project normalizes Vietnamese social-media comments (teencode, abbreviations, missing diacritics, dialect words)
+into standard Vietnamese:
 
 ```
 z anh mua dthoai mới cho em nha   →   vậy anh mua điện thoại mới cho em nha
+("so buy me a new phone, okay?")
 ```
 
-Dự án so sánh các baseline seq2seq (BARTpho, ViT5) với LLM nhỏ (Qwen2.5, Qwen3.5, Gemma 4) fine-tune bằng QLoRA trên
-[ViLexNorm (EACL 2024)](https://aclanthology.org/2024.eacl-long.85), với một evaluator mở duy nhất cho mọi model, rồi
-đưa model nhỏ nhất đủ tốt lên một demo chạy miễn phí.
+It compares seq2seq baselines (BARTpho, ViT5) with small LLMs (Qwen2.5, Qwen3.5, Gemma 4) fine-tuned with QLoRA on
+[ViLexNorm (EACL 2024)](https://aclanthology.org/2024.eacl-long.85). Every model is scored by one open evaluator. The
+smallest model that is good enough is deployed as a free demo.
 
 **Demo:** [huggingface.co/spaces/qnghi13/VietNorm](https://huggingface.co/spaces/qnghi13/VietNorm)
 
-## Kết quả chính
+## Main results
 
-- **Gemma-4-E4B + QLoRA đạt ERR 0.843 ± 0.002 trên test** (3 seed). BARTpho-syllable, model tốt nhất của paper, đạt
-  0.643 ± 0.014 khi tái hiện và chấm bằng cùng evaluator.
-- **Model nhỏ ngang model 7B:** Gemma-4-E2B (~2B tham số hiệu dụng) đạt 0.809, ngang Qwen2.5-7B (0.811), và là model
-  chạy trong demo.
-- **Không fine-tune thì LLM tệ hơn để nguyên câu:** Qwen2.5-7B zero-shot có ERR −0.27 trên dev, 5-shot 0.19.
-  Sau QLoRA (2 epoch, ~2 giờ trên một T4) lên 0.78.
+- **Gemma-4-E4B + QLoRA reaches ERR 0.843 ± 0.002 on test** (3 seeds). BARTpho-syllable, the paper's best model,
+  reaches 0.643 ± 0.014 when reproduced and scored with the same evaluator.
+- **A small model matches a 7B one:** Gemma-4-E2B (~2B effective parameters) scores 0.809, on par with Qwen2.5-7B
+  (0.811). It is the model behind the demo.
+- **Without fine-tuning, LLMs are worse than leaving the text unchanged:** Qwen2.5-7B scores ERR −0.27 zero-shot and
+  0.19 five-shot on dev. After QLoRA (2 epochs, ~2 hours on one T4) it reaches 0.78.
 
-![ERR trên test theo model](results/test_err.png)
+![Test ERR by model](results/test_err_en.png)
 
-| model (test, 3 seed) | cách train | ERR | precision | recall |
+| model (test, 3 seeds) | training | ERR | precision | recall |
 |---|---|---|---|---|
 | Gemma-4-E4B-it | QLoRA 4-bit, r=16 | **0.8435 ± 0.0018** | 0.899 | 0.873 |
 | Qwen2.5-7B-Instruct | QLoRA 4-bit, r=16 | 0.8108 ± 0.0033 | 0.873 | 0.838 |
 | Gemma-4-E2B-it (demo) | QLoRA 4-bit, r=16 | 0.8091 ± 0.0022 | 0.872 | 0.842 |
 | Qwen2.5-1.5B-Instruct | QLoRA 4-bit, r=16 | 0.7492 ± 0.0078 | 0.835 | 0.781 |
-| ViT5-base | fine-tune toàn bộ | 0.6833 ± 0.0119 | 0.790 | 0.759 |
-| BARTpho-syllable | fine-tune toàn bộ | 0.6429 ± 0.0145 | 0.767 | 0.743 |
-| giữ nguyên câu (LAI) | — | 0 | — | — |
+| ViT5-base | full fine-tuning | 0.6833 ± 0.0119 | 0.790 | 0.759 |
+| BARTpho-syllable | full fine-tuning | 0.6429 ± 0.0145 | 0.767 | 0.743 |
+| leave-as-is (LAI) | — | 0 | — | — |
 
-Bảng đầy đủ (cả dev, zero/few-shot và các ablation): [results/summary.md](results/summary.md). Mọi prediction,
-metric và config đều được commit trong [results/](results/).
+The full table (dev, zero/few-shot and ablations) is in [results/summary.md](results/summary.md). Every prediction,
+metric and config is committed under [results/](results/).
 
-**Metric.** ERR = (Acc − Acc_LAI) / (1 − Acc_LAI) ở mức âm tiết, sau chuẩn hóa Unicode NFC, phân biệt hoa/thường.
-Giữ nguyên câu (LAI) đã đúng 84.35% token trên dev và 83.77% trên test, nên ERR chỉ đo phần cần sửa. Paper không công bố
-script chấm (BARTpho 0.5774 trong paper), nên chỉ các số chấm bằng evaluator của repo này mới so được với nhau.
+**Metric.** ERR = (Acc − Acc_LAI) / (1 − Acc_LAI), at syllable level, after Unicode NFC normalization, case-sensitive.
+Leaving the text unchanged (LAI) already gets 84.35% of tokens right on dev and 83.77% on test, so ERR measures only
+the part that needs fixing: 0 means no better than doing nothing, 1 means perfect. The paper did not release its
+scoring script (it reports 0.5774 for BARTpho), so only numbers from this repo's evaluator are comparable with each
+other.
 
-**Quy trình.** Chọn cấu hình chỉ trên dev, mỗi cấu hình cuối chạy test đúng một lần, báo trung bình ± độ lệch chuẩn qua
-seed 42/43/44. So sánh hai cấu hình dùng paired bootstrap ([metrics.paired_bootstrap](src/vlnorm/metrics.py)).
-Ngưỡng quyết định (dùng hay bỏ một thay đổi) được ghi ra trước khi chạy.
+**Protocol.** Configurations are selected on dev only. Each final configuration is run on test exactly once, and results
+are reported as mean ± std over seeds 42/43/44. Pairs of configurations are compared with a paired bootstrap
+([metrics.paired_bootstrap](src/vlnorm/metrics.py)). Decision thresholds (whether to keep a change) are written down
+before the run.
 
-## Những gì đã thử mà không giúp
+## What did not help
 
-Phần này quan trọng không kém bảng kết quả: mỗi thí nghiệm có luật quyết định đặt trước, và các kết quả âm được giữ lại.
+These matter as much as the results table: each experiment had a decision rule fixed in advance, and negative results
+are kept.
 
-- **Dữ liệu tổng hợp** ([augment.py](src/vlnorm/augment.py)). Thêm nhiễu (biến dạng âm tiết học từ train, bỏ dấu,
-  lặp ký tự…) vào các token gold giữ nguyên. Với Gemma-4-E2B, ERR dev qua 3 seed là 0.7915 ± 0.0035, so với
-  0.7903 ± 0.0094 khi không tăng cường. Recall tăng và lỗi trên token chưa gặp giảm, nhưng sửa quá tay tăng bù lại,
-  nên theo luật đặt trước thì không dùng.
-- **Output dạng danh sách sửa** (`k → không | dc → được`) thay cho cả câu. Gemma-4-E2B dev giảm từ 0.790 xuống 0.775.
-  Qwen-1.5B tăng nhẹ trên dev (0.725 → 0.732) nhưng giảm trên test.
-- **Model lớn hơn không chắc tốt hơn:** Qwen3.5-9B (dev 0.805, 1 seed, 2.9 giờ train) thấp hơn Gemma-4-E4B (dev 0.814).
+- **Synthetic training data** ([augment.py](src/vlnorm/augment.py)). Noise (syllable deformations learned from train,
+  stripped diacritics, repeated letters…) was added to tokens that the gold labels leave unchanged. For Gemma-4-E2B,
+  dev ERR over 3 seeds was 0.7915 ± 0.0035 with augmentation and 0.7903 ± 0.0094 without. Recall went up and errors on
+  unseen tokens went down, but over-correction rose and cancelled the gain, so by the pre-registered rule it is not
+  used.
+- **Outputting a list of edits** (`k → không | dc → được`) instead of the whole sentence. Gemma-4-E2B dropped from
+  0.790 to 0.775 on dev. Qwen-1.5B rose slightly on dev (0.725 → 0.732) but dropped on test.
+- **A bigger model is not necessarily better:** Qwen3.5-9B (dev 0.805, 1 seed, 2.9 hours of training) scored below
+  Gemma-4-E4B (dev 0.814).
 
-## Phân tích lỗi
+## Error analysis
 
-`python -m vlnorm.error_report --split dev` chia mỗi token sai thành *bỏ sót* (cần sửa mà giữ nguyên), *sửa quá tay*
-(không cần sửa mà sửa) và *sửa sai* (sửa nhưng sai). Báo cáo đầy đủ:
-[results/error_analysis/dev_report.md](results/error_analysis/dev_report.md).
+`python -m vlnorm.error_report --split dev` sorts every wrong token into three kinds: *missed* (needed a fix but was
+left unchanged), *over-corrected* (was already correct but got changed) and *wrong fix* (changed, but to the wrong
+form). Full report, in Vietnamese: [results/error_analysis/dev_report.md](results/error_analysis/dev_report.md).
 
-![Loại lỗi theo model](results/error_analysis/dev_error_kinds.png)
+| model (dev, seed 42) | wrong tokens | missed | over-corrected | wrong fix |
+|---|---|---|---|---|
+| Gemma-4-E4B + QLoRA | 408 | 131 | 82 | 195 |
+| Gemma-4-E2B + QLoRA | 457 | 146 | 90 | 221 |
+| Qwen2.5-7B + QLoRA | 479 | 156 | 92 | 231 |
+| Qwen2.5-1.5B + QLoRA | 594 | 222 | 82 | 290 |
+| ViT5-base | 715 | 257 | 167 | 291 |
+| BARTpho-syllable | 882 | 305 | 261 | 316 |
 
-- LLM + QLoRA **sửa quá tay ít hơn nhiều**: 82 token với Gemma-4-E4B, so với 261 với BARTpho. Seq2seq hay "viết lại"
-  những từ vốn đã đúng.
-- Trong các lỗi bỏ sót và sửa sai của model tốt nhất, 59% rơi vào token mà train chuẩn hóa nhất quán (một cách chiếm
-  ≥ 70%), tức model chưa học hết những gì có sẵn trong dữ liệu. 24% là token chưa gặp, 18% là token mơ hồ.
-- Gán nhãn tay 100 câu lỗi của Qwen2.5-7B: nhiều nhất là từ bị biến dạng (23), nhập nhằng theo ngữ cảnh (22) và
-  **nhãn gold có vấn đề (16)**. Như vậy một phần đáng kể "lỗi" còn lại là nhiễu của nhãn, không phải lỗi của model.
+- LLMs with QLoRA **over-correct much less**: 82 tokens for Gemma-4-E4B against 261 for BARTpho. The seq2seq models
+  tend to rewrite words that were already correct.
+- Of the best model's missed and wrong-fix errors, 59% are on tokens that train normalizes consistently (one form
+  covers ≥ 70% of cases). In other words, the model has not yet learned everything the data already contains. 24% are
+  unseen tokens and 18% are ambiguous ones.
+- In 100 hand-labeled error sentences from Qwen2.5-7B, the most common causes are deliberately deformed words (23),
+  context-dependent ambiguity (22) and **problems with the gold label (16)**. A noticeable share of the remaining
+  "errors" is label noise, not model mistakes.
 
-![ERR theo độ khó của câu](results/error_analysis/dev_err_by_bucket.png)
+## Deployment
 
-## Triển khai
+- **ZeroGPU demo** ([space_app.py](src/vlnorm/space_app.py)): Gemma-4-E2B in NF4 + LoRA on a free Gradio ZeroGPU
+  Space. The base model and adapter are pinned to commits and the adapter is checked against a sha256. The GPU time
+  requested scales with sentence length, and quota or busy errors are shown to the visitor as clear messages.
+- **GGUF on CPU** ([gguf.py](src/vlnorm/gguf.py)). The LoRA is merged and quantized to Q4_K_M (3.3 GB) and served with
+  `llama-server`, with prompts tokenized by the same HF tokenizer used in training. Dev ERR drops by 0.005 against the
+  HF model (the 95% CI includes 0). On a 2-thread CPU, reusing the KV cache of the shared prompt prefix cuts median
+  latency from 5.6 s to 2.8 s ([results/gguf/run3_summary.md](results/gguf/run3_summary.md)).
 
-- **Demo ZeroGPU** ([space_app.py](src/vlnorm/space_app.py)): Gemma-4-E2B NF4 + LoRA trên Gradio ZeroGPU miễn phí.
-  Base và adapter ghim theo commit, adapter kiểm tra sha256. Thời gian GPU xin theo độ dài câu, và lỗi hết quota/bận
-  được báo rõ cho người dùng.
-- **GGUF trên CPU** ([gguf.py](src/vlnorm/gguf.py)). Gộp LoRA, lượng tử Q4_K_M (3.3 GB), chạy bằng `llama-server`
-  với prompt token hóa bằng chính tokenizer HF lúc train. ERR dev giảm 0.005 so với bản HF (CI 95% chứa 0). Trên CPU
-  2 luồng, tái sử dụng KV cache của phần prompt chung đưa độ trễ trung vị từ 5.6 s xuống 2.8 s
-  ([results/gguf/run3_summary.md](results/gguf/run3_summary.md)).
-
-## Cài đặt và tái hiện
+## Setup and reproduction
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 python -c "from vlnorm.data import download_data; download_data()"   # → data/raw/
-pytest                                                                 # test nhanh; pytest -m slow để train thật
+pytest                                                                 # fast suite; pytest -m slow trains for real
 ```
 
-Chấm một file prediction và dựng lại bảng, biểu đồ:
+Score a prediction file and rebuild the table and chart:
 
 ```bash
 python -m vlnorm.evaluate --split dev --pred results/gemma4-e2b_r16_s42/dev.jsonl
 python -m vlnorm.summary         # → results/summary.md
-python -m vlnorm.plot_results    # → results/test_err.png
+python -m vlnorm.plot_results    # → results/test_err.png, results/test_err_en.png
 ```
 
-Train và chạy model (GPU 4 GB đủ cho model ≤1.5B; model lớn hơn chạy bằng `notebooks/kaggle_*.ipynb` trên Kaggle 2×T4):
+Train and run models. A 4 GB GPU is enough for models up to 1.5B; larger ones run on Kaggle 2×T4 with
+`notebooks/kaggle_*.ipynb`.
 
 ```bash
 # QLoRA
@@ -119,34 +137,37 @@ python -m vlnorm.train_seq2seq --model vinai/bartpho-syllable --seed 42 --out re
 python -m vlnorm.infer_llm --model Qwen/Qwen2.5-7B-Instruct --split dev --few_shot 5 --load_in_4bit --out results/qwen7b_5shot
 ```
 
-Mọi model, dù là seq2seq hay LLM, đều xuất cùng một định dạng (`{"id", "pred", "raw"}` mỗi câu) và được chấm bởi cùng
-một evaluator. `raw` giữ output gốc của model, nên khi đổi bước hậu xử lý có thể chấm lại mà không cần sinh lại
-(`python -m vlnorm.rescore`).
+Every model, seq2seq or LLM, writes the same format (`{"id", "pred", "raw"}` per sentence) and is scored by the same
+evaluator. `raw` keeps the model's unprocessed output, so a change to post-processing can be re-scored without
+generating again (`python -m vlnorm.rescore`).
 
-## Cấu trúc
+## Layout
 
 ```
-src/vlnorm/   align · metrics · evaluate · summary · plot_results · error_report    chấm điểm, báo cáo
-              data · prompts · train_seq2seq · train_lora · infer_llm · augment      dữ liệu, train, sinh
-              gguf · serving · space_app · demo_app · demo_bundle                    triển khai
-tests/        test cho từng module (CI chạy bộ test nhanh; `pytest -m slow` train thật)
-notebooks/    EDA, phân tích lỗi, các notebook Kaggle chạy thí nghiệm
-results/      prediction, metric, config của mọi run
-demo/         trang web demo, model card, file cho HF Space
+src/vlnorm/   align · metrics · evaluate · summary · plot_results · error_report    scoring, reports
+              data · prompts · train_seq2seq · train_lora · infer_llm · augment      data, training, generation
+              gguf · serving · space_app · demo_app · demo_bundle                    deployment
+tests/        tests per module (CI runs the fast suite; `pytest -m slow` trains for real)
+notebooks/    EDA, error analysis, Kaggle notebooks that run the experiments
+results/      predictions, metrics and configs of every run
+demo/         demo web page, model card, HF Space files
 ```
 
-## Tiếp theo
+Code comments, docstrings and generated reports are in Vietnamese.
 
-Giai đoạn B: viết tắt chuyên ngành (`dt` = doanh thu hay điện thoại?), với tập test tự gán nhãn và từ điển ngành đưa
-vào prompt. Prompt đã chừa sẵn chỗ cho từ điển. Kế hoạch: [PLAN-vilexnorm.md](PLAN-vilexnorm.md).
+## Next
+
+Phase B: domain abbreviations (does `dt` mean *doanh thu*, "revenue", or *điện thoại*, "phone"?), with a hand-labeled
+test set and a domain glossary injected into the prompt. The prompt already has a slot reserved for the glossary.
+Plan (in Vietnamese): [PLAN-vilexnorm.md](PLAN-vilexnorm.md).
 
 ## License
 
 - Code: MIT.
-- Dữ liệu ViLexNorm và mọi model train trên nó: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-  (không dùng cho mục đích thương mại).
+- The ViLexNorm data and every model trained on it: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+  (non-commercial use only).
 
-Dữ liệu từ paper:
+Dataset paper:
 
 ```bibtex
 @inproceedings{nguyen-etal-2024-vilexnorm,
