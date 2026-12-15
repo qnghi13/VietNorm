@@ -22,6 +22,7 @@ CUDA_VISIBLE_DEVICES="" pytest -m slow tests/test_train_seq2seq_smoke.py   # tin
 
 python -m vlnorm.evaluate --split dev --pred results/<run>/dev.jsonl
 python -m vlnorm.summary                        # rebuild results/summary.md from results/*/{dev,test}_metrics.json
+python -m vlnorm.plot_results                   # README chart results/test_err.png (only configs listed in plot_results.LABELS)
 python -m vlnorm.rescore results/<run> ...      # re-apply postprocess to saved `raw` and re-score (no regeneration)
 python -m vlnorm.error_report --split dev       # error analysis → results/error_analysis/<split>_report.{md,json}
 python -m vlnorm.sample_errors --split dev --pred results/<run>/dev.jsonl --n 100 --seed 0 --out <csv>   # sentences to hand-label

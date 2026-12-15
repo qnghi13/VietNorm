@@ -21,7 +21,9 @@ from vlnorm.errors import BUCKETS, TokenError, case_only, change_bucket, token_e
 from vlnorm.io_utils import read_preds
 from vlnorm.metrics import score
 
-DEFAULT_RUNS = ["qwen7b_r16_s42", "qwen1.5b_r16_s42", "vit5_s42", "bartpho_s42"]
+DEFAULT_RUNS = [
+    "gemma4-e4b_r16_s42", "gemma4-e2b_r16_s42", "qwen7b_r16_s42", "qwen1.5b_r16_s42", "vit5_s42", "bartpho_s42",
+]
 KINDS = ["bo_sot", "sua_qua_tay", "sua_sai"]
 
 

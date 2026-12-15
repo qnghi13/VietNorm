@@ -6,23 +6,119 @@
     "case_only": 2
   },
   "comparisons": {
+    "gemma4-e2b_r16_s42": {
+      "both": 260,
+      "only_a": 72,
+      "only_b": 152
+    },
+    "qwen7b_r16_s42": {
+      "both": 241,
+      "only_a": 91,
+      "only_b": 159
+    },
     "qwen1.5b_r16_s42": {
-      "both": 319,
-      "only_a": 81,
-      "only_b": 233
+      "both": 257,
+      "only_a": 75,
+      "only_b": 295
     },
     "vit5_s42": {
-      "both": 316,
-      "only_a": 84,
-      "only_b": 394
+      "both": 255,
+      "only_a": 77,
+      "only_b": 455
     },
     "bartpho_s42": {
-      "both": 317,
-      "only_a": 83,
-      "only_b": 486
+      "both": 260,
+      "only_a": 72,
+      "only_b": 543
     }
   },
   "runs": {
+    "gemma4-e4b_r16_s42": {
+      "err": 0.8455095393206143,
+      "wrong": 332,
+      "kinds": {
+        "bo_sot": 129,
+        "sua_qua_tay": 62,
+        "sua_sai": 141
+      },
+      "tone_only": 1,
+      "case_only": 14,
+      "need_errors": 270,
+      "need_familiarity": {
+        "la": 77,
+        "mo_ho": 59,
+        "quen": 134
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.8151515151515157,
+          "accuracy": 0.9880952380952381
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.8726790450928384,
+          "accuracy": 0.9806334476497882
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.8413461538461537,
+          "accuracy": 0.9608076009501187
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.8320493066255777,
+          "accuracy": 0.9261517615176151
+        }
+      }
+    },
+    "gemma4-e2b_r16_s42": {
+      "err": 0.8082829222894371,
+      "wrong": 412,
+      "kinds": {
+        "bo_sot": 141,
+        "sua_qua_tay": 70,
+        "sua_sai": 201
+      },
+      "tone_only": 2,
+      "case_only": 13,
+      "need_errors": 342,
+      "need_familiarity": {
+        "la": 108,
+        "mo_ho": 66,
+        "quen": 168
+      },
+      "buckets": {
+        "0–10%": {
+          "sentences": 259,
+          "tokens": 5124,
+          "err": 0.7999999999999996,
+          "accuracy": 0.9871194379391101
+        },
+        "10–20%": {
+          "sentences": 458,
+          "tokens": 4957,
+          "err": 0.8554376657824938,
+          "accuracy": 0.978010893685697
+        },
+        "20–30%": {
+          "sentences": 147,
+          "tokens": 1684,
+          "err": 0.795673076923077,
+          "accuracy": 0.9495249406175772
+        },
+        ">30%": {
+          "sentences": 181,
+          "tokens": 1476,
+          "err": 0.765793528505393,
+          "accuracy": 0.8970189701897019
+        }
+      }
+    },
     "qwen7b_r16_s42": {
       "err": 0.8138669148441134,
       "wrong": 400,

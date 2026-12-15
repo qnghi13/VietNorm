@@ -1,0 +1,39 @@
+# Bộ test nhanh (`pytest`, không gồm -m slow) trên CPU, có tải dữ liệu ViLexNorm để chạy cả test đánh dấu `data`.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints-kaggle.txt
+
+      - name: Cài đặt (torch bản CPU, thư viện HF ghim như local)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,demo,space]" -c constraints-kaggle.txt
+
+      - name: Tải dữ liệu ViLexNorm
+        run: python -c "from vlnorm.data import download_data; download_data()"
+
+      - name: pytest
+        run: pytest -q
