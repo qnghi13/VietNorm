@@ -84,18 +84,20 @@ def prepare_kbit(model):
     return model
 
 
-def to_prompt_completion(pair: Pair, output_format: str) -> dict:
+def to_prompt_completion(pair: Pair, output_format: str, glossary: str | None = None) -> dict:
     """Tách hội thoại SFT thành prompt (system + user) và completion (assistant).
     Với dạng này TRL chỉ tính loss trên completion."""
-    messages = build_sft_example(pair, output_format)["messages"]
+    messages = build_sft_example(pair, output_format, glossary)["messages"]
     # TRL truyền cột "chat_template_kwargs" của từng ví dụ vào apply_chat_template
     return {"prompt": messages[:-1], "completion": messages[-1:], "chat_template_kwargs": CHAT_TEMPLATE_KWARGS}
 
 
-def read_extra(path: Path) -> list[Pair]:
-    """Dữ liệu tổng hợp (Task 9): JSONL mỗi dòng {"original", "normalized"}."""
+def read_extra(path: Path, use_glossary: bool = True) -> list[tuple[Pair, str | None]]:
+    """Dữ liệu tổng hợp: JSONL mỗi dòng {"original", "normalized", "glossary"?}. "glossary" (giai đoạn B, da_synth)
+    là nội dung ô "Từ điển"; thiếu, null hoặc use_glossary=False → ô trống như giai đoạn A."""
     with open(path, encoding="utf-8") as f:
-        return [Pair(r["original"], r["normalized"]) for r in map(json.loads, f) if r]
+        rows = [r for r in map(json.loads, f) if r]
+    return [(Pair(r["original"], r["normalized"]), r.get("glossary") if use_glossary else None) for r in rows]
 
 
 def sft_config(args: argparse.Namespace, use_bf16: bool) -> SFTConfig:
@@ -143,6 +145,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--load_in_4bit", action="store_true", help="QLoRA; bỏ cờ này = LoRA trên model bf16/fp16")
     ap.add_argument("--max_train", type=int)
     ap.add_argument("--extra_train", type=Path, action="append", default=[], help="JSONL dữ liệu tổng hợp (lặp lại được)")
+    ap.add_argument("--no_extra_glossary", action="store_true",
+                    help="bỏ trường glossary của --extra_train, ô từ điển luôn trống (giai đoạn B, cấu hình 3)")
     ap.add_argument("--max_steps", type=int, help="tổng số bước train (thay cho --epochs); giữ bằng run gốc khi thêm --extra_train")
     ap.add_argument("--save_steps", type=int, help="lưu checkpoint mỗi N bước để train tiếp nếu bị ngắt; mặc định không lưu")
     ap.add_argument("--keep_ckpt", action="store_true", help="giữ <out>/checkpoints/ sau khi train xong")
@@ -154,11 +158,12 @@ def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     set_seed(args.seed)
 
-    pairs = load_split("train")[: args.max_train]
-    n_real = len(pairs)
+    examples: list[tuple[Pair, str | None]] = [(p, None) for p in load_split("train")[: args.max_train]]
+    n_real = len(examples)
     for path in args.extra_train:
-        pairs += read_extra(path)
-    dataset = Dataset.from_list([to_prompt_completion(p, args.output_format) for p in pairs])
+        examples += read_extra(path, use_glossary=not args.no_extra_glossary)
+    pairs = [p for p, _ in examples]
+    dataset = Dataset.from_list([to_prompt_completion(p, args.output_format, g) for p, g in examples])
 
     tokenizer = load_tokenizer(args.model)
     if tokenizer.pad_token is None:
@@ -216,6 +221,7 @@ def main(argv: list[str] | None = None) -> None:
             "resumed_from_step": int(Path(resume).name.split("-")[-1]) if resume else None,
             "n_train": len(pairs),
             "n_extra": len(pairs) - n_real,  # số cặp tổng hợp (--extra_train)
+            "n_with_glossary": sum(g is not None for _, g in examples),
             "trainable_params": trainable,
             "lora_target_modules": lora_modules(model),
             "total_params": total,

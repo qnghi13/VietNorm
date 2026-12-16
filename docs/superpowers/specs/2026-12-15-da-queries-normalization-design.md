@@ -81,6 +81,42 @@ Cài đặt cấu hình 1–2 (`vlnorm.da_eval`, notebook `notebooks/kaggle_da.i
 
 Cấu hình 1–2 làm trước; 3–4 chỉ làm nếu 1–2 cho thấy còn chỗ cải thiện (luật dừng đặt trước khi chạy cấu hình 2 trên test).
 
+### Kết quả dev cấu hình 1–2 (seed 42, 2026-12-15)
+
+Từ điển giúp cả hai model: E2B 0,607 → 0,704, E4B 0,647 → 0,743 (paired bootstrap +0,097, CI không chứa 0). Viết
+tắt một nghĩa gần như hết lỗi (95–98%). Lỗi còn lại của E4B có từ điển (85 token): **61 token nằm ở 19 câu viết
+không dấu toàn bộ** (ERR 0,66 so với 0,84 ở câu có dấu; sai kiểu `ban → bạn` thay vì `bán`, `dem → đêm` thay vì `đếm`),
+khoảng 10 token là `T`/`Th` + tháng/năm hiểu thành "thứ" hoặc để nguyên. → còn chỗ cải thiện, làm cấu hình 3–4.
+
+### Cấu hình 3–4: dữ liệu và luật quyết định (đặt 2026-12-16, trước mọi lần chạy trên test)
+
+**Dữ liệu tổng hợp** (`python -m vlnorm.da_synth`), chỉ từ ViLexNorm train, câu của business dev (trừ 100 câu dev
+đã gán) và rulebook:
+- S1: 1500 câu ViLexNorm train bỏ dấu toàn bộ ở phía `original`, giữ nguyên `normalized` (nhãn luôn đúng).
+- S2: câu hỏi nghiệp vụ **sạch** lấy tự động trong 275 câu chưa gán của business dev, thay cho câu sinh từ mẫu viết tay.
+  Câu sạch = có dấu và mọi từ là từ thật (có trong phía normalized của train ≥ 3 lần hoặc trong rulebook, train sửa
+  nó < 30% số lần gặp, không phải khóa từ điển); trên 100 câu dev đã gán, mọi câu lọt bộ lọc đều thật sự sạch (19/19).
+  Bỏ câu gần trùng câu dev (độ trùng từ, bỏ dấu, ≥ 0,5) để dev không bị thổi phồng vì model đã thấy câu gần giống:
+  71 câu sạch → 45 câu. Mỗi câu: 1 bản giữ nguyên + tối đa 5 bản nhiễu (viết tắt ngược theo từ điển, rồi bỏ dấu toàn
+  câu hoặc teencode theo bảng biến thể của train, augment v2a). Tổng S2: 270 dòng, 152 dòng có ô từ điển.
+- Câu hỏi của S2 vẫn cùng business với dev (khác câu), nên dev vẫn hơi lạc quan cho cấu hình 3–4; test thì không.
+- Không dùng nháp của Claude làm nhãn train: nhãn test cũng đi từ nháp Claude, train trên đó sẽ làm model học phong
+  cách nháp và thổi phồng điểm test.
+
+**Train:** Gemma-4-E2B r16 từ model gốc, ViLexNorm train + S1 + S2, cùng công thức giai đoạn A (2 epoch trên toàn bộ dữ liệu; notebook `notebooks/kaggle_da_train.ipynb`). Cấu hình 4: ô từ điển
+của câu S2 điền như lúc suy luận; cấu hình 3: luôn trống. Làm cấu hình 4 trước; cấu hình 3 chỉ là ablation khi 4 đạt.
+
+**Luật** (so với cấu hình 2 như đã chạy: không thêm luật viết tay cho `T`/`Th` ngày tháng; mọi số trên 100 câu dev):
+1. Sàng lọc seed 42: ERR(4) − ERR(2) ≥ +0,03 thì train thêm seed 43, 44; không đạt thì dừng, cấu hình 2 là cuối.
+2. Chọn cấu hình 4 làm hệ thống đề xuất nếu cả ba điều kiện đều đúng, trung bình 3 seed (cấu hình 2 cũng chạy với
+   adapter giai đoạn A seed 43, 44 để so cùng seed):
+   - ERR(4) − ERR(2) ≥ +0,03;
+   - ERR trên ViLexNorm dev ≥ 0,7903 − 0,010 (không quên kỹ năng giai đoạn A);
+   - số token sửa quá tay trên câu sạch ≤ của cấu hình 2 + 5.
+3. E4B chỉ train cấu hình 4 nếu E2B được chọn.
+4. Trên test báo cáo mọi cấu hình đã chạy (1, 2, và 4 nếu có train), không chỉ cấu hình được chọn. Test chỉ chạy khi
+   `test.csv` đã `done` hết; sau đó không chỉnh từ điển, prompt hay ngưỡng nữa.
+
 Metric:
 - ERR, P, R bằng evaluator hiện có (`metrics.score`), trên cả 625 câu và riêng câu có lỗi / câu sạch.
 - Sửa quá tay trên câu sạch (số token), và số câu đổi tên hàng / mã / số (đếm tay trên các câu bị sửa quá tay).

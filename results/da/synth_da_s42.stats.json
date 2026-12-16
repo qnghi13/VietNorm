@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "n_rows": 1770,
+  "by_source": {
+    "s1": 1500,
+    "s2_keep": 45,
+    "s2_teencode": 133,
+    "s2_strip": 92
+  },
+  "pool": 275,
+  "clean": 71,
+  "clean_after_dedup": 45,
+  "dup_threshold": 0.5,
+  "s2_with_glossary": 152,
+  "s2_teencode": 133,
+  "s2_abbreviated_spans": 198,
+  "s2_strip": 92,
+  "n_s1": 1500,
+  "variants": 5
+}

@@ -189,3 +189,23 @@ def test_sft_config_max_steps():
     config = sft_config(parse_args(base + ["--max_steps", "1048"]), use_bf16=False)
     assert config.max_steps == 1048 and config.num_train_epochs == 2
     assert sft_config(parse_args(base), use_bf16=False).max_steps == -1  # mặc định: train theo số epoch như cũ
+
+
+def test_prompt_completion_glossary_slot():
+    row = to_prompt_completion(Pair("dthu bn", "doanh thu bao nhiêu"), "sentence", glossary="dthu = doanh thu")
+    assert row["prompt"][1]["content"] == "Từ điển: dthu = doanh thu\nCâu: dthu bn"
+    # không truyền glossary → prompt giai đoạn A, không đổi
+    assert to_prompt_completion(Pair("k", "không"), "sentence")["prompt"][1]["content"] == "Từ điển: (không có)\nCâu: k"
+
+
+def test_read_extra_glossary_field(tmp_path):
+    from vlnorm.train_lora import read_extra
+
+    p = tmp_path / "x.jsonl"
+    rows = [{"original": "dthu", "normalized": "doanh thu", "glossary": "dthu = doanh thu"},
+            {"original": "k", "normalized": "không", "glossary": None},
+            {"original": "ko", "normalized": "không"}]  # file cũ không có trường glossary
+    p.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+    assert [g for _, g in read_extra(p)] == ["dthu = doanh thu", None, None]
+    assert [g for _, g in read_extra(p, use_glossary=False)] == [None, None, None]
+    assert read_extra(p)[0][0] == Pair("dthu", "doanh thu")

@@ -92,10 +92,10 @@ def apply_edits(original: str, edits: str) -> str:
     return " ".join(tokens)
 
 
-def build_sft_example(pair: Pair, output_format: str = "sentence") -> dict:
-    """{"messages": [system, user, assistant]} để train SFT."""
+def build_sft_example(pair: Pair, output_format: str = "sentence", glossary: str | None = None) -> dict:
+    """{"messages": [system, user, assistant]} để train SFT. `glossary`: nội dung ô "Từ điển" (giai đoạn B)."""
     answer = pair.normalized if output_format == "sentence" else format_edits(pair.original, pair.normalized)
-    messages = build_messages(pair.original, output_format=output_format)
+    messages = build_messages(pair.original, glossary=glossary, output_format=output_format)
     return {"messages": messages + [{"role": "assistant", "content": answer}]}
 
 
