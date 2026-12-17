@@ -117,6 +117,17 @@ của câu S2 điền như lúc suy luận; cấu hình 3: luôn trống. Làm c
 4. Trên test báo cáo mọi cấu hình đã chạy (1, 2, và 4 nếu có train), không chỉ cấu hình được chọn. Test chỉ chạy khi
    `test.csv` đã `done` hết; sau đó không chỉnh từ điển, prompt hay ngưỡng nữa.
 
+**Kết quả sàng lọc seed 42** (`notebooks/kaggle_da_train.ipynb`, 2026-12-16): **đạt** → train seed 43, 44
+(`notebooks/kaggle_da_train_seeds.ipynb`, cùng file `da_s42.jsonl`, chỉ đổi seed train).
+- Cấu hình 4 ERR 0,861 [0,75; 0,94] so với cấu hình 2 0,704: +0,157 [+0,082; +0,234] (paired bootstrap 2000 vòng).
+- Phần tăng nằm đúng chỗ dữ liệu tổng hợp nhắm tới: token cần sửa trong 19 câu không dấu đúng 114 → 152/181;
+  viết tắt có trong từ điển 68 → 79/81 (nhập nhằng như `T`/`Th` 64% → 94%); token khác 60 → 65/69.
+- Phần tăng không dồn vào câu dev giống câu nguồn S2: chia theo độ trùng từ với câu S2 gần nhất, câu trùng < 0,3
+  tăng 24 token, 0,3–0,4 tăng 18, 0,4–0,5 tăng 9, ≥ 0,5 (3 câu) tăng 1.
+- ViLexNorm dev 0,7959 (giai đoạn A seed 42: 0,7860) — không quên. Sửa quá tay câu sạch 2 token, bằng cấu hình 2.
+- Train 1268 bước (2 epoch trên 10142 câu), 1,36 giờ trên T4; chạy lại cấu hình 1–2 seed 42 ra đúng ERR cũ.
+- Cấu hình 1 / 2 seed 43: 0,601 / 0,695; seed 44: 0,653 / 0,680 (trung bình 3 seed cấu hình 2: 0,693).
+
 Metric:
 - ERR, P, R bằng evaluator hiện có (`metrics.score`), trên cả 625 câu và riêng câu có lỗi / câu sạch.
 - Sửa quá tay trên câu sạch (số token), và số câu đổi tên hàng / mã / số (đếm tay trên các câu bị sửa quá tay).
