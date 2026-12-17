@@ -128,6 +128,25 @@ của câu S2 điền như lúc suy luận; cấu hình 3: luôn trống. Làm c
 - Train 1268 bước (2 epoch trên 10142 câu), 1,36 giờ trên T4; chạy lại cấu hình 1–2 seed 42 ra đúng ERR cũ.
 - Cấu hình 1 / 2 seed 43: 0,601 / 0,695; seed 44: 0,653 / 0,680 (trung bình 3 seed cấu hình 2: 0,693).
 
+**Kết quả bước 2, trung bình 3 seed** (`notebooks/kaggle_da_train_seeds.ipynb`, 2026-12-17): **chọn cấu hình 4**
+(E2B). Điều 3 chỉ *cho phép* train E4B; quyết định 2026-12-17 là **không train E4B và không chạy cấu hình 3**, dừng
+train ở đây. Hệ thống đề xuất: E2B cấu hình 4 (cũng hợp với demo nhỏ). Trên test chạy cấu hình 1, 2 và 4 của E2B
+(3 seed), cộng cấu hình 1–2 của E4B seed 42 (đã chạy trên dev), như điều 4.
+
+| seed | cấu hình 1 | cấu hình 2 | cấu hình 4 | 4 − 2 (paired bootstrap, CI 95%) | ViLexNorm dev (A → 4) | quá tay câu sạch (2 → 4) |
+|---|---|---|---|---|---|---|
+| 42 | 0,607 | 0,704 | 0,861 | +0,157 [+0,082; +0,234] | 0,786 → 0,796 | 2 → 2 |
+| 43 | 0,601 | 0,695 | 0,867 | +0,172 [+0,088; +0,250] | 0,784 → 0,793 | 2 → 4 |
+| 44 | 0,653 | 0,680 | 0,867 | +0,187 [+0,054; +0,302] | 0,801 → 0,801 | 2 → 1 |
+| **TB ± std** | 0,620 ± 0,028 | 0,693 ± 0,012 | **0,865 ± 0,004** | **+0,172** | 0,790 → **0,797 ± 0,004** | 2,0 → 2,3 |
+
+- Ba điều kiện đều đạt: +0,172 ≥ +0,03; 0,797 ≥ 0,7803; 2,3 ≤ 2,0 + 5.
+- Cấu hình 4 ổn định giữa các seed hơn hẳn (std 0,004 so với 0,012). P 0,886, R 0,900; viết tắt nhập nhằng đúng 94% ở
+  cả 3 seed.
+- Sửa quá tay trên mọi câu tăng 7,7 → 11,7 token (cộng 3 seed: 23 → 35). Phần tăng chủ yếu là `huỷ → hủy` (4 → 8 lần,
+  chỉ khác vị trí dấu thanh) và tên riêng không dấu được thêm dấu (`Ong`, `Sua`, `Tho`, `dac`), điều mà quy tắc gán nhãn
+  giữ nguyên.
+
 Metric:
 - ERR, P, R bằng evaluator hiện có (`metrics.score`), trên cả 625 câu và riêng câu có lỗi / câu sạch.
 - Sửa quá tay trên câu sạch (số token), và số câu đổi tên hàng / mã / số (đếm tay trên các câu bị sửa quá tay).
