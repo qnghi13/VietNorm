@@ -57,7 +57,12 @@ Ví dụ: `nuoc mam Nam Ngu`, `sua bot so 2`, `duong Nguyen Van Linh`.
 - Phương án B (không chọn): thêm dấu cho cả tên riêng khi chắc chắn (`Nam Ngư`, `Nguyễn Văn Linh`).
 
 Ranh giới: tên nhóm hàng / loại hàng là danh từ chung (`sữa bột`, `bỉm`, `thuốc kê đơn`) thì thêm dấu; tên thương hiệu,
-tên sản phẩm cụ thể, tên người, tên đường thì theo phương án đã chọn.
+tên người, tên đường thì theo phương án đã chọn.
+
+**Trong tên một mặt hàng cụ thể** (từ 2026-12-20): chỉ giữ nguyên phần thương hiệu / tên riêng; các từ tiếng Việt thông
+thường trong tên (loại hàng, quy cách đóng gói, món) vẫn thêm dấu. Ví dụ tự đặt: `Minacol Extra hop 12 vi x 10 vien` →
+`Minacol Extra hộp 12 vỉ x 10 viên`, `banh mi Sen Vang` → `bánh mì Sen Vang`, `ga ran sot cay` → `gà rán sốt cay`.
+Lý do: các câu khác trong dữ liệu viết cùng mặt hàng có dấu ở phần quy cách, nên tên có dấu là tên agent sẽ gặp.
 
 ## 4. Ghi chú khi gán
 
@@ -76,3 +81,4 @@ tên sản phẩm cụ thể, tên người, tên đường thì theo phương �
 | 2026-12-15 | `T`/`th` đầu câu viết hoa, giữa câu viết thường; thêm dấu theo kiểu mới (`hủy`), dấu kiểu cũ có sẵn giữ nguyên |
 | 2026-12-15 | phương ngữ theo ViLexNorm train: từ địa phương có thật giữ nguyên (`mô`, `rứa`, `chi`, `mần`), biến âm thì sửa (`ni`, `hông`, `dìa`). Bản nháp đầu ghi sai `mô → nào`, `rứa → vậy`, `chi → gì` |
 | 2026-12-15 | sau khi gán dev: xác nhận giữ `mô` (không đổi thành `nào`) dù đọc tự nhiên muốn sửa; ViLexNorm train giữ `mô` 10/10 lần |
+| 2026-12-20 | khi duyệt test: trong tên mặt hàng, giữ phần thương hiệu / tên riêng, thêm dấu cho từ chung (`hộp`, `viên`, `gói`, `bánh`, `sữa đặc`); sửa theo đó 7 câu test và 1 câu dev. Từ địa phương có thật vẫn giữ (`mô`, `rứa`, `mần`, `chừ`, `bây chừ`), như dev |

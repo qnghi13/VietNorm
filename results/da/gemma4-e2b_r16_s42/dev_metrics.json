@@ -1,26 +1,26 @@
 {
-  "accuracy": 0.8966613672496025,
-  "lai_accuracy": 0.7368839427662957,
-  "err": 0.6072507552870091,
+  "accuracy": 0.895866454689984,
+  "lai_accuracy": 0.7352941176470589,
+  "err": 0.6066066066066064,
   "precision": 0.7275862068965517,
-  "recall": 0.6374622356495468,
+  "recall": 0.6336336336336337,
   "n_tokens": 1258,
   "err_ci": [
-    0.5169230769230769,
+    0.5166163141993957,
     0.6916666666666665
   ],
   "n_sentences": 100,
   "noisy": {
-    "accuracy": 0.8454106280193237,
-    "lai_accuracy": 0.6002415458937198,
-    "err": 0.6132930513595166,
+    "accuracy": 0.8442028985507246,
+    "lai_accuracy": 0.5978260869565217,
+    "err": 0.6126126126126126,
     "precision": 0.7326388888888888,
-    "recall": 0.6374622356495468,
+    "recall": 0.6336336336336337,
     "n_tokens": 828,
     "n_sentences": 71
   },
   "overcorrection": {
-    "tokens": 10,
+    "tokens": 9,
     "clean_tokens": 2,
     "clean_sentences": 2,
     "n_clean_sentences": 29
@@ -35,6 +35,6 @@
       "n": 44
     }
   },
-  "glossary_coverage": 0.283987915407855,
-  "sheet_sha256": "7924ab907e7e81558406ae77fe0800f7c174b9cae999d12143b045e9f6b70069"
+  "glossary_coverage": 0.2822822822822823,
+  "sheet_sha256": "46020572023c4f6cd21c2a8cb0f6bf5ff59e42ba240a62afa01cecdec1a6ff76"
 }

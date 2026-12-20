@@ -147,6 +147,18 @@ train ở đây. Hệ thống đề xuất: E2B cấu hình 4 (cũng hợp với
   chỉ khác vị trí dấu thanh) và tên riêng không dấu được thêm dấu (`Ong`, `Sua`, `Tho`, `dac`), điều mà quy tắc gán nhãn
   giữ nguyên.
 
+**Chấm lại dev sau khi sửa 1 nhãn (2026-12-20).** Lúc duyệt test có thêm quy tắc cho tên mặt hàng (giữ thương hiệu,
+thêm dấu cho từ chung; `docs/annotation-guidelines.md`, nhật ký 2026-12-20), nên 1 câu dev được sửa theo
+(`Sua dac Ong Tho` → `Sữa đặc Ong Tho`). Mọi run dev được chấm lại bằng `da_eval score` (không sinh lại; metrics mang
+sha256 sheet mới, config vẫn ghi sheet lúc chạy). Kết luận không đổi: cấu hình 1 / 2 / 4 trung bình 3 seed
+0,620 / 0,693 / **0,871 ± 0,005**, 4 − 2 = +0,178 (từng seed +0,159 / +0,183 / +0,192, CI đều không chứa 0); từ điển
+E2B / E4B seed 42 +0,099 / +0,096; sửa quá tay câu sạch không đổi.
+
+**Khóa test (2026-12-20).** `test.csv` 625 câu, `done` hết, sha256 `0d0e282f0c59…`. Người gán sửa nháp ở 9 câu; sau khi
+đối chiếu quy tắc: 4 câu đổi từ địa phương (`mô`, `rứa`, `mần`, `chừ`) được trả về nháp (quy tắc giữ như ViLexNorm),
+5 câu tên mặt hàng giữ cách sửa của người gán và thành quy tắc mới, áp thêm cho 2 câu test. Từ đây không sửa gold test.
+Dev sau khi sửa: sha256 `46020572023c…`.
+
 Metric:
 - ERR, P, R bằng evaluator hiện có (`metrics.score`), trên cả 625 câu và riêng câu có lỗi / câu sạch.
 - Sửa quá tay trên câu sạch (số token), và số câu đổi tên hàng / mã / số (đếm tay trên các câu bị sửa quá tay).
