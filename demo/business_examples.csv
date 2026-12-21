@@ -1,0 +1,13 @@
+﻿id,original,gold,done,note
+b01,dt thang nay cua shop tang bao nhieu % so voi thang truoc,doanh thu tháng này của shop tăng bao nhiêu % so với tháng trước,1,dt nhập nhằng (doanh thu); cả câu không dấu
+b02,top 5 sp ban chay nhat th7/2025 la gi,top 5 sản phẩm bán chạy nhất tháng 7/2025 là gì,1,mốc thời gian th7/2025; không dấu
+b03,Dthu cn Thu Duc tuan roi dc bnhiu,Doanh thu chi nhánh Thu Duc tuần rồi được bao nhiêu,1,cn = chi nhánh; tên riêng không dấu giữ nguyên (mục 3); hoa đầu câu theo Dthu
+b04,kh nao mua nhiu nhat thang 9 z,khách hàng nào mua nhiều nhất tháng 9 vậy,1,"kh nhập nhằng (khách hàng); teencode nhiu, z"
+b05,tong tien ck cua đh hnay la bn,tổng tiền chuyển khoản của đơn hàng hôm nay là bao nhiêu,1,"ck, đh, bn nhập nhằng; hnay"
+b06,cn tuan truoc ban dc bao nhieu don,chủ nhật tuần trước bán được bao nhiêu đơn,1,cn = chủ nhật (đối lập với b03)
+b07,ln gộp T5/2025 có cao hơn T4/2025 ko,lợi nhuận gộp tháng 5/2025 có cao hơn tháng 4/2025 không,1,T5/T4 giữa câu → tháng viết thường; ko
+b08,sl ton cua nuoc suoi Lotuz chai 500ml con bnhiu thung,số lượng tồn của nước suối Lotuz chai 500ml còn bao nhiêu thùng,1,"tên hàng: giữ thương hiệu Lotuz, thêm dấu từ chung; 500ml giữ nguyên"
+b09,ncc nao giao hang tre nhieu nhat nam nay,nhà cung cấp nào giao hàng trễ nhiều nhất năm nay,1,ncc; không dấu
+b10,tb mỗi đơn khách trả bn tiền,trung bình mỗi đơn khách trả bao nhiêu tiền,1,"tb nhập nhằng (trung bình), bn nhập nhằng"
+b11,sp nào đang gg mà vẫn bán k chạy,sản phẩm nào đang giảm giá mà vẫn bán không chạy,1,"gg, teencode k"
+b12,nv nao ban dc nhieu dh nhat thang 11,nhân viên nào bán được nhiều đơn hàng nhất tháng 11,1,dh nhập nhằng (đơn hàng); không dấu

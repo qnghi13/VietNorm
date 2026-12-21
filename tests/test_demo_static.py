@@ -128,3 +128,19 @@ def test_grid_horizontal_lines_not_subpixel():
     horiz = re.search(r"linear-gradient\(to bottom,(.*?)\),\s*linear-gradient\(90deg", block, re.S)
     assert horiz
     assert max(int(x) for x in re.findall(r"(\d+)px", horiz.group(1))) >= 5
+
+
+BUSINESS_EXAMPLES = REPO_ROOT / "demo" / "business_examples.csv"
+
+
+def test_business_examples_sheet(sheet=BUSINESS_EXAMPLES):
+    # câu mẫu chế độ Kinh doanh: câu tự đặt (không lấy từ câu hỏi cuộc thi), gold theo docs/annotation-guidelines.md
+    from vlnorm.da_eval import load_glossary, load_labeled, match_glossary
+
+    glossary = load_glossary(REPO_ROOT / "domains" / "ban_hang.yaml")
+    ids, pairs = load_labeled(sheet)
+    assert len(pairs) == 12 and len(set(ids)) == 12
+    assert all(p.original != p.normalized and len(p.original) <= 300 for p in pairs)
+    matches = [match_glossary(p.original, glossary) for p in pairs]
+    assert all(matches)  # mỗi câu có ít nhất một viết tắt trong từ điển
+    assert sum(any(len(v) >= 2 for v in m.values()) for m in matches) >= 3  # có viết tắt nhập nhằng
