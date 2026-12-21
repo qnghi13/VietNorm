@@ -159,6 +159,29 @@ E2B / E4B seed 42 +0,099 / +0,096; sửa quá tay câu sạch không đổi.
 5 câu tên mặt hàng giữ cách sửa của người gán và thành quy tắc mới, áp thêm cho 2 câu test. Từ đây không sửa gold test.
 Dev sau khi sửa: sha256 `46020572023c…`.
 
+**Kết quả test (chạy một lần, 2026-12-21).** `notebooks/kaggle_da_test.ipynb`. Mọi run đều dùng sheet `0d0e282f0c59…`,
+từ điển `aeb6735686c2…`, đủ 625 câu và không câu nào phải sinh lại. Các con số này chỉ dùng để báo cáo, không dùng để
+chọn cấu hình nào nữa.
+
+| E2B | cấu hình 1 | cấu hình 2 | cấu hình 4 | 4 − 2 (paired bootstrap, CI 95%) | 2 − 1 |
+|---|---|---|---|---|---|
+| seed 42 | 0,637 | 0,720 | 0,876 | +0,155 [+0,125; +0,187] | +0,083 |
+| seed 43 | 0,647 | 0,690 | 0,892 | +0,202 [+0,172; +0,231] | +0,043 |
+| seed 44 | 0,625 | 0,701 | 0,881 | +0,179 [+0,150; +0,207] | +0,076 |
+| **test TB ± std** | 0,636 ± 0,011 | 0,704 ± 0,015 | **0,883 ± 0,008** | **+0,179** | +0,067 |
+| dev TB (để đối chiếu) | 0,620 | 0,693 | 0,871 | +0,178 | +0,073 |
+
+- Thứ tự và khoảng cách giữa các cấu hình trên test giữ đúng như trên dev. Cả ba cấu hình đều cao hơn dev khoảng 0,01;
+  test có 625 câu nên CI hẹp hơn nhiều so với dev 100 câu.
+- Từ điển chỉ được dựng từ các business của dev, nên lợi ích của nó trên test là con số không lạc quan. Lợi ích đó
+  (+0,067) gần bằng trên dev (+0,073). E4B seed 42 trên test: cấu hình 1 0,720, cấu hình 2 0,787 (+0,066).
+- Cấu hình 4 so với cấu hình 2, trung bình 3 seed: P 0,824 → 0,895, R 0,721 → 0,913. ERR trên nhóm câu có lỗi
+  0,709 → 0,887. Viết tắt nhập nhằng đúng 50% → 88%, viết tắt không nhập nhằng 92% → 98%.
+- Sửa quá tay: số câu sạch bị sửa (trên 197 câu) không đổi (trung bình 10,3 → 10,0). Tổng số token sửa quá tay trên mọi
+  câu tăng từ 37 lên 65; phần tăng nằm ở các câu có lỗi, đúng xu hướng đã thấy trên dev.
+- ViLexNorm test, adapter cấu hình 4 so với giai đoạn A (cùng seed): 0,8075 ± 0,0054 so với 0,8091 ± 0,0022. Chênh lệch
+  từng seed là 0,000 / −0,006 / +0,001, CI đều chứa 0, nên không thấy quên kỹ năng giai đoạn A.
+
 Metric:
 - ERR, P, R bằng evaluator hiện có (`metrics.score`), trên cả 625 câu và riêng câu có lỗi / câu sạch.
 - Sửa quá tay trên câu sạch (số token), và số câu đổi tên hàng / mã / số (đếm tay trên các câu bị sửa quá tay).

@@ -1,0 +1,40 @@
+{
+  "accuracy": 0.9698137443802184,
+  "lai_accuracy": 0.720616570327553,
+  "err": 0.8919540229885058,
+  "precision": 0.9025270758122743,
+  "recall": 0.9195402298850575,
+  "n_tokens": 7785,
+  "err_ci": [
+    0.8688600556070435,
+    0.9103448275862068
+  ],
+  "n_sentences": 625,
+  "noisy": {
+    "accuracy": 0.9560221870047544,
+    "lai_accuracy": 0.569136291600634,
+    "err": 0.8979310344827587,
+    "precision": 0.9078529278256923,
+    "recall": 0.9195402298850575,
+    "n_tokens": 5048,
+    "n_sentences": 428
+  },
+  "overcorrection": {
+    "tokens": 60,
+    "clean_tokens": 13,
+    "clean_sentences": 13,
+    "n_clean_sentences": 197
+  },
+  "glossary_tokens": {
+    "ambiguous": {
+      "accuracy": 0.8883928571428571,
+      "n": 224
+    },
+    "unambiguous": {
+      "accuracy": 0.9844357976653697,
+      "n": 257
+    }
+  },
+  "glossary_coverage": 0.22114942528735632,
+  "sheet_sha256": "0d0e282f0c59694e726f200525264fd5e34e09f79e83e3359a5438da6855f8fa"
+}

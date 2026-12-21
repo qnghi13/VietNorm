@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.969564232308738,
+  "lai_accuracy": 0.8377010799788536,
+  "err": 0.8124709167054444,
+  "precision": 0.875,
+  "recall": 0.8469055374592834,
+  "n_tokens": 13241,
+  "err_ci": [
+    0.7892226990939435,
+    0.8320258421781264
+  ],
+  "split": "test",
+  "pred_file": "results/gemma4-e2b_da_r16_s44/test.jsonl"
+}
