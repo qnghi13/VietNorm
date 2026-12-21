@@ -48,12 +48,12 @@ def gpu_seconds(text: str, glossary: str | None = None) -> int:
     """Số giây xin GPU cho một câu (nhận cùng tham số với generate). ZeroGPU kiểm tra quota theo thời gian XIN (nhân
     hệ số loại GPU: 20 s → 30 s), không theo thời gian chạy thật, nên xin sát theo độ dài câu: đo trên Space, câu 170
     ký tự xin 9 s, sinh mất 5.7 s. Kinh doanh (có ô từ điển) sinh dài hơn câu nhập vì mở rộng viết tắt, nên mỗi ký tự
-    xin nhiều hơn."""
+    xin nhiều hơn: câu 286 ký tự mất 19.5 s (tính cả lúc chờ GPU), nên 0.08 s/ký tự (300 ký tự → 28 s)."""
     base = float(os.environ.get("DUR_BASE", "4"))
     if glossary is None:
         per_char = float(os.environ.get("DUR_PER_CHAR", "0.03"))
     else:
-        per_char = float(os.environ.get("DUR_PER_CHAR_BUSINESS", "0.05"))
+        per_char = float(os.environ.get("DUR_PER_CHAR_BUSINESS", "0.08"))
     return max(1, round(base + per_char * len(text)))
 
 

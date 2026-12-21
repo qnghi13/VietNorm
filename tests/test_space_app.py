@@ -137,8 +137,9 @@ def test_check_adapter(tmp_path):
 
 def test_gpu_seconds_bounds(monkeypatch):
     assert gpu_seconds("a" * 10) == 4 and gpu_seconds("a" * 300) == 13
-    # Kinh doanh: output dài hơn (mở rộng viết tắt) → xin nhiều hơn theo số ký tự (DUR_PER_CHAR_BUSINESS 0.05)
-    assert gpu_seconds("a" * 300, "dt = doanh thu") == 19 and gpu_seconds("a" * 10, "x") == 4
+    # Kinh doanh: output dài hơn (mở rộng viết tắt) → xin nhiều hơn theo số ký tự (DUR_PER_CHAR_BUSINESS 0.08).
+    # Đo trên Space: câu 286 ký tự (16 mục từ điển) mất 19.5 s tính cả lúc chờ GPU, vừa lọt slot 18 s của mức 0.05.
+    assert gpu_seconds("a" * 300, "dt = doanh thu") == 28 and gpu_seconds("a" * 10, "x") == 5
     monkeypatch.setenv("DUR_BASE", "2")
     monkeypatch.setenv("DUR_PER_CHAR", "0")
     assert gpu_seconds("a" * 300) == 2
