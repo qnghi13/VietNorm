@@ -7580,6 +7580,307 @@
   }
  ],
  "business": {
-  "examples": []
+  "examples": [
+   {
+    "original": "tong tien ck cua đh hnay la bn",
+    "normalized": "tổng tiền chuyển khoản của đơn hàng hôm nay là bao nhiêu",
+    "tokens": [
+     {
+      "src": "tong",
+      "out": "tổng",
+      "changed": true
+     },
+     {
+      "src": "tien",
+      "out": "tiền",
+      "changed": true
+     },
+     {
+      "src": "ck",
+      "out": "chuyển khoản",
+      "changed": true
+     },
+     {
+      "src": "cua",
+      "out": "của",
+      "changed": true
+     },
+     {
+      "src": "đh",
+      "out": "đơn hàng hôm",
+      "changed": true
+     },
+     {
+      "src": "hnay",
+      "out": "nay",
+      "changed": true
+     },
+     {
+      "src": "la",
+      "out": "là",
+      "changed": true
+     },
+     {
+      "src": "bn",
+      "out": "bao nhiêu",
+      "changed": true
+     }
+    ],
+    "n_changed": 8,
+    "seconds": null,
+    "gold": "tổng tiền chuyển khoản của đơn hàng hôm nay là bao nhiêu",
+    "correct": true,
+    "cached": true,
+    "glossary": [
+     {
+      "key": "ck",
+      "meanings": [
+       "chuyển khoản",
+       "chiết khấu"
+      ]
+     },
+     {
+      "key": "đh",
+      "meanings": [
+       "đơn hàng",
+       "đồng hồ",
+       "đại học"
+      ]
+     },
+     {
+      "key": "hnay",
+      "meanings": [
+       "hôm nay"
+      ]
+     },
+     {
+      "key": "bn",
+      "meanings": [
+       "bao nhiêu",
+       "bạn"
+      ]
+     }
+    ]
+   },
+   {
+    "original": "dt thang nay cua shop tang bao nhieu % so voi thang truoc",
+    "normalized": "doanh thu tháng này của shop tăng bao nhiêu % so với tháng trước",
+    "tokens": [
+     {
+      "src": "dt",
+      "out": "doanh thu",
+      "changed": true
+     },
+     {
+      "src": "thang",
+      "out": "tháng",
+      "changed": true
+     },
+     {
+      "src": "nay",
+      "out": "này",
+      "changed": true
+     },
+     {
+      "src": "cua",
+      "out": "của",
+      "changed": true
+     },
+     {
+      "src": "shop",
+      "out": "shop",
+      "changed": false
+     },
+     {
+      "src": "tang",
+      "out": "tăng",
+      "changed": true
+     },
+     {
+      "src": "bao",
+      "out": "bao",
+      "changed": false
+     },
+     {
+      "src": "nhieu",
+      "out": "nhiêu",
+      "changed": true
+     },
+     {
+      "src": "%",
+      "out": "%",
+      "changed": false
+     },
+     {
+      "src": "so",
+      "out": "so",
+      "changed": false
+     },
+     {
+      "src": "voi",
+      "out": "với",
+      "changed": true
+     },
+     {
+      "src": "thang",
+      "out": "tháng",
+      "changed": true
+     },
+     {
+      "src": "truoc",
+      "out": "trước",
+      "changed": true
+     }
+    ],
+    "n_changed": 9,
+    "seconds": null,
+    "gold": "doanh thu tháng này của shop tăng bao nhiêu % so với tháng trước",
+    "correct": true,
+    "cached": true,
+    "glossary": [
+     {
+      "key": "dt",
+      "meanings": [
+       "doanh thu",
+       "điện thoại",
+       "diện tích"
+      ]
+     }
+    ]
+   },
+   {
+    "original": "kh nao mua nhiu nhat thang 9 z",
+    "normalized": "khách hàng nào mua nhiều nhất tháng 9 vậy",
+    "tokens": [
+     {
+      "src": "kh",
+      "out": "khách hàng",
+      "changed": true
+     },
+     {
+      "src": "nao",
+      "out": "nào",
+      "changed": true
+     },
+     {
+      "src": "mua",
+      "out": "mua",
+      "changed": false
+     },
+     {
+      "src": "nhiu",
+      "out": "nhiều",
+      "changed": true
+     },
+     {
+      "src": "nhat",
+      "out": "nhất",
+      "changed": true
+     },
+     {
+      "src": "thang",
+      "out": "tháng",
+      "changed": true
+     },
+     {
+      "src": "9",
+      "out": "9",
+      "changed": false
+     },
+     {
+      "src": "z",
+      "out": "vậy",
+      "changed": true
+     }
+    ],
+    "n_changed": 6,
+    "seconds": null,
+    "gold": "khách hàng nào mua nhiều nhất tháng 9 vậy",
+    "correct": true,
+    "cached": true,
+    "glossary": [
+     {
+      "key": "kh",
+      "meanings": [
+       "khách hàng",
+       "kế hoạch"
+      ]
+     }
+    ]
+   },
+   {
+    "original": "ln gộp T5/2025 có cao hơn T4/2025 ko",
+    "normalized": "lợi nhuận gộp tháng 5/2025 có cao hơn tháng 4/2025 không",
+    "tokens": [
+     {
+      "src": "ln",
+      "out": "lợi nhuận",
+      "changed": true
+     },
+     {
+      "src": "gộp",
+      "out": "gộp",
+      "changed": false
+     },
+     {
+      "src": "T5/2025",
+      "out": "tháng 5/2025",
+      "changed": true
+     },
+     {
+      "src": "có",
+      "out": "có",
+      "changed": false
+     },
+     {
+      "src": "cao",
+      "out": "cao",
+      "changed": false
+     },
+     {
+      "src": "hơn",
+      "out": "hơn",
+      "changed": false
+     },
+     {
+      "src": "T4/2025",
+      "out": "tháng 4/2025",
+      "changed": true
+     },
+     {
+      "src": "ko",
+      "out": "không",
+      "changed": true
+     }
+    ],
+    "n_changed": 4,
+    "seconds": null,
+    "gold": "lợi nhuận gộp tháng 5/2025 có cao hơn tháng 4/2025 không",
+    "correct": true,
+    "cached": true,
+    "glossary": [
+     {
+      "key": "ln",
+      "meanings": [
+       "lợi nhuận"
+      ]
+     },
+     {
+      "key": "t5",
+      "meanings": [
+       "thứ năm",
+       "tháng 5"
+      ]
+     },
+     {
+      "key": "t4",
+      "meanings": [
+       "thứ tư",
+       "tháng 4"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

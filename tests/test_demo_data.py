@@ -55,3 +55,15 @@ def test_business_stats():
     assert b["stats.biz_err.l1"]["vars"] == {"base": "0.72"}  # cấu hình 2 seed 42 (chỉ thêm từ điển): 0.7205
     assert b["stats.ambig.l1"]["value"] == "87%" and b["stats.ambig.l1"]["vars"] == {"n": 224}
     assert b["stats.model.l1"]["value"] == "2B" and len(b) == 3
+
+
+def test_business_examples_are_stored_and_correct():
+    # câu mẫu Kinh doanh: đầu ra lưu sẵn từ notebook kaggle_demo_business, chỉ chọn câu model làm đúng y gold
+    from vlnorm.da_data import read_sheet
+    from vlnorm.demo_data import BUSINESS_EXAMPLE_IDS, build_data
+
+    sheet = {r["id"]: r["original"] for r in read_sheet(REPO_ROOT / "demo" / "business_examples.csv")}
+    ex = build_data()["business"]["examples"]
+    assert len(ex) == len(BUSINESS_EXAMPLE_IDS) == 4
+    assert [e["original"] for e in ex] == [sheet[i] for i in BUSINESS_EXAMPLE_IDS]
+    assert all(e["correct"] and e["cached"] and e["seconds"] is None and e["glossary"] for e in ex)

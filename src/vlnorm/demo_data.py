@@ -26,9 +26,15 @@ BUSINESS_RUN = "gemma4-e2b_da_r16_gloss_s42"  # Kinh doanh: cùng adapter, ô t�
 BUSINESS_BASELINE_RUN = "gemma4-e2b_r16_gloss_s42"  # cấu hình 2: adapter giai đoạn A + từ điển, chưa train thêm
 GLOSSARY = REPO_ROOT / "domains" / "ban_hang.yaml"
 BUSINESS_SHEET = REPO_ROOT / "demo" / "business_examples.csv"  # câu tự đặt (không lấy từ câu hỏi cuộc thi)
-# Câu mẫu chế độ Kinh doanh: id trong BUSINESS_SHEET, chọn từ các câu model sửa đúng y gold (notebook
-# kaggle_demo_business), mỗi câu một kiểu lỗi.
-BUSINESS_EXAMPLE_IDS: tuple[str, ...] = ()
+# Câu mẫu chế độ Kinh doanh: id trong BUSINESS_SHEET, chọn tay trong 9/12 câu model sửa đúng y gold (notebook
+# kaggle_demo_business → results/demo_business), mỗi câu một kiểu. Câu sai không chọn: b03/b06 "cn" → công nợ /
+# "cũng", b09 trễ → trẻ.
+BUSINESS_EXAMPLE_IDS: tuple[str, ...] = (
+    "b05",  # viết tắt nhập nhằng: "tong tien ck cua đh hnay la bn" (ck, đh, bn đều có nhiều nghĩa)
+    "b01",  # không dấu cả câu: "dt thang nay cua shop tang bao nhieu % ..." (dt = doanh thu)
+    "b04",  # teencode + viết tắt: "kh nao mua nhiu nhat thang 9 z"
+    "b07",  # mốc thời gian: "ln gộp T5/2025 có cao hơn T4/2025 ko" (T5 = tháng 5, không phải thứ năm)
+)
 N_SAMPLES = 100
 MAX_CHARS = 300
 

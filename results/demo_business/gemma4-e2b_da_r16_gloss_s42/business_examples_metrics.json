@@ -1,0 +1,40 @@
+{
+  "accuracy": 0.9345794392523364,
+  "lai_accuracy": 0.29906542056074764,
+  "err": 0.9066666666666668,
+  "precision": 0.9066666666666666,
+  "recall": 0.9066666666666666,
+  "n_tokens": 107,
+  "err_ci": [
+    0.7702702702702704,
+    1.0
+  ],
+  "n_sentences": 12,
+  "noisy": {
+    "accuracy": 0.9345794392523364,
+    "lai_accuracy": 0.29906542056074764,
+    "err": 0.9066666666666668,
+    "precision": 0.9066666666666666,
+    "recall": 0.9066666666666666,
+    "n_tokens": 107,
+    "n_sentences": 12
+  },
+  "overcorrection": {
+    "tokens": 0,
+    "clean_tokens": 0,
+    "clean_sentences": 0,
+    "n_clean_sentences": 0
+  },
+  "glossary_tokens": {
+    "ambiguous": {
+      "accuracy": 0.9230769230769231,
+      "n": 13
+    },
+    "unambiguous": {
+      "accuracy": 0.9090909090909091,
+      "n": 11
+    }
+  },
+  "glossary_coverage": 0.32,
+  "sheet_sha256": "060ca21c05ab61a8420655c18960d9c6de1295f48e956665e00b9de4be3e1eca"
+}
