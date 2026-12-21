@@ -219,7 +219,7 @@ MODEL_REPO = "qnghi13/vilexnorm-gemma4-e2b-gguf"
 ADAPTER_SUBDIR = "adapter_da"
 # Ghim commit: repo đổi sau này cũng không làm Space chạy một thứ chưa được chấm điểm
 BASE_REVISION = "4adf15748de9e1a0097b6274cee9c15836c41c37"
-MODEL_REVISION = "396dab364fa062e20d9283b9659eeaea9ca7c818"  # commit "LoRA adapter (gemma4-e2b_r16_s42)"
+MODEL_REVISION = "3686ade0abd74e1fac5039bd053cd2ee6e825754"  # commit "adapter_da: phase B adapter …"
 # sha256 của adapter_model.safetensors trong results/adapter_da.zip (output Kaggle của lần chạy đã chấm)
 ADAPTER_SHA256 = "2bcdc79d44f7845e74dcc600dfb53fb9d472cfcb55046b1bf5bd912e6e2178dc"
 
