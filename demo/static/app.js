@@ -65,7 +65,7 @@ function fetchTransport() {
   return { normalize, health, waitUntilReady };
 }
 
-// Backend "zerogpu": giá trị của gr.HTML là kênh dữ liệu. Gửi {id, text} rồi trigger("submit"); Python trả
+// Backend "zerogpu": giá trị của gr.HTML là kênh dữ liệu. Gửi {id, text, mode} rồi trigger("submit"); Python trả
 // {id, result} hoặc {id, error}. Chỉ nhận phản hồi có đúng id đang chờ (phản hồi cũ bị bỏ qua).
 function gradioTransport(props, trigger, watch) {
   let nextId = 1;
@@ -79,14 +79,14 @@ function gradioTransport(props, trigger, watch) {
     pending = null;
     resolve(v.error ? { error: v.error } : { result: v.result });
   });
-  function normalize(text) {
+  function normalize(text, onStatus, mode = "social") {
     const id = nextId++;
     return new Promise((resolve) => {
       pending = { id, resolve };
       setTimeout(() => {
         if (pending && pending.id === id) { pending = null; resolve({ error: "model_error" }); }
       }, GRADIO_TIMEOUT_MS);
-      props.value = JSON.stringify({ id, text });
+      props.value = JSON.stringify({ id, text, mode });
       trigger("submit");
     });
   }
@@ -94,6 +94,7 @@ function gradioTransport(props, trigger, watch) {
 }
 
 // options: {i18n, data, backend: "cpu" | "zerogpu", transport: {normalize, health?, waitUntilReady?}, root?}
+// Chế độ "social" (Mạng xã hội) / "business" (Kinh doanh: từ điển bán hàng trong prompt) chỉ có ở backend zerogpu.
 function startVietNorm(options) {
   const I18N = options.i18n || { vi: {}, en: {} };
   const DATA = options.data || { stats: {}, examples: [], samples: [] };
@@ -108,6 +109,10 @@ function startVietNorm(options) {
   let statusKey = null;
   let statusClass = "";
   let busy = false;
+  let mode = "social";
+  const business = DATA.business || { examples: [] };
+  const hasBusiness = backend === "zerogpu" && Boolean(DATA.stats && DATA.stats.business);
+  const examples = () => (mode === "business" ? business.examples : DATA.examples);
 
   function t(key, vars = {}) {
     const s = (I18N[lang] && I18N[lang][key]) || (I18N.vi && I18N.vi[key]) || key;
@@ -121,8 +126,15 @@ function startVietNorm(options) {
     root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     root.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     root.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    // Gradio có thể vẽ lại khung HTML (mất hidden/aria-pressed đã đặt): đặt lại trạng thái chế độ mỗi lần
+    const modes = $("modes");
+    if (modes) modes.hidden = !hasBusiness;
+    root.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    const input = $("text");
+    if (input) input.placeholder = t(mode === "business" ? "input.placeholder_business" : "input.placeholder");
     renderStats();
     renderExamples();
+    renderGlossary(last);
     if (last) renderMeta(last);
     if (statusKey) setStatus(statusKey, statusClass);
     if (busy) $("run").textContent = t("btn.running");
@@ -142,7 +154,7 @@ function startVietNorm(options) {
 
   function renderStats() {
     const box = $("stats");
-    const stats = (DATA.stats && DATA.stats[backend]) || [];
+    const stats = (DATA.stats && DATA.stats[mode === "business" ? "business" : backend]) || [];
     if (!box) return;
     box.replaceChildren();
     for (const s of stats) {
@@ -167,7 +179,7 @@ function startVietNorm(options) {
     const box = $("examples");
     if (!box) return;
     box.replaceChildren();
-    DATA.examples.forEach((ex, i) => {
+    examples().forEach((ex, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
@@ -176,7 +188,10 @@ function startVietNorm(options) {
       box.appendChild(b);
     });
     const rnd = $("random");
-    if (rnd) rnd.hidden = !(stored && DATA.samples && DATA.samples.length);
+    // câu ngẫu nhiên là câu dev ViLexNorm: không có ở chế độ Kinh doanh (câu hỏi cuộc thi không được công bố)
+    if (rnd) rnd.hidden = !(stored && mode === "social" && DATA.samples && DATA.samples.length);
+    const label = root.querySelector(".chips-label");
+    if (label) label.hidden = !examples().length && (!rnd || rnd.hidden); // không có câu mẫu nào: ẩn chữ "Thử:"
   }
 
   function tile(front, back, cls) {
@@ -214,6 +229,28 @@ function startVietNorm(options) {
     fitInput();
   }
 
+  // Kinh doanh: các mục từ điển đã đưa vào prompt (Python trả về trong result.glossary), để người xem thấy cơ chế
+  function renderGlossary(r) {
+    const el = $("glossary");
+    if (!el) return;
+    if (mode !== "business" || !r) { el.hidden = true; el.textContent = ""; return; }
+    const entries = r.glossary || [];
+    const list = entries.map((e) => `${e.key} → ${e.meanings.join(" / ")}`).join(" · ");
+    el.textContent = `${t("glossary.used")} ${entries.length ? list : t("glossary.none")}`;
+    el.hidden = false;
+  }
+
+  // Đổi chế độ: xóa kết quả đang hiện (thuộc chế độ cũ), giữ câu đang gõ
+  function setMode(m) {
+    if (busy || m === mode || (m === "business" && !hasBusiness)) return;
+    mode = m === "business" ? "business" : "social";
+    last = null;
+    $("tiles").replaceChildren();
+    $("meta").hidden = true;
+    setStatus(null);
+    applyLang();
+  }
+
   function renderPending(text) {
     const box = $("tiles");
     box.replaceChildren();
@@ -223,6 +260,7 @@ function startVietNorm(options) {
       box.appendChild(el);
     }
     $("meta").hidden = true;
+    renderGlossary(null);
   }
 
   function renderResult(r) {
@@ -245,6 +283,7 @@ function startVietNorm(options) {
       box.appendChild(el);
     }
     renderMeta(r);
+    renderGlossary(r);
   }
 
   function renderMeta(r) {
@@ -266,6 +305,7 @@ function startVietNorm(options) {
     busy = on;
     $("run").disabled = on;
     $("run").textContent = on ? t("btn.running") : t("btn.run");
+    root.querySelectorAll("#modes button").forEach((b) => { b.disabled = on; });
   }
 
   function showStored(r) {
@@ -296,7 +336,7 @@ function startVietNorm(options) {
     last = null;
     renderPending(text);
     try {
-      const out = await transport.normalize(text, (key) => setStatus(key));
+      const out = await transport.normalize(text, (key) => setStatus(key), mode);
       // Gradio có thể vẽ lại khung HTML khi giá trị đổi: đặt lại câu nhập và chữ theo ngôn ngữ đang chọn
       if ($("text").value !== text) setInput(text);
       applyLang();
@@ -308,6 +348,7 @@ function startVietNorm(options) {
         const [key, cls] = ERROR_STATUS[out.error] || ERROR_STATUS.model_error;
         setStatus(key, cls);
         $("tiles").replaceChildren();
+        renderGlossary(null);
       }
     } finally {
       setBusy(false);
@@ -327,6 +368,8 @@ function startVietNorm(options) {
       setFlipped(flip, !flip.classList.contains("flipped"));
       return;
     }
+    const modeBtn = el.closest("#modes button");
+    if (modeBtn) { setMode(modeBtn.dataset.mode); return; }
     const langBtn = el.closest(".lang button");
     const chip = el.closest(".chip[data-example]"); // nút #random cũng có class chip
     if (langBtn) {
@@ -334,7 +377,7 @@ function startVietNorm(options) {
       safeSet("lang", lang);
       applyLang();
     } else if (chip) {
-      const ex = DATA.examples[Number(chip.dataset.example)];
+      const ex = examples()[Number(chip.dataset.example)];
       if (!ex) return;
       if (stored) showStored(ex);
       else { setInput(ex.original); run(); }

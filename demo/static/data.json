@@ -2,7 +2,7 @@
  "stats": {
   "zerogpu": [
    {
-    "value": "0.79",
+    "value": "0.80",
     "l1": "stats.err.l1",
     "l2": "stats.err.l2",
     "vars": {
@@ -10,11 +10,11 @@
     }
    },
    {
-    "value": "69%",
+    "value": "70%",
     "l1": "stats.exact.l1",
     "l2": "stats.exact.l2",
     "vars": {
-     "n": 725,
+     "n": 732,
      "total": 1050
     }
    },
@@ -50,6 +50,30 @@
      "model": "Gemma-4-E2B",
      "quant": "Q4_K_M"
     }
+   }
+  ],
+  "business": [
+   {
+    "value": "0.88",
+    "l1": "stats.biz_err.l1",
+    "l2": "stats.biz_err.l2",
+    "vars": {
+     "base": "0.72"
+    }
+   },
+   {
+    "value": "87%",
+    "l1": "stats.ambig.l1",
+    "l2": "stats.ambig.l2",
+    "vars": {
+     "n": 224
+    }
+   },
+   {
+    "value": "2B",
+    "l1": "stats.model.l1",
+    "l2": "stats.model.l2",
+    "vars": {}
    }
   ]
  },
@@ -88,7 +112,8 @@
    "seconds": null,
    "gold": "Đáng yêu dữ vậy trời",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "a tí a tèo a nào e cũng wuý",
@@ -144,7 +169,8 @@
    "seconds": null,
    "gold": "anh tí anh tèo anh nào em cũng quý",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "hoc hoi di anh ban",
@@ -180,7 +206,8 @@
    "seconds": null,
    "gold": "học hỏi đi anh bạn",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "tr đắc ơi, gặp t chắc t ngất luôn",
@@ -236,7 +263,8 @@
    "seconds": null,
    "gold": "trời đất ơi, gặp tôi chắc tôi ngất luôn",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   }
  ],
  "samples": [
@@ -324,7 +352,8 @@
    "seconds": null,
    "gold": "Vứt con đấy đi hành hung người khác trong khi bản thân sai lè ra.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ra ngoài ăn như thế ngta lại bảo là k được giáo dưỡng.",
@@ -400,7 +429,8 @@
    "seconds": null,
    "gold": "Ra ngoài ăn như thế người ta lại bảo là không được giáo dưỡng.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "K t tự tưởng tượng ra cho dễ ngủ =))",
@@ -461,11 +491,12 @@
    "seconds": null,
    "gold": "Không tôi tự tưởng tượng ra cho dễ ngủ =))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau c à, hnao c cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
-   "normalized": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau chị à, hnao chị cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
+   "normalized": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau chị à, hôm nào chị cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
    "tokens": [
     {
      "src": "Ông",
@@ -534,8 +565,8 @@
     },
     {
      "src": "hnao",
-     "out": "hnao",
-     "changed": false
+     "out": "hôm nào",
+     "changed": true
     },
     {
      "src": "c",
@@ -603,15 +634,16 @@
      "changed": false
     }
    ],
-   "n_changed": 2,
+   "n_changed": 3,
    "seconds": null,
    "gold": "Ông bà xưa có câu: vợ chồng đóng cửa bảo nhau cậu à, hôm nào cậu cứ trao đổi với anh, góp ý dần dần, cùng nhau sửa,",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "hé lô a cô ce cô le",
-   "normalized": "hé lô anh cô ce cô le",
+   "normalized": "hé lô anh cô chị cô le",
    "tokens": [
     {
      "src": "hé",
@@ -635,8 +667,8 @@
     },
     {
      "src": "ce",
-     "out": "ce",
-     "changed": false
+     "out": "chị",
+     "changed": true
     },
     {
      "src": "cô",
@@ -649,11 +681,12 @@
      "changed": false
     }
    ],
-   "n_changed": 1,
+   "n_changed": 2,
    "seconds": null,
    "gold": "hé lô anh cô ce cô le",
-   "correct": true,
-   "cached": true
+   "correct": false,
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi zô làm bừa làm bậy lắm.",
@@ -794,7 +827,8 @@
    "seconds": null,
    "gold": "Do sau này các trường học ở miền tây hay bị trôi sông lạc chợ người quê quán xa xôi vô làm bừa làm bậy lắm.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Hy vọng anh zai dc mức án cao nhất",
@@ -850,7 +884,8 @@
    "seconds": null,
    "gold": "Hy vọng anh trai được mức án cao nhất",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Cần tâm sự t có mẹ và bạn thân, cần tiền t kiếm và có e t cho, bm t cho, đi chơi thì có đồng nghiệp",
@@ -996,7 +1031,8 @@
    "seconds": null,
    "gold": "Cần tâm sự tôi có mẹ và bạn thân, cần tiền tôi kiếm và có em tôi cho, ba mẹ tôi cho, đi chơi thì có đồng nghiệp",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ngày ko dc 20 nghìn ăn xôi  , sống làm mẹ j nx",
@@ -1072,7 +1108,8 @@
    "seconds": null,
    "gold": "ngày không được 20 nghìn ăn xôi  , sống làm mẹ gì nữa",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Độmixi lương 7 cx gia đình hạnh phúc đấy thôi",
@@ -1133,31 +1170,32 @@
    "seconds": null,
    "gold": "Độmixi lương 7 củ gia đình hạnh phúc đấy thôi",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "SÁNG TỚI GIỜ Q 12",
-   "normalized": "SÁNG TỚI GIỜ Quyền 12",
+   "normalized": "Sáng tới giờ Q 12",
    "tokens": [
     {
      "src": "SÁNG",
-     "out": "SÁNG",
-     "changed": false
+     "out": "Sáng",
+     "changed": true
     },
     {
      "src": "TỚI",
-     "out": "TỚI",
-     "changed": false
+     "out": "tới",
+     "changed": true
     },
     {
      "src": "GIỜ",
-     "out": "GIỜ",
-     "changed": false
+     "out": "giờ",
+     "changed": true
     },
     {
      "src": "Q",
-     "out": "Quyền",
-     "changed": true
+     "out": "Q",
+     "changed": false
     },
     {
      "src": "12",
@@ -1165,11 +1203,12 @@
      "changed": false
     }
    ],
-   "n_changed": 1,
+   "n_changed": 3,
    "seconds": null,
    "gold": "SÁNG TỚI GIỜ Quận 12",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Bảo đi làm cái mẹ k thèm cho tiền sh lun",
@@ -1235,7 +1274,8 @@
    "seconds": null,
    "gold": "Bảo đi làm cái mẹ không thèm cho tiền sinh hoạt luôn",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ai cũng đánh đc đấy",
@@ -1271,7 +1311,8 @@
    "seconds": null,
    "gold": "Ai cũng đánh được đấy",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên vs khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
@@ -1412,7 +1453,8 @@
    "seconds": null,
    "gold": "Nói chứ, bảo vệ là người tiếp xúc đầu tiên với khách hàng, bảo vệ dễ thương thế này, khách đến cũng muốn quay lại thôi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "không có pồ nhưng khum cô độc dzui chớttttt :))",
@@ -1473,11 +1515,12 @@
    "seconds": null,
    "gold": "không có bồ nhưng không cô độc vui chết :))",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Cái qq gì cũng làm gỏi được",
-   "normalized": "Cái qq gì cũng làm gỏi được",
+   "normalized": "Cái quần què gì cũng làm gỏi được",
    "tokens": [
     {
      "src": "Cái",
@@ -1486,8 +1529,8 @@
     },
     {
      "src": "qq",
-     "out": "qq",
-     "changed": false
+     "out": "quần què",
+     "changed": true
     },
     {
      "src": "gì",
@@ -1515,11 +1558,12 @@
      "changed": false
     }
    ],
-   "n_changed": 0,
+   "n_changed": 1,
    "seconds": null,
    "gold": "Cái quần què gì cũng làm gỏi được",
-   "correct": false,
-   "cached": true
+   "correct": true,
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "nhanh thiệt, t mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
@@ -1635,7 +1679,8 @@
    "seconds": null,
    "gold": "nhanh thật, tôi mới chỉ coi demo cái phim lật mặt đổi đời này, mà đã nhìn page chế memes rồi",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "lỡ pé có cu anh có thương pé hok",
@@ -1691,7 +1736,8 @@
    "seconds": null,
    "gold": "lỡ bé có cu anh có thương bé không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Khứa nào edit hình lệch 1 tí v",
@@ -1742,7 +1788,8 @@
    "seconds": null,
    "gold": "Khứa nào edit hình lệch 1 tí vậy",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "K đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
@@ -1858,7 +1905,8 @@
    "seconds": null,
    "gold": "Không đúng nó nói luôn á, chứ thế hệ trước thôi thì chín bỏ làm 10, châm ngôn sếp luôn đúng",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Tau không muốn làm gì cả vì tau không muốn làm gì cả",
@@ -1934,7 +1982,8 @@
    "seconds": null,
    "gold": "Tao không muốn làm gì cả vì tao không muốn làm gì cả",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Xin lỗi e ko thể nào có được tôi",
@@ -1990,7 +2039,8 @@
    "seconds": null,
    "gold": "Xin lỗi em không thể nào có được tôi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": ":') bạn tôi nó nghe ngta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
@@ -2111,7 +2161,8 @@
    "seconds": null,
    "gold": ":') bạn tôi nó nghe người ta nói chuyện xong cười hô hố làm chúng tôi không biết nên cười hay nên khóc",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ăn được bát cơm mà mát lòng mát dzạ",
@@ -2167,7 +2218,8 @@
    "seconds": null,
    "gold": "Ăn được bát cơm mà mát lòng mát dạ",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "mốt làm sn cho 3 pé nha",
@@ -2213,7 +2265,8 @@
    "seconds": null,
    "gold": "mốt làm sinh nhật cho 3 bé nha",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mưa trong tym bão trong lòng =))",
@@ -2259,7 +2312,8 @@
    "seconds": null,
    "gold": "Mưa trong tim bão trong lòng =))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "tôi đọc fic cũng v nhớ 5:20AM ko",
@@ -2310,7 +2364,8 @@
    "seconds": null,
    "gold": "tôi đọc fic cũng vậy nhớ 5:20AM không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Cái dại của bạn là b k bjo chia sẻ cho ck biết b chi tiêu ntn trong cs",
@@ -2416,7 +2471,8 @@
    "seconds": null,
    "gold": "Cái dại của bạn là bạn không bao giờ chia sẻ cho chồng biết bạn chi tiêu ntn trong cuộc sống",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Được gòi, chúng ta sẽ dừng lại ở sự đáng iu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
@@ -2532,7 +2588,8 @@
    "seconds": null,
    "gold": "Được rồi, chúng ta sẽ dừng lại ở sự đáng yêu của chủ nhật, sáng mai tôi sẽ không lướt Reddit.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "cây xoài nhà a thế nào rồi để e mang muối tôm lên nhỉ :))))))",
@@ -2618,7 +2675,8 @@
    "seconds": null,
    "gold": "cây xoài nhà anh thế nào rồi để em mang muối tôm lên nhỉ :))))))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "kiện chết m .e nhà n đi",
@@ -2664,7 +2722,8 @@
    "seconds": null,
    "gold": "kiện chết mẹ nhà nó đi",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "đồng ý là any biết k ăn đc thịt mỡ mà k hỗ trợ là không ổn, nhưng k ăn đc thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
@@ -2865,7 +2924,8 @@
    "seconds": null,
    "gold": "đồng ý là any biết không ăn được thịt mỡ mà không hỗ trợ là không ổn, nhưng không ăn được thì chuyển qua món khác chứ ai lại đi bới trước mặt phụ huynh thế thớt ơi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "có cho xiền đi miễn phí mình cũng ko bao giờ lựa chọn làm điểm đến du lịch",
@@ -2966,7 +3026,8 @@
    "seconds": null,
    "gold": "có cho tiền đi miễn phí mình cũng không bao giờ lựa chọn làm điểm đến du lịch",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "bụi cây mãng cầu nhà a Vũ tới công chuyện",
@@ -3027,7 +3088,8 @@
    "seconds": null,
    "gold": "bụi cây mãng cầu nhà anh Vũ tới công chuyện",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mai lại quỳ xuống xl.",
@@ -3063,11 +3125,12 @@
    "seconds": null,
    "gold": "Mai lại quỳ xuống xin lỗi.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "1 bên uống \" coa troà đoá\" 1 bên uống \" ke trè đé\"",
-   "normalized": "1 bên uống \" có trà đá\" 1 bên uống \" ke trè đá\"",
+   "normalized": "1 bên uống \" coa trà đá\" 1 bên uống \" ke trà đá\"",
    "tokens": [
     {
      "src": "1",
@@ -3091,8 +3154,8 @@
     },
     {
      "src": "coa",
-     "out": "có",
-     "changed": true
+     "out": "coa",
+     "changed": false
     },
     {
      "src": "troà",
@@ -3131,8 +3194,8 @@
     },
     {
      "src": "trè",
-     "out": "trè",
-     "changed": false
+     "out": "trà",
+     "changed": true
     },
     {
      "src": "đé\"",
@@ -3144,7 +3207,8 @@
    "seconds": null,
    "gold": "1 bên uống \" ca trà đá\" 1 bên uống \" ca trà đá\"",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "dìa là than ăn cơm dới muối",
@@ -3190,7 +3254,8 @@
    "seconds": null,
    "gold": "về là than cơm với muối",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "cái này ý kiến tui thôi nha, tui thấy vũ đạo hơi nhạt ý với bản phối nó ko đẩy cao trào high như bản gốc nhỉ",
@@ -3336,7 +3401,8 @@
    "seconds": null,
    "gold": "cái này ý kiến tui thôi nha, tui thấy vũ đạo hơi nhạt ý với bản phối nó không đẩy cao trào high như bản gốc nhỉ",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "R chỗ tiền này rửa hộ đồng chí nào :)))))",
@@ -3397,11 +3463,12 @@
    "seconds": null,
    "gold": "Rồi chỗ tiền này rửa hộ đồng chí nào :)))))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "cầu trời mai đừng có pị pốc trúng đi ạ",
-   "normalized": "cầu trời mai đừng có bị bốc trúng đi ạ",
+   "normalized": "cầu trời mai đừng có bịp bốc trúng đi ạ",
    "tokens": [
     {
      "src": "cầu",
@@ -3430,7 +3497,7 @@
     },
     {
      "src": "pị",
-     "out": "bị",
+     "out": "bịp",
      "changed": true
     },
     {
@@ -3457,8 +3524,9 @@
    "n_changed": 2,
    "seconds": null,
    "gold": "cầu trời mai đừng có bị bốc trúng đi ạ",
-   "correct": true,
-   "cached": true
+   "correct": false,
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "chúng tôi làm mẹ chứ chắc gì chúng tôi đã trưởng thành mà ko đc uống sữa ạ:))))",
@@ -3559,7 +3627,8 @@
    "seconds": null,
    "gold": "chúng tôi làm mẹ chứ chắc gì chúng tôi đã trưởng thành mà không được uống sữa ạ:))))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Đọc đi đọc lại vẫn thấy cuộc sống của vị huynh đài này thật mắc cừi :))))",
@@ -3655,7 +3724,8 @@
    "seconds": null,
    "gold": "Đọc đi đọc lại vẫn thấy cuộc sống của vị huynh đài này thật mắc cười :))))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "cup từ 8h sáng tới 7h tối má oiii chếc mất",
@@ -3721,11 +3791,12 @@
    "seconds": null,
    "gold": "cúp từ 8h sáng tới 7h tối má ơi chết mất",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "kao làm vc nhà đó",
-   "normalized": "tao làm việc nhà đó",
+   "normalized": "tao làm vc nhà đó",
    "tokens": [
     {
      "src": "kao",
@@ -3739,8 +3810,8 @@
     },
     {
      "src": "vc",
-     "out": "việc",
-     "changed": true
+     "out": "vc",
+     "changed": false
     },
     {
      "src": "nhà",
@@ -3753,15 +3824,16 @@
      "changed": false
     }
    ],
-   "n_changed": 2,
+   "n_changed": 1,
    "seconds": null,
    "gold": "tao làm vợ chồng nhà đó",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mình có mấy thằng em, cno thịt mình tới đôi dép cuối cùng",
-   "normalized": "Mình có mấy thằng em, chúng nó thích mình tới đôi dép cuối cùng",
+   "normalized": "Mình có mấy thằng em, chúng nó thịt mình tới đôi dép cuối cùng",
    "tokens": [
     {
      "src": "Mình",
@@ -3795,8 +3867,8 @@
     },
     {
      "src": "thịt",
-     "out": "thích",
-     "changed": true
+     "out": "thịt",
+     "changed": false
     },
     {
      "src": "mình",
@@ -3829,11 +3901,12 @@
      "changed": false
     }
    ],
-   "n_changed": 2,
+   "n_changed": 1,
    "seconds": null,
    "gold": "Mình có mấy thằng em, chúng nó thịt mình tới đôi dép cuối cùng",
-   "correct": false,
-   "cached": true
+   "correct": true,
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "như bà nói thì lâu nay cũng nuôi con 1 mình, cũng hêt tình cảm với ông ck kia r có gì đâu mà khóc",
@@ -3969,7 +4042,8 @@
    "seconds": null,
    "gold": "như bà nói thì lâu nay cũng nuôi con 1 mình, cũng hết tình cảm với ông chồng kia rồi có gì đâu mà khóc",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ko ngủ ở phòng thì để bố cho thuê",
@@ -4025,7 +4099,8 @@
    "seconds": null,
    "gold": "không ngủ ở phòng thì để bố cho thuê",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "nhìn ảnh t được dắt đi chơi ở bắc kinh nè đix",
@@ -4096,7 +4171,8 @@
    "seconds": null,
    "gold": "nhìn ảnh tôi được dắt đi chơi ở bắc kinh nè đĩ",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "M ăn cả thế giới kệ m",
@@ -4142,7 +4218,8 @@
    "seconds": null,
    "gold": "Mày ăn cả thế giới kệ mày",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Tự nhiên cảm thất mợt mỏi qá",
@@ -4188,7 +4265,8 @@
    "seconds": null,
    "gold": "Tự nhiên cảm thất mệt mỏi quá",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "mình thắc mắc cái là sao ở Pháp thì k phát hiện mà về Việt Nam lại phát hiện",
@@ -4294,7 +4372,8 @@
    "seconds": null,
    "gold": "mình thắc mắc cái là sao ở Pháp thì không phát hiện mà về Việt Nam lại phát hiện",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Bàn tay của những người làm nghề XH",
@@ -4345,7 +4424,8 @@
    "seconds": null,
    "gold": "Bàn tay của những người làm nghề Xã Hội",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Chắc a ấy ph để hình anh khác ms vừa lòng",
@@ -4411,7 +4491,8 @@
    "seconds": null,
    "gold": "Chắc anh ấy phải để hình anh khác mới vừa lòng",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "giả vờ ngu xíu sẽ zui hơn",
@@ -4457,11 +4538,12 @@
    "seconds": null,
    "gold": "giả vờ ngu xíu sẽ vui hơn",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mình thì k ăn dc nên mình hạn chế gắp hoặc k ăn với nói vs bme c là con k ăn dc thịt mỡ kakaa ,mẹ c toàn mua thịt nạc với bố c ăn đỡ thịt mỡ ,dc cái hai vc k ăn thịt mỡ bh",
-   "normalized": "Mình thì không ăn được nên mình hạn chế gắp hoặc không ăn với nói với ba mẹ cậu là con không ăn được thịt mỡ kakaa ,mẹ cậu toàn mua thịt nạc với bố cậu ăn đỡ thịt mỡ ,được cái hai vợ chồng không ăn thịt mỡ bao giờ",
+   "normalized": "Mình thì không ăn được nên mình hạn chế gắp hoặc không ăn với nói với ba mẹ chị là con không ăn được thịt mỡ kakaa ,mẹ chị toàn mua thịt nạc với bố chị ăn đỡ thịt mỡ ,được cái hai vợ chồng không ăn thịt mỡ bao giờ",
    "tokens": [
     {
      "src": "Mình",
@@ -4550,7 +4632,7 @@
     },
     {
      "src": "c",
-     "out": "cậu",
+     "out": "chị",
      "changed": true
     },
     {
@@ -4600,7 +4682,7 @@
     },
     {
      "src": "c",
-     "out": "cậu",
+     "out": "chị",
      "changed": true
     },
     {
@@ -4635,7 +4717,7 @@
     },
     {
      "src": "c",
-     "out": "cậu",
+     "out": "chị",
      "changed": true
     },
     {
@@ -4708,7 +4790,8 @@
    "seconds": null,
    "gold": "Mình thì không ăn được nên mình hạn chế gắp hoặc không ăn với nói với bố mẹ cậu là con không ăn được thịt mỡ kakaa ,mẹ cậu toàn mua thịt nạc với bố cậu ăn đỡ thịt mỡ ,được cái hai vợ chồng không ăn thịt mỡ bao giờ",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mà nt liên quan tiền bạc là k rep",
@@ -4764,11 +4847,12 @@
    "seconds": null,
    "gold": "Mà nhắn tin liên quan tiền bạc là không rep",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Lúc cần thì cái gì cũng OK ok  rồi đến lúc ng ta đồi thì ố zè ố zè",
-   "normalized": "Lúc cần thì cái gì cũng OK ok rồi đến lúc người ta đồi thì ố zè ố zè",
+   "normalized": "Lúc cần thì cái gì cũng OK ok rồi đến lúc người ta đồi thì ố về ố về",
    "tokens": [
     {
      "src": "Lúc",
@@ -4852,8 +4936,8 @@
     },
     {
      "src": "zè",
-     "out": "zè",
-     "changed": false
+     "out": "về",
+     "changed": true
     },
     {
      "src": "ố",
@@ -4862,15 +4946,16 @@
     },
     {
      "src": "zè",
-     "out": "zè",
-     "changed": false
+     "out": "về",
+     "changed": true
     }
    ],
-   "n_changed": 1,
+   "n_changed": 3,
    "seconds": null,
    "gold": "Lúc cần thì cái gì cũng OK ok  rồi đến lúc người ta đồi thì ố dè ố dè",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "t tưởng cảnh trong phim ko á",
@@ -4916,7 +5001,8 @@
    "seconds": null,
    "gold": "tôi tưởng cảnh trong phim không á",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Tại 1 tây là ngày nghỉ mới được thêm dô :))))",
@@ -4982,7 +5068,8 @@
    "seconds": null,
    "gold": "Tại 1 tây là ngày nghỉ mới được thêm vô :))))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Những người khoe kiếm đc xxx củ trên mạng đều là bước đầu của chiến dịch lùa gà",
@@ -5083,7 +5170,8 @@
    "seconds": null,
    "gold": "Những người khoe kiếm được xxx củ trên mạng đều là bước đầu của chiến dịch lùa gà",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Nhìn khác gì nghiện ko",
@@ -5119,7 +5207,8 @@
    "seconds": null,
    "gold": "Nhìn khác gì nghiện không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "chuẩn mẹ iu mình chưa",
@@ -5155,7 +5244,8 @@
    "seconds": null,
    "gold": "chuẩn mẹ yêu mình chưa",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Làm hẳn vid thay vì lưu của ng khác",
@@ -5211,7 +5301,8 @@
    "seconds": null,
    "gold": "Làm hẳn vid thay vì lưu của người khác",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "được con pet thật thà ko xem đc là nó bảo ko xem đc, rất nà ngoan",
@@ -5307,7 +5398,8 @@
    "seconds": null,
    "gold": "được con pet thật thà không xem được là nó bảo không xem được, rất là ngoan",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Nuôi đc mà dạy k đc thì thôi đừng nuôi, nuôi con chó mà bản thân chủ còn k lôi nổi nó thì đừng nuôi.",
@@ -5443,7 +5535,8 @@
    "seconds": null,
    "gold": "Nuôi được mà dạy không được thì thôi đừng nuôi, nuôi con chó mà bản thân chủ còn không lôi nổi nó thì đừng nuôi.",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Mẹ ăn bún mọc ko",
@@ -5479,7 +5572,8 @@
    "seconds": null,
    "gold": "Mẹ ăn bún mọc không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Sút qả tỉnh ngủ luôn",
@@ -5515,7 +5609,8 @@
    "seconds": null,
    "gold": "Sút quả tỉnh ngủ luôn",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "nè Nga  móc cái này đii",
@@ -5556,7 +5651,8 @@
    "seconds": null,
    "gold": "nè Nga  móc cái này đi",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ý định của m đúng k",
@@ -5597,7 +5693,8 @@
    "seconds": null,
    "gold": "ý định của mày đúng không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "chị linh tương lai r",
@@ -5633,7 +5730,8 @@
    "seconds": null,
    "gold": "chị linh tương lai rồi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ella mặt váy nhìn k quen cơ mà xinh cá",
@@ -5694,7 +5792,8 @@
    "seconds": null,
    "gold": "Ella mặt váy nhìn không quen cơ mà xinh quá",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ghép kh á c chứ thấy c hết v em buồn á :)))",
@@ -5770,7 +5869,8 @@
    "seconds": null,
    "gold": "ghép không á chị chứ thấy chị hết vậy em buồn á :)))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "e thử cho a quần đấy xem",
@@ -5816,7 +5916,8 @@
    "seconds": null,
    "gold": "em thử cho anh quần đấy xem",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ai có thông tin gia phả, điều kiện gđ đc ko ạ?",
@@ -5887,15 +5988,16 @@
    "seconds": null,
    "gold": "Ai có thông tin gia phả, điều kiện gia đình được không ạ?",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "nh ng ko cần biết đúng sai đã nHảy vào đánh ng ta",
-   "normalized": "những người không cần biết đúng sai đã nhảy vào đánh người ta",
+   "normalized": "nhiều người không cần biết đúng sai đã nhảy vào đánh người ta",
    "tokens": [
     {
      "src": "nh",
-     "out": "những",
+     "out": "nhiều",
      "changed": true
     },
     {
@@ -5963,7 +6065,8 @@
    "seconds": null,
    "gold": "những người không cần biết đúng sai đã nHảy vào đánh người ta",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Ăn cơm nhà k thích cứ thích ăn cơm nhà nước đây mà",
@@ -6039,7 +6142,8 @@
    "seconds": null,
    "gold": "Ăn cơm nhà không thích cứ thích ăn cơm nhà nước đây mà",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Quá xứng đáng với e",
@@ -6075,7 +6179,8 @@
    "seconds": null,
    "gold": "Quá xứng đáng với em",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "tôi thích xem cờ đỏ nhưng chói mắt thì tôi khum chịu",
@@ -6146,11 +6251,12 @@
    "seconds": null,
    "gold": "tôi thích xem cờ đỏ nhưng chói mắt thì tôi không chịu",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Thy lúc nói đây là lần cuối t săn sêu",
-   "normalized": "Thấy lúc nói đây là lần cuối tôi săn sêu",
+   "normalized": "Thấy lúc nói đây là lần cuối tôi săn sầu",
    "tokens": [
     {
      "src": "Thy",
@@ -6199,15 +6305,16 @@
     },
     {
      "src": "sêu",
-     "out": "sêu",
-     "changed": false
+     "out": "sầu",
+     "changed": true
     }
    ],
-   "n_changed": 2,
+   "n_changed": 3,
    "seconds": null,
    "gold": "Thy lúc nói đây là lần cuối tôi săn sêu",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "đừng hỏi tớ ôn j chưa nx",
@@ -6253,7 +6360,8 @@
    "seconds": null,
    "gold": "đừng hỏi tớ ôn gì chưa nữa",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "rồi riết t tưởng có nhiều người thiệc luônn áaa",
@@ -6314,11 +6422,12 @@
    "seconds": null,
    "gold": "rồi riết tôi tưởng có nhiều người thiệt luôn á",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "cô gái ấy khum bíc tôi zỗi ạ",
-   "normalized": "cô gái ấy không biết tôi giỗi ạ",
+   "normalized": "cô gái ấy không biết tôi giỏi ạ",
    "tokens": [
     {
      "src": "cô",
@@ -6352,7 +6461,7 @@
     },
     {
      "src": "zỗi",
-     "out": "giỗi",
+     "out": "giỏi",
      "changed": true
     },
     {
@@ -6365,11 +6474,12 @@
    "seconds": null,
    "gold": "cô gái ấy không biết tôi dỗi ạ",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "nói thế chứ chắc t sẽ là cái con ăn nh nhất cho mà xem ==\"",
-   "normalized": "nói thế chứ chắc tôi sẽ là cái con ăn nh nhất cho mà xem ==\"",
+   "normalized": "nói thế chứ chắc tôi sẽ là cái con ăn nhát nhất cho mà xem ==\"",
    "tokens": [
     {
      "src": "nói",
@@ -6423,8 +6533,8 @@
     },
     {
      "src": "nh",
-     "out": "nh",
-     "changed": false
+     "out": "nhát",
+     "changed": true
     },
     {
      "src": "nhất",
@@ -6452,11 +6562,12 @@
      "changed": false
     }
    ],
-   "n_changed": 1,
+   "n_changed": 2,
    "seconds": null,
    "gold": "nói thế chứ chắc tôi sẽ là cái con ăn nhiều nhất cho mà xem ==\"",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "mốt hai đứa cãi nhau phải đi mua vé số thui",
@@ -6522,7 +6633,8 @@
    "seconds": null,
    "gold": "mốt hai đứa cãi nhau phải đi mua vé số thôi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Bà Thiến nay bả chịu cừ rùi",
@@ -6568,7 +6680,8 @@
    "seconds": null,
    "gold": "Bà Thiến nay bả chịu cười rồi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ko biết khi tui đổi đời sẽ như nào nữa, mong k đen như này",
@@ -6654,7 +6767,8 @@
    "seconds": null,
    "gold": "không biết khi tui đổi đời sẽ như nào nữa, mong không đen như này",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Sợ v, tôi cũng k ăn dc thịt mỡ, bảo sao h vẫn ế",
@@ -6735,7 +6849,8 @@
    "seconds": null,
    "gold": "Sợ vậy, tôi cũng không ăn được thịt mỡ, bảo sao giờ vẫn ế",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "chắc hông coá âu ha",
@@ -6771,7 +6886,8 @@
    "seconds": null,
    "gold": "chắc không có đâu ha",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "rất là tốn thời gian và dung lượng đt",
@@ -6827,11 +6943,12 @@
    "seconds": null,
    "gold": "rất là tốn thời gian và dung lượng điện thoại",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Con mình k qli để chạy linh tinh xong còn đánh nta",
-   "normalized": "Con mình không quản lý để chạy linh tinh xong còn đánh người ta",
+   "normalized": "Con mình không quan tâm để chạy linh tinh xong còn đánh người ta",
    "tokens": [
     {
      "src": "Con",
@@ -6850,7 +6967,7 @@
     },
     {
      "src": "qli",
-     "out": "quản lý",
+     "out": "quan tâm",
      "changed": true
     },
     {
@@ -6898,7 +7015,8 @@
    "seconds": null,
    "gold": "Con mình không quản lí để chạy linh tinh xong còn đánh người ta",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "sữa của con phải mua liên tọi hoá ra là như vầy",
@@ -6969,7 +7087,8 @@
    "seconds": null,
    "gold": "sữa của con phải mua liên tục hoá ra là như vậy",
    "correct": false,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Nhà t từ ck đến con ai ăn mà bới là xog vs t",
@@ -7050,7 +7169,8 @@
    "seconds": null,
    "gold": "Nhà tôi từ chồng đến con ai ăn mà bới là xong với tôi",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "Chứ 4 hộp e súc miệng",
@@ -7091,7 +7211,8 @@
    "seconds": null,
    "gold": "Chứ 4 hộp em súc miệng",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "tự nhiên đc đổi địa chỉ làm",
@@ -7137,7 +7258,8 @@
    "seconds": null,
    "gold": "tự nhiên được đổi địa chỉ làm",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "A biết thằng nào không e xin fb :)))",
@@ -7193,7 +7315,8 @@
    "seconds": null,
    "gold": "Anh biết thằng nào không em xin fb :)))",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "T từng vô spa làm thời vụ hồi thất nghiệp",
@@ -7254,7 +7377,8 @@
    "seconds": null,
    "gold": "Tôi từng vô spa làm thời vụ hồi thất nghiệp",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "t cũng có 1 miếng",
@@ -7290,7 +7414,8 @@
    "seconds": null,
    "gold": "tôi cũng có 1 miếng",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "ny giờ mới học lớp 4 cứ từ từ",
@@ -7346,7 +7471,8 @@
    "seconds": null,
    "gold": "người yêu giờ mới học lớp 4 cứ từ từ",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "thử đi xem shop n có cấm cửa k",
@@ -7402,7 +7528,8 @@
    "seconds": null,
    "gold": "thử đi xem shop nó có cấm cửa không",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   },
   {
    "original": "E thấy ck trong bức ảnh này",
@@ -7448,7 +7575,11 @@
    "seconds": null,
    "gold": "Em thấy chồng trong bức ảnh này",
    "correct": true,
-   "cached": true
+   "cached": true,
+   "glossary": []
   }
- ]
+ ],
+ "business": {
+  "examples": []
+ }
 }

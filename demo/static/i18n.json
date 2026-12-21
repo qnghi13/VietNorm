@@ -48,7 +48,17 @@
   "result.stored": "kết quả đã chạy sẵn bằng đúng model này",
   "result.correct": "✓ đúng y đáp án",
   "result.gold": "đáp án chuẩn: {gold}",
-  "result.gpu": "ZeroGPU"
+  "result.gpu": "ZeroGPU",
+  "stats.biz_err.l1": "ERR trên câu hỏi kinh doanh (test)",
+  "stats.biz_err.l2": "chỉ thêm từ điển, chưa train thêm: {base}",
+  "stats.ambig.l1": "viết tắt nhập nhằng đoán đúng",
+  "stats.ambig.l2": "{n} lượt trên tập test",
+  "mode.label": "Chế độ",
+  "mode.social": "Mạng xã hội",
+  "mode.business": "Kinh doanh",
+  "input.placeholder_business": "vd: dthu th7 cua shop tang bn %",
+  "glossary.used": "Từ điển đã đưa vào prompt:",
+  "glossary.none": "không có mục nào khớp — model tự đoán"
  },
  "en": {
   "doc.title": "VietNorm — Vietnamese social-media text normalization",
@@ -99,6 +109,16 @@
   "result.stored": "stored output of this exact model",
   "result.correct": "✓ matches the reference",
   "result.gold": "reference: {gold}",
-  "result.gpu": "ZeroGPU"
+  "result.gpu": "ZeroGPU",
+  "stats.biz_err.l1": "error reduction rate on business questions (test)",
+  "stats.biz_err.l2": "glossary only, no extra training: {base}",
+  "stats.ambig.l1": "ambiguous abbreviations resolved",
+  "stats.ambig.l2": "{n} occurrences in the test set",
+  "mode.label": "Mode",
+  "mode.social": "Social media",
+  "mode.business": "Business",
+  "input.placeholder_business": "e.g. dthu th7 cua shop tang bn %",
+  "glossary.used": "Glossary entries put in the prompt:",
+  "glossary.none": "no entry matched — the model guesses on its own"
  }
 }

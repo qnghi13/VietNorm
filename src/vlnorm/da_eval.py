@@ -19,13 +19,21 @@ import argparse
 import dataclasses
 import hashlib
 import json
-import re
 import time
 from pathlib import Path
 
 from vlnorm.align import token_outputs, tokenize
 from vlnorm.da_data import read_sheet
 from vlnorm.data import Pair
+from vlnorm.glossary import (  # noqa: F401 — giữ tên cũ import được từ da_eval
+    ENTRY_SEP,
+    MEANING_SEP,
+    candidate_keys,
+    format_glossary,
+    load_glossary,
+    match_glossary,
+    token_key,
+)
 from vlnorm.io_utils import read_preds, save_json
 from vlnorm.metrics import bootstrap_err, paired_bootstrap, score
 from vlnorm.prompts import build_messages
@@ -35,61 +43,6 @@ PREDS_DIR = Path("outputs/da")
 # postprocess của giai đoạn A trả về câu gốc khi output dài hơn 1,5 lần (bắt vòng lặp lặp từ). Mở rộng viết tắt làm câu
 # dài ra: chính gold của 3/100 câu dev dài 1,6 lần ("dthu th7 bnhiu" → "doanh thu tháng 7 bao nhiêu") → nới thành 2.
 MAX_RATIO = 2.0
-MEANING_SEP = " / "
-ENTRY_SEP = "; "
-_EDGE_PUNCT = re.compile(r"^[^\w]+|[^\w]+$")
-_LETTERS_DIGITS = re.compile(r"([^\W\d_]+)(\d*)")
-
-
-# --------------------------------------------------------------------------- từ điển
-
-
-def load_glossary(path: str | Path) -> dict[str, list[str]]:
-    """domains/*.yaml → {viết tắt chữ thường: [nghĩa, ...]} (nghĩa hay gặp nhất đứng trước)."""
-    import unicodedata
-
-    import yaml
-
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    nfc = lambda s: unicodedata.normalize("NFC", str(s))  # noqa: E731
-    return {nfc(k).lower(): [nfc(m) for m in v] for k, v in raw.items()}
-
-
-def candidate_keys(token: str) -> list[str]:
-    """Các khóa từ điển có thể ứng với một token, cụ thể trước: "T5/2025," → ["t5/2025", "t5", "t"];
-    "dt?" → ["dt"]; "th7" → ["th7", "th"]. Phần số không bao giờ bị đổi, chỉ dùng để tìm khóa."""
-    t = _EDGE_PUNCT.sub("", token.lower())
-    keys = [t] if t else []
-    m = _LETTERS_DIGITS.match(t)
-    if m:
-        letters, digits = m.groups()
-        if digits and digits[0] in "0123456789":
-            keys.append(letters + digits[0])  # t5/2025 → t5 (khóa t2..t7)
-        keys.append(letters)
-    return list(dict.fromkeys(keys))
-
-
-def token_key(token: str, glossary: dict[str, list[str]]) -> str | None:
-    """Khóa từ điển cụ thể nhất khớp với token, hoặc None."""
-    return next((k for k in candidate_keys(token) if k in glossary), None)
-
-
-def match_glossary(sentence: str, glossary: dict[str, list[str]]) -> dict[str, list[str]]:
-    """Các mục từ điển xuất hiện trong câu, theo thứ tự xuất hiện lần đầu."""
-    found: dict[str, list[str]] = {}
-    for tok in tokenize(sentence):
-        k = token_key(tok, glossary)
-        if k is not None and k not in found:
-            found[k] = glossary[k]
-    return found
-
-
-def format_glossary(entries: dict[str, list[str]]) -> str | None:
-    """{"dt": ["doanh thu", "điện thoại"], "ck": ["chuyển khoản"]} → "dt = doanh thu / điện thoại; ck = chuyển khoản".
-    Không có mục nào → None (build_messages điền "(không có)", đúng như lúc train)."""
-    if not entries:
-        return None
-    return ENTRY_SEP.join(f"{k} = {MEANING_SEP.join(v)}" for k, v in entries.items())
 
 
 def build_da_messages(original: str, glossary: dict[str, list[str]] | None) -> list[dict]:

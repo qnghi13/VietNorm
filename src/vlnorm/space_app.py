@@ -1,10 +1,14 @@
-"""Demo trên HF Space Gradio + ZeroGPU: Gemma-4-E2B 4-bit + LoRA (đúng cấu hình đã chấm dev, ERR 0.786).
+"""Demo trên HF Space Gradio + ZeroGPU: Gemma-4-E2B 4-bit + LoRA giai đoạn B (cấu hình 4, seed 42), hai chế độ:
+Mạng xã hội (ô từ điển trống; ViLexNorm dev ERR 0.796) và Kinh doanh (ô từ điển điền các mục của domains/ban_hang.yaml
+có trong câu; DA test ERR 0.876) — đúng hai cách đã chấm adapter này.
 
-Thiết kế: docs/superpowers/specs/2026-12-14-zerogpu-space-design.md. Trang `demo/static` nằm trong một `gr.HTML`; JS
+Thiết kế: docs/superpowers/specs/2026-12-14-zerogpu-space-design.md, chế độ Kinh doanh:
+docs/superpowers/specs/2026-12-21-demo-v2-business-mode-design.md. Trang `demo/static` nằm trong một `gr.HTML`; JS
 gửi câu qua SỰ KIỆN Gradio (`trigger("submit")`), không qua `server_functions`: chỉ request xếp hàng sự kiện mới mang
 header `X-IP-Token` của người xem, thiếu nó thì ZeroGPU tính mọi lượt vào một quota chung cho cả Space.
 
-Giao thức (giá trị của `gr.HTML`): vào `{"id": n, "text": "…"}`; ra `{"id": n, "result": {…}}` hoặc
+Giao thức (giá trị của `gr.HTML`): vào `{"id": n, "text": "…", "mode": "social" | "business"}` (thiếu mode = social,
+trang cũ vẫn chạy); ra `{"id": n, "result": {…, "mode", "glossary": [{"key", "meanings"}]}}` hoặc
 `{"id": n, "error": "empty" | "too_long" | "quota" | "busy" | "gpu_timeout" | "model_error"}`.
 
 Phần đầu file không import torch / gradio / spaces (test chạy không cần GPU); phần nạp model và Gradio import muộn.
@@ -21,9 +25,13 @@ from pathlib import Path
 from typing import Callable
 
 from vlnorm.demo_app import InputError, build_result, clean_input
+from vlnorm.glossary import format_glossary, match_glossary
 from vlnorm.prompts import postprocess
 
 FORMAT = "sentence"
+MODES = ("social", "business")
+# Kinh doanh: mở rộng viết tắt làm câu dài ra, nên ngưỡng độ dài của postprocess là 2.0 như lúc chấm DA (da_eval.MAX_RATIO)
+BUSINESS_MAX_RATIO = 2.0
 log = logging.getLogger("vlnorm.space")
 
 # Cách ZeroGPU báo hết lượt / hết quota (thư viện `spaces`): tên lớp lỗi hoặc câu thông báo
@@ -36,11 +44,16 @@ _BUSY_CLASSES = ("ZeroGPUQueueTimeout", "ZeroGPUClientError")
 _BUSY_WORDS = ("no gpu was available",)
 
 
-def gpu_seconds(text: str) -> int:
-    """Số giây xin GPU cho một câu. ZeroGPU kiểm tra quota theo thời gian XIN (nhân hệ số loại GPU: 20 s → 30 s),
-    không theo thời gian chạy thật, nên xin sát theo độ dài câu: đo trên Space, câu 170 ký tự xin 9 s, sinh mất 5.7 s."""
+def gpu_seconds(text: str, glossary: str | None = None) -> int:
+    """Số giây xin GPU cho một câu (nhận cùng tham số với generate). ZeroGPU kiểm tra quota theo thời gian XIN (nhân
+    hệ số loại GPU: 20 s → 30 s), không theo thời gian chạy thật, nên xin sát theo độ dài câu: đo trên Space, câu 170
+    ký tự xin 9 s, sinh mất 5.7 s. Kinh doanh (có ô từ điển) sinh dài hơn câu nhập vì mở rộng viết tắt, nên mỗi ký tự
+    xin nhiều hơn."""
     base = float(os.environ.get("DUR_BASE", "4"))
-    per_char = float(os.environ.get("DUR_PER_CHAR", "0.03"))
+    if glossary is None:
+        per_char = float(os.environ.get("DUR_PER_CHAR", "0.03"))
+    else:
+        per_char = float(os.environ.get("DUR_PER_CHAR_BUSINESS", "0.05"))
     return max(1, round(base + per_char * len(text)))
 
 
@@ -61,30 +74,39 @@ def error_code(exc: BaseException) -> str:
     return "busy" if any(w in message for w in _BUSY_WORDS) else "model_error"
 
 
-def handle(value: str, generate: Callable[[str], str]) -> str:
-    """Xử lý một sự kiện từ trang. generate(câu đã làm sạch) -> output thô của model (chạy trên GPU)."""
+def handle(value: str, generate: Callable[[str, str | None], str],
+           glossary: dict[str, list[str]] | None = None) -> str:
+    """Xử lý một sự kiện từ trang. generate(câu đã làm sạch, nội dung ô từ điển hoặc None) -> output thô của model
+    (chạy trên GPU). `glossary`: từ điển của chế độ Kinh doanh (domains/ban_hang.yaml)."""
     try:
         req = json.loads(value or "")
-        req_id, text = req.get("id"), req.get("text", "")
+        req_id, text, mode = req.get("id"), req.get("text", ""), req.get("mode", "social")
         if not isinstance(text, str):
             raise ValueError
     except (ValueError, AttributeError):
         return json.dumps({"id": None, "error": "empty"})
+    if mode not in MODES or (mode == "business" and glossary is None):
+        log.warning("mode không hợp lệ hoặc thiếu từ điển: %r", mode if mode in MODES else "?")
+        return json.dumps({"id": req_id, "error": "model_error"})
     try:
         original = clean_input(text)
     except InputError as e:
         return json.dumps({"id": req_id, "error": str(e)})
+    entries = match_glossary(original, glossary) if mode == "business" else {}
+    # Mạng xã hội: ngưỡng mặc định của postprocess, như lúc chấm ViLexNorm
+    ratio = {"max_ratio": BUSINESS_MAX_RATIO} if mode == "business" else {}
     t0 = time.perf_counter()
     try:
-        raw = generate(original)
+        raw = generate(original, format_glossary(entries))
     except Exception as e:  # noqa: BLE001 — mọi lỗi thành mã lỗi cho trang; chi tiết chỉ ở log (không có câu nhập)
         code = error_code(e)
         log.warning("generate lỗi: %s (%s)", code, type(e).__name__)
         return json.dumps({"id": req_id, "error": code})
     seconds = time.perf_counter() - t0
-    log.info("xong sau %.2f s (%d ký tự)", seconds, len(original))
-    return json.dumps({"id": req_id, "result": build_result(original, postprocess(original, raw, FORMAT), seconds)},
-                      ensure_ascii=False)
+    log.info("xong sau %.2f s (%d ký tự, %s)", seconds, len(original), mode)
+    result = build_result(original, postprocess(original, raw, FORMAT, **ratio), seconds)
+    result.update(mode=mode, glossary=[{"key": k, "meanings": v} for k, v in entries.items()])
+    return json.dumps({"id": req_id, "result": result}, ensure_ascii=False)
 
 
 # ---------------------------------------------------------------- trang trong gr.HTML
@@ -173,7 +195,8 @@ def page_parts(static_dir: Path) -> dict:
     return {"html": html, "css": css, "head": FONT_HEAD, "js": js}
 
 
-def build_demo(generate: Callable[[str], str], static_dir: Path):
+def build_demo(generate: Callable[[str, str | None], str], static_dir: Path,
+               glossary: dict[str, list[str]] | None = None):
     """App Gradio: một gr.HTML chứa cả trang; sự kiện `submit` của nó chạy `handle` (qua hàng đợi Gradio, nên mang
     header quota ZeroGPU của người xem). css/head cần truyền vào launch: xem `demo.vn_parts`."""
     import gradio as gr
@@ -182,7 +205,7 @@ def build_demo(generate: Callable[[str], str], static_dir: Path):
     with gr.Blocks(title="VietNorm — chuẩn hóa tiếng Việt mạng xã hội") as demo:
         page = gr.HTML(value="{}", html_template=parts["html"], js_on_load=parts["js"], apply_default_css=False,
                        container=False, padding=False, elem_id="vn-root")
-        page.submit(lambda value: handle(value, generate), inputs=page, outputs=page, api_name="normalize",
+        page.submit(lambda value: handle(value, generate, glossary), inputs=page, outputs=page, api_name="normalize",
                     show_progress="hidden")
     demo.vn_parts = parts
     return demo
@@ -191,12 +214,14 @@ def build_demo(generate: Callable[[str], str], static_dir: Path):
 # ---------------------------------------------------------------- model (chỉ chạy trên Space)
 
 BASE = "google/gemma-4-E2B-it"
-MODEL_REPO = "qnghi13/vilexnorm-gemma4-e2b-gguf"  # có thư mục adapter/ (LoRA gemma4-e2b_r16_s42)
+MODEL_REPO = "qnghi13/vilexnorm-gemma4-e2b-gguf"
+# adapter_da/ = LoRA gemma4-e2b_da_r16_s42 (giai đoạn B cấu hình 4); adapter/ (giai đoạn A) giữ cho các bản Space cũ
+ADAPTER_SUBDIR = "adapter_da"
 # Ghim commit: repo đổi sau này cũng không làm Space chạy một thứ chưa được chấm điểm
 BASE_REVISION = "4adf15748de9e1a0097b6274cee9c15836c41c37"
 MODEL_REVISION = "396dab364fa062e20d9283b9659eeaea9ca7c818"  # commit "LoRA adapter (gemma4-e2b_r16_s42)"
-# sha256 của adapter_model.safetensors trong results/adapters_new_models.zip (output Kaggle của lần chạy đã chấm)
-ADAPTER_SHA256 = "7d4fdbaf668e5a033e920093d1cbe8d1d65a4d7fdc8ced0a37ec79bc17987dab"
+# sha256 của adapter_model.safetensors trong results/adapter_da.zip (output Kaggle của lần chạy đã chấm)
+ADAPTER_SHA256 = "2bcdc79d44f7845e74dcc600dfb53fb9d472cfcb55046b1bf5bd912e6e2178dc"
 
 
 def check_adapter(adapter_dir: Path, sha256: str = ADAPTER_SHA256) -> None:
@@ -223,7 +248,8 @@ def setup_logging() -> None:
 
 
 def load_model():
-    """Nạp đúng cấu hình đã chấm dev (ERR 0.786): base 4-bit NF4, double quant, tính fp16 (như T4), + LoRA.
+    """Nạp đúng cấu hình đã chấm (ViLexNorm dev 0.796, DA test 0.876): base 4-bit NF4, double quant, tính fp16 (như
+    T4), + LoRA giai đoạn B.
     Lúc khởi động ZeroGPU chưa cấp GPU thật: "cuda" chỉ là giả lập, riêng adapter phải đọc vào CPU (peft mặc định
     đọc thẳng vào GPU → lỗi "No CUDA GPUs are available")."""
     import torch
@@ -241,7 +267,8 @@ def load_model():
                                bnb_4bit_compute_dtype=torch.float16)
     model = AutoModelForCausalLM.from_pretrained(BASE, revision=BASE_REVISION, quantization_config=quant,
                                                  dtype=torch.float16, device_map="cuda")
-    adapter = Path(snapshot_download(MODEL_REPO, revision=MODEL_REVISION, allow_patterns=["adapter/*"])) / "adapter"
+    snapshot = snapshot_download(MODEL_REPO, revision=MODEL_REVISION, allow_patterns=[f"{ADAPTER_SUBDIR}/*"])
+    adapter = Path(snapshot) / ADAPTER_SUBDIR
     check_adapter(adapter)
     model = PeftModel.from_pretrained(model, str(adapter), torch_device="cpu")
     model.eval()
@@ -252,6 +279,13 @@ def default_static_dir() -> Path:
     """Trong thư mục Space: <space>/static; trong repo: demo/static."""
     here = Path(__file__).resolve().parent.parent
     return here / "static" if (here / "static").is_dir() else here.parent / "demo" / "static"
+
+
+def default_glossary_path() -> Path:
+    """Trong thư mục Space: <space>/domains/ban_hang.yaml; trong repo: domains/ban_hang.yaml."""
+    here = Path(__file__).resolve().parent.parent
+    space = here / "domains" / "ban_hang.yaml"
+    return space if space.is_file() else here.parent / "domains" / "ban_hang.yaml"
 
 
 def main() -> None:
@@ -265,12 +299,16 @@ def main() -> None:
     import torch
 
     from vlnorm.infer_llm import generate_batch
-    from vlnorm.prompts import build_conversation
+    from vlnorm.glossary import load_glossary
+    from vlnorm.prompts import build_messages
 
     @spaces.GPU(duration=gpu_seconds)  # hàm duration nhận cùng tham số với generate
-    def generate(text: str) -> str:
+    def generate(text: str, glossary: str | None) -> str:
         with torch.inference_mode():
-            return generate_batch(model, tokenizer, [build_conversation(text, [], FORMAT)], [text])[0]
+            # cùng prompt với lúc chấm: da_eval (Kinh doanh) / build_conversation(text, [], FORMAT) (Mạng xã hội)
+            messages = build_messages(text, glossary=glossary, output_format=FORMAT)
+            return generate_batch(model, tokenizer, [messages], [text])[0]
 
-    demo = build_demo(generate, Path(os.environ.get("STATIC_DIR", default_static_dir())))
+    glossary = load_glossary(os.environ.get("GLOSSARY", default_glossary_path()))
+    demo = build_demo(generate, Path(os.environ.get("STATIC_DIR", default_static_dir())), glossary)
     demo.launch(css=demo.vn_parts["css"], head=demo.vn_parts["head"], footer_links=[])

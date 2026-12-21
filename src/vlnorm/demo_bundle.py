@@ -20,7 +20,9 @@ PKG = Path(__file__).resolve().parent
 # Docker: chỉ các module thuần Python — serving/prompts/align/data không import torch (test_demo_bundle kiểm tra)
 MODULES = ("__init__.py", "align.py", "data.py", "prompts.py", "serving.py", "demo_app.py")
 # ZeroGPU: thêm phần nạp model (hf_utils, infer_llm và các module nó import); test kiểm tra đủ mọi import vlnorm.*
-ZEROGPU_MODULES = (*MODULES, "space_app.py", "hf_utils.py", "infer_llm.py", "evaluate.py", "io_utils.py", "metrics.py")
+ZEROGPU_MODULES = (*MODULES, "space_app.py", "glossary.py", "hf_utils.py", "infer_llm.py", "evaluate.py", "io_utils.py",
+                   "metrics.py")
+GLOSSARY = REPO_ROOT / "domains" / "ban_hang.yaml"
 PLACEHOLDER_REPO = "HF_USER/vilexnorm-gemma4-e2b-gguf"  # thay bằng repo model thật khi bundle
 
 
@@ -36,6 +38,8 @@ def bundle(out: Path, model_repo: str | None = None, target: str = "docker") -> 
         (out / "vlnorm").mkdir()
         for name in ZEROGPU_MODULES:
             shutil.copy2(PKG / name, out / "vlnorm" / name)
+        (out / "domains").mkdir()  # từ điển của chế độ Kinh doanh (space_app.default_glossary_path)
+        shutil.copy2(GLOSSARY, out / "domains" / GLOSSARY.name)
         return out
     if target != "docker":
         raise ValueError(f"target không hợp lệ: {target}")

@@ -78,6 +78,11 @@ def test_zerogpu_bundle(tmp_path):
     assert "transformers==5.25.1" in req and not any(r.startswith(("torch", "gradio", "spaces")) for r in req)
     assert (out / "static" / "app.js").exists() and "space_app" in (out / "app.py").read_text(encoding="utf-8")
     assert not (out / "Dockerfile").exists()
+    # chế độ Kinh doanh: space_app đọc từ điển ở <space>/domains/ban_hang.yaml (đúng file đã chấm)
+    from vlnorm import REPO_ROOT
+
+    assert "glossary.py" in files
+    assert (out / "domains" / "ban_hang.yaml").read_bytes() == (REPO_ROOT / "domains" / "ban_hang.yaml").read_bytes()
 
 
 def test_zerogpu_requirements_match_constraints():

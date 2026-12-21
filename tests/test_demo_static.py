@@ -144,3 +144,35 @@ def test_business_examples_sheet(sheet=BUSINESS_EXAMPLES):
     matches = [match_glossary(p.original, glossary) for p in pairs]
     assert all(matches)  # mỗi câu có ít nhất một viết tắt trong từ điển
     assert sum(any(len(v) >= 2 for v in m.values()) for m in matches) >= 3  # có viết tắt nhập nhằng
+
+
+# ---------------------------------------------------------------- chế độ Mạng xã hội / Kinh doanh (demo v2)
+
+
+def test_mode_keys_translated():
+    t = json.loads((STATIC / "i18n.json").read_text(encoding="utf-8"))
+    for key in ("mode.label", "mode.social", "mode.business", "input.placeholder_business", "glossary.used",
+                "glossary.none", "stats.biz_err.l1", "stats.biz_err.l2", "stats.ambig.l1", "stats.ambig.l2"):
+        assert key in t["vi"] and key in t["en"], key
+    assert t["vi"]["mode.business"] == "Kinh doanh" and t["en"]["mode.business"] == "Business"
+    assert t["vi"]["mode.social"] == "Mạng xã hội" and t["en"]["mode.social"] == "Social media"
+
+
+def test_mode_switch_markup():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    modes = re.search(r'<div id="modes"[^>]*>(.*?)</div>', html, re.S)
+    assert modes and " hidden" in modes.group(0).split(">")[0]  # chỉ hiện ở backend zerogpu
+    assert 'data-mode="social"' in modes.group(1) and 'data-mode="business"' in modes.group(1)
+    assert 'id="glossary"' in html
+
+
+def test_gradio_sends_mode():
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert re.search(r"JSON\.stringify\(\{\s*id,\s*text,\s*mode\s*\}\)", js)
+
+
+def test_mode_buttons_locked_while_busy():
+    # đổi chế độ khi một câu đang chạy sẽ vẽ kết quả chế độ cũ dưới chế độ mới: khóa nút chế độ khi bận
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    body = js.split("function setBusy")[1].split("\n  }\n")[0]
+    assert "#modes button" in body

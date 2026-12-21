@@ -15,11 +15,20 @@ from vlnorm import REPO_ROOT
 from vlnorm.align import token_outputs, tokenize
 from vlnorm.data import load_split
 from vlnorm.demo_app import build_result
+from vlnorm.glossary import load_glossary, match_glossary
 from vlnorm.io_utils import read_preds
 
 RESULTS = REPO_ROOT / "results"
 GGUF_RUN = "gemma4-e2b_r16_s42_Q4_K_M"  # bản chạy trong Docker (llama.cpp, CPU)
-HF_RUN = "gemma4-e2b_r16_s42"  # bản chạy trên ZeroGPU: base 4-bit + LoRA, đúng cấu hình đã chấm dev
+# bản chạy trên ZeroGPU: base 4-bit + LoRA giai đoạn B cấu hình 4 seed 42, cho cả hai chế độ
+HF_RUN = "gemma4-e2b_da_r16_s42"  # Mạng xã hội: ô từ điển trống, chấm trên ViLexNorm dev
+BUSINESS_RUN = "gemma4-e2b_da_r16_gloss_s42"  # Kinh doanh: cùng adapter, ô từ điển điền, chấm trên DA test
+BUSINESS_BASELINE_RUN = "gemma4-e2b_r16_gloss_s42"  # cấu hình 2: adapter giai đoạn A + từ điển, chưa train thêm
+GLOSSARY = REPO_ROOT / "domains" / "ban_hang.yaml"
+BUSINESS_SHEET = REPO_ROOT / "demo" / "business_examples.csv"  # câu tự đặt (không lấy từ câu hỏi cuộc thi)
+# Câu mẫu chế độ Kinh doanh: id trong BUSINESS_SHEET, chọn từ các câu model sửa đúng y gold (notebook
+# kaggle_demo_business), mỗi câu một kiểu lỗi.
+BUSINESS_EXAMPLE_IDS: tuple[str, ...] = ()
 N_SAMPLES = 100
 MAX_CHARS = 300
 
@@ -42,8 +51,21 @@ def _metric(run: str, results: Path) -> dict:
     return json.loads((results / run / "dev_metrics.json").read_text())
 
 
+def business_stats(results: Path = RESULTS) -> list[dict]:
+    """Số liệu chế độ Kinh doanh: số TEST của đúng cấu hình đang chạy (dev lạc quan: từ điển dựng từ business dev)."""
+    test = json.loads((results / "da" / BUSINESS_RUN / "test_metrics.json").read_text())
+    base = json.loads((results / "da" / BUSINESS_BASELINE_RUN / "test_metrics.json").read_text())
+    ambig = test["glossary_tokens"]["ambiguous"]
+    return [
+        _stat(f"{test['err']:.2f}", "stats.biz_err.l1", "stats.biz_err.l2", base=f"{base['err']:.2f}"),
+        _stat(f"{round(100 * ambig['accuracy'])}%", "stats.ambig.l1", "stats.ambig.l2", n=ambig["n"]),
+        _stat("2B", "stats.model.l1", "stats.model.l2"),
+    ]
+
+
 def site_stats(results: Path = RESULTS) -> dict:
-    """Số liệu theo backend: trang không bao giờ hiện số đo trên một cấu hình khác với cấu hình đang chạy."""
+    """Số liệu theo backend ("zerogpu", "cpu") và chế độ Kinh doanh ("business"): trang không bao giờ hiện số đo trên
+    một cấu hình khác với cấu hình đang chạy."""
     choice = json.loads((results / "gguf" / "decision_cache.json").read_text())["choice"]
     bartpho = f"{statistics.mean(_metric(f'bartpho_s{s}', results)['err'] for s in (42, 43, 44)):.2f}"
     dev = load_split("dev")
@@ -61,12 +83,33 @@ def site_stats(results: Path = RESULTS) -> dict:
             _stat(f"{choice['gguf_mb'] * 2**20 / 1e9:.1f} GB", "stats.size.l1", "stats.size.l2",
                   model="Gemma-4-E2B", quant=choice["quant"]),
         ],
+        "business": business_stats(results),
     }
 
 
-def stored_result(original: str, output: str, gold: str) -> dict:
-    """Kết quả lưu sẵn (đầu ra của model trên dev), cùng dạng với kết quả chạy thật, thêm đáp án chuẩn."""
-    return {**build_result(original, output, None), "gold": gold, "correct": output == gold, "cached": True}
+def stored_result(original: str, output: str, gold: str, glossary: dict[str, list[str]] | None = None) -> dict:
+    """Kết quả lưu sẵn (đầu ra của model), cùng dạng với kết quả chạy thật, thêm đáp án chuẩn. `glossary`: từ điển
+    của chế độ Kinh doanh (các mục khớp câu là các mục đã vào prompt); None = Mạng xã hội, ô từ điển trống."""
+    entries = match_glossary(original, glossary) if glossary else {}
+    return {**build_result(original, output, None), "gold": gold, "correct": output == gold, "cached": True,
+            "glossary": [{"key": k, "meanings": v} for k, v in entries.items()]}
+
+
+def business_examples(results: Path = RESULTS) -> list[dict]:
+    """Câu mẫu chế độ Kinh doanh (BUSINESS_EXAMPLE_IDS), với đầu ra lưu sẵn từ notebook kaggle_demo_business."""
+    if not BUSINESS_EXAMPLE_IDS:
+        return []
+    from vlnorm.da_eval import load_labeled
+
+    ids, pairs = load_labeled(BUSINESS_SHEET)
+    run = results / "demo_business" / BUSINESS_RUN
+    if json.loads((run / "business_examples_ids.json").read_text()) != ids:
+        raise ValueError(f"{run}: thứ tự câu khác {BUSINESS_SHEET}")
+    preds = read_preds(run / "business_examples.jsonl", len(pairs))
+    glossary = load_glossary(GLOSSARY)
+    by_id = {i: (pair, pred) for i, pair, pred in zip(ids, pairs, preds)}
+    return [stored_result(by_id[i][0].original, by_id[i][1], by_id[i][0].normalized, glossary)
+            for i in BUSINESS_EXAMPLE_IDS]
 
 
 def example_candidates(results: Path = RESULTS, max_chars: int = 60, min_changed: int = 2) -> list[dict]:
@@ -101,6 +144,7 @@ def build_data(results: Path = RESULTS) -> dict:
         "stats": site_stats(results),
         "examples": [stored(i) for i in EXAMPLE_IDS],
         "samples": [stored(i) for i in sample_ids()],
+        "business": {"examples": business_examples(results)},
     }
 
 

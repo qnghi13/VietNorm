@@ -33,6 +33,7 @@
     </section>
 
     <section class="box">
+      <div id="modes" class="modes" role="group" data-i18n-aria="mode.label" hidden><button type="button" data-mode="social" data-i18n="mode.social">Mạng xã hội</button><button type="button" data-mode="business" data-i18n="mode.business">Kinh doanh</button></div>
       <form id="form" autocomplete="off">
         <textarea id="text" rows="1" maxlength="300" spellcheck="false" enterkeyhint="send"
                   data-i18n-placeholder="input.placeholder" data-i18n-aria="input.label" placeholder="vd: z anh mua dthoai k"></textarea>
@@ -43,6 +44,7 @@
       </form>
       <p id="status" class="status" role="status" aria-live="polite" hidden></p>
       <div id="tiles" class="tiles" aria-live="polite"></div>
+      <p id="glossary" class="glossary" hidden></p>
       <div id="meta" class="meta" hidden>
         <span id="meta-text"></span>
         <button id="copy" type="button" class="copy" data-i18n="btn.copy">Sao chép</button>

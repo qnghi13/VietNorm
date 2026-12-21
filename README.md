@@ -18,14 +18,15 @@ It compares seq2seq baselines (BARTpho, ViT5) with small LLMs (Qwen2.5, Qwen3.5,
 [ViLexNorm (EACL 2024)](https://aclanthology.org/2024.eacl-long.85). Every model is scored by one open evaluator. The
 smallest model that is good enough is deployed as a free demo.
 
-**Demo:** [huggingface.co/spaces/qnghi13/VietNorm](https://huggingface.co/spaces/qnghi13/VietNorm)
+**Demo:** [huggingface.co/spaces/qnghi13/VietNorm](https://huggingface.co/spaces/qnghi13/VietNorm), with two modes:
+Social media and Business (shop-analytics questions, see [Phase B](#phase-b-shop-analytics-questions)).
 
 ## Main results
 
 - **Gemma-4-E4B + QLoRA reaches ERR 0.843 ± 0.002 on test** (3 seeds). BARTpho-syllable, the paper's best model,
   reaches 0.643 ± 0.014 when reproduced and scored with the same evaluator.
 - **A small model matches a 7B one:** Gemma-4-E2B (~2B effective parameters) scores 0.809, on par with Qwen2.5-7B
-  (0.811). It is the model behind the demo.
+  (0.811). It is the model behind the demo (in its phase B version, ViLexNorm test 0.808).
 - **Without fine-tuning, LLMs are worse than leaving the text unchanged:** Qwen2.5-7B scores ERR −0.27 zero-shot and
   0.19 five-shot on dev. After QLoRA (2 epochs, ~2 hours on one T4) it reaches 0.78.
 
@@ -54,6 +55,43 @@ other.
 are reported as mean ± std over seeds 42/43/44. Pairs of configurations are compared with a paired bootstrap
 ([metrics.paired_bootstrap](src/vlnorm/metrics.py)). Decision thresholds (whether to keep a change) are written down
 before the run.
+
+## Phase B: shop-analytics questions
+
+Shop owners ask a data-analysis assistant in abbreviated, diacritic-free Vietnamese, and business abbreviations are
+ambiguous: is `dt` *doanh thu* ("revenue"), *điện thoại* ("phone") or *diện tích* ("area")? The phase A model never saw
+this kind of text. Example (made up):
+
+```
+dt thang nay cua shop tang bn %   →   doanh thu tháng này của shop tăng bao nhiêu %
+("how many % did the shop's revenue grow this month")
+```
+
+**Data.** Questions come from the public question set of a DA-agent competition (not republished here), split by shop:
+100 dev and **625 test** questions labeled by hand following the [labeling guidelines](docs/annotation-guidelines.md).
+Leaving the test questions unchanged gets only 72% of tokens right (ViLexNorm: 84%), so they are noisier than social-media
+comments. The glossary [domains/ban_hang.yaml](domains/ban_hang.yaml) (54 abbreviations, 30 of them ambiguous) is built
+from the dev shops only, and only the entries that occur in a sentence go into the prompt's `Từ điển:` (glossary) slot.
+
+**Configurations** (Gemma-4-E2B, chosen on dev with a decision rule written down in advance, then run once on test):
+
+| configuration (test, 3 seeds) | ERR | precision | recall | ambiguous abbreviations right |
+|---|---|---|---|---|
+| 1. phase A adapter, no glossary | 0.636 ± 0.011 | 0.777 | 0.652 | 39% |
+| 2. phase A adapter + glossary in the prompt | 0.704 ± 0.015 | 0.824 | 0.721 | 50% |
+| 4. extra synthetic training + glossary (demo) | **0.883 ± 0.008** | 0.895 | 0.913 | 88% |
+
+- **Extra training plus the glossary: +0.179 ERR** over the glossary alone (per seed +0.155 / +0.202 / +0.179, every
+  95% CI above 0). Synthetic data ([da_synth.py](src/vlnorm/da_synth.py)): 1,500 ViLexNorm sentences with all diacritics
+  stripped, and 270 variants of 45 clean questions picked automatically from the dev shops, abbreviated by reversing
+  the glossary, stripped of diacritics or given teencode.
+- **The glossary helps on shops it was not built from:** +0.067 ERR (E4B: +0.066).
+- **No forgetting of phase A:** ViLexNorm test 0.8075 ± 0.0054 vs 0.8091 ± 0.0022 before the extra training (every
+  per-seed CI includes 0). Clean questions changed by mistake did not increase (about 10 of 197).
+- Configuration 3 (extra training, no glossary) was not run: configuration 4 had already passed the decision rule on dev.
+
+Details, the decision rule and per-seed results: [phase B design](docs/superpowers/specs/2026-12-15-da-queries-normalization-design.md)
+(in Vietnamese); numbers in [results/da/](results/da/).
 
 ## What did not help
 
@@ -96,8 +134,10 @@ form). Full report, in Vietnamese: [results/error_analysis/dev_report.md](result
 
 ## Deployment
 
-- **ZeroGPU demo** ([space_app.py](src/vlnorm/space_app.py)): Gemma-4-E2B in NF4 + LoRA on a free Gradio ZeroGPU
-  Space. The base model and adapter are pinned to commits and the adapter is checked against a sha256. The GPU time
+- **ZeroGPU demo** ([space_app.py](src/vlnorm/space_app.py)): Gemma-4-E2B in NF4 + the phase B LoRA on a free Gradio
+  ZeroGPU Space, with two modes sharing one adapter: Social media (empty glossary slot) and Business (glossary entries
+  that match the sentence; the page lists the entries used). The base model and adapter are pinned to commits and the
+  adapter is checked against a sha256. The GPU time
   requested scales with sentence length, and quota or busy errors are shown to the visitor as clear messages.
 - **GGUF on CPU** ([gguf.py](src/vlnorm/gguf.py)). The LoRA is merged and quantized to Q4_K_M (3.3 GB) and served with
   `llama-server`, with prompts tokenized by the same HF tokenizer used in training. Dev ERR drops by 0.005 against the
@@ -157,8 +197,10 @@ Code comments, docstrings and generated reports are in Vietnamese.
 
 ## Next
 
-Phase B: domain abbreviations (does `dt` mean *doanh thu*, "revenue", or *điện thoại*, "phone"?), with a hand-labeled
-test set and a domain glossary injected into the prompt. The prompt already has a slot reserved for the glossary.
+- **End-to-end evaluation:** does normalizing questions first make the DA agent answer more of them correctly?
+- **Phase C:** several domains; can a model trained to read the glossary in its prompt normalize a domain it never saw in
+  training, given only that domain's glossary?
+
 Plan (in Vietnamese): [PLAN-vilexnorm.md](PLAN-vilexnorm.md).
 
 ## License

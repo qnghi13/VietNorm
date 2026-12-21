@@ -14,8 +14,9 @@ def test_site_stats_per_backend():
 
     s = site_stats()
     z = {x["l1"]: x for x in s["zerogpu"]}
-    assert z["stats.err.l1"]["value"] == "0.79" and z["stats.err.l1"]["vars"] == {"bartpho": "0.61"}  # 0.7860 vs 0.6099
-    assert z["stats.exact.l1"]["value"] == "69%" and z["stats.exact.l1"]["vars"] == {"n": 725, "total": 1050}
+    # adapter giai đoạn B (gemma4-e2b_da_r16_s42) chạy cả hai chế độ: ViLexNorm dev 0.7959 vs BARTpho 0.6099
+    assert z["stats.err.l1"]["value"] == "0.80" and z["stats.err.l1"]["vars"] == {"bartpho": "0.61"}
+    assert z["stats.exact.l1"]["value"] == "70%" and z["stats.exact.l1"]["vars"] == {"n": 732, "total": 1050}
     c = {x["l1"]: x for x in s["cpu"]}
     assert c["stats.err.l1"]["value"] == "0.78" and c["stats.speed.l1"]["value"] == "2.8 s"
     assert len(s["zerogpu"]) == len(s["cpu"]) == 3
@@ -35,6 +36,7 @@ def test_samples_are_stored_hf_outputs():
     assert len(d["samples"]) == 100 and all(s["cached"] and s["seconds"] is None for s in d["samples"])
     assert all(len(s["original"]) <= 300 and s["gold"] != s["original"] for s in d["samples"])
     assert all(" ".join(t["out"] for t in s["tokens"] if t["out"]) == s["normalized"] for s in d["samples"])
+    assert all(s["glossary"] == [] for s in d["samples"] + d["examples"])  # Mạng xã hội: ô từ điển trống
     assert {e["correct"] for e in d["examples"]} == {True}
 
 
@@ -42,3 +44,14 @@ def test_data_json_in_sync():
     from vlnorm.demo_data import build_data
 
     assert json.loads(DATA_JSON.read_text(encoding="utf-8")) == build_data()
+
+
+def test_business_stats():
+    # số test của đúng cấu hình chế độ Kinh doanh (cấu hình 4 seed 42); dev lạc quan vì từ điển dựng từ business dev
+    from vlnorm.demo_data import site_stats
+
+    b = {x["l1"]: x for x in site_stats()["business"]}
+    assert b["stats.biz_err.l1"]["value"] == "0.88" and b["stats.biz_err.l1"]["l2"] == "stats.biz_err.l2"
+    assert b["stats.biz_err.l1"]["vars"] == {"base": "0.72"}  # cấu hình 2 seed 42 (chỉ thêm từ điển): 0.7205
+    assert b["stats.ambig.l1"]["value"] == "87%" and b["stats.ambig.l1"]["vars"] == {"n": 224}
+    assert b["stats.model.l1"]["value"] == "2B" and len(b) == 3

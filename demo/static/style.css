@@ -99,6 +99,20 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; }
 }
 .go:disabled { opacity: .6; cursor: progress; }
 
+/* Nút chọn chế độ (Mạng xã hội / Kinh doanh): hai nút dính nhau, nút đang chọn tô gradient */
+.modes {
+  display: inline-flex; margin-bottom: 14px; padding: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(244, 114, 182, .35);
+}
+.modes button {
+  font: inherit; font-size: 14px; padding: 6px 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: none; color: #f9a8d4;
+}
+.modes button[aria-pressed="true"] { background: var(--grad); color: #14051f; font-weight: 600; }
+.modes button:disabled { cursor: progress; }
+.modes button:not([aria-pressed="true"]):disabled { opacity: .5; }
+.glossary { margin: 14px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
 .status { margin: 16px 0 0; font-size: 14px; color: #fbcfe8; }
 .status.error { color: #fca5a5; }
 
