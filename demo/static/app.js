@@ -122,7 +122,9 @@ function startVietNorm(options) {
   function applyLang() {
     document.documentElement.lang = lang;
     if (!options.root) document.title = t("doc.title");
-    root.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    // Chế độ Kinh doanh dùng bản "<khóa>_business" nếu i18n có (tiêu đề, dòng phụ), còn lại dùng chung
+    const modeKey = (key) => (mode === "business" && I18N.vi && `${key}_business` in I18N.vi ? `${key}_business` : key);
+    root.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(modeKey(el.dataset.i18n)); });
     root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     root.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     root.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));

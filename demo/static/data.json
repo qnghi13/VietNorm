@@ -58,11 +58,11 @@
     "l1": "stats.biz_err.l1",
     "l2": "stats.biz_err.l2",
     "vars": {
-     "base": "0.72"
+     "base": "0.70"
     }
    },
    {
-    "value": "87%",
+    "value": "88%",
     "l1": "stats.ambig.l1",
     "l2": "stats.ambig.l2",
     "vars": {
@@ -7607,12 +7607,12 @@
      },
      {
       "src": "đh",
-      "out": "đơn hàng hôm",
+      "out": "đơn hàng",
       "changed": true
      },
      {
       "src": "hnay",
-      "out": "nay",
+      "out": "hôm nay",
       "changed": true
      },
      {

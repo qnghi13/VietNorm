@@ -58,13 +58,20 @@ def _metric(run: str, results: Path) -> dict:
 
 
 def business_stats(results: Path = RESULTS) -> list[dict]:
-    """Số liệu chế độ Kinh doanh: số TEST của đúng cấu hình đang chạy (dev lạc quan: từ điển dựng từ business dev)."""
-    test = json.loads((results / "da" / BUSINESS_RUN / "test_metrics.json").read_text())
-    base = json.loads((results / "da" / BUSINESS_BASELINE_RUN / "test_metrics.json").read_text())
-    ambig = test["glossary_tokens"]["ambiguous"]
+    """Số liệu chế độ Kinh doanh: số TEST, trung bình 3 seed như README (dev lạc quan: từ điển dựng từ business
+    dev). Adapter đang chạy là seed 42 của cấu hình 4; trung bình 3 seed để trang khớp bảng kết quả đã công bố."""
+    def mean_test(run: str, get) -> float:
+        stem = run.removesuffix("_s42")
+        return statistics.mean(get(json.loads((results / "da" / f"{stem}_s{s}" / "test_metrics.json").read_text()))
+                               for s in (42, 43, 44))
+
+    err = mean_test(BUSINESS_RUN, lambda m: m["err"])
+    base = mean_test(BUSINESS_BASELINE_RUN, lambda m: m["err"])
+    ambig = mean_test(BUSINESS_RUN, lambda m: m["glossary_tokens"]["ambiguous"]["accuracy"])
+    n = json.loads((results / "da" / BUSINESS_RUN / "test_metrics.json").read_text())["glossary_tokens"]["ambiguous"]["n"]
     return [
-        _stat(f"{test['err']:.2f}", "stats.biz_err.l1", "stats.biz_err.l2", base=f"{base['err']:.2f}"),
-        _stat(f"{round(100 * ambig['accuracy'])}%", "stats.ambig.l1", "stats.ambig.l2", n=ambig["n"]),
+        _stat(f"{err:.2f}", "stats.biz_err.l1", "stats.biz_err.l2", base=f"{base:.2f}"),
+        _stat(f"{round(100 * ambig)}%", "stats.ambig.l1", "stats.ambig.l2", n=n),
         _stat("2B", "stats.model.l1", "stats.model.l2"),
     ]
 

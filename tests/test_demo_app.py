@@ -132,6 +132,9 @@ def test_display_tokens_split_multi_token_replacements():
     assert display_tokens("x in chào", "xin chào") == ["xin", "", "chào"]  # n-1: giữ quy ước, âm tiết đầu nhận cả
     assert display_tokens("ko bik j", "không biết gì") == ["không", "biết", "gì"]
     assert display_tokens("e đag ăn", "em đang ăn cơm") == ["em", "đang", "ăn cơm"]  # chèn: nối vào âm tiết trước
+    # viết tắt nở thành nhiều âm tiết cạnh một viết tắt khác: "hôm" thuộc "hnay", không thuộc "đh" (lỗi trên demo)
+    assert display_tokens("cua đh hnay la bn", "của đơn hàng hôm nay là bao nhiêu") == [
+        "của", "đơn hàng", "hôm nay", "là", "bao nhiêu"]
 
 
 def test_display_tokens_fast_on_long_dense_input():

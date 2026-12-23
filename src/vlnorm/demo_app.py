@@ -56,8 +56,15 @@ def _split_block(src: list[str], tgt: list[str]) -> list[str]:
     Nhóm của mọi âm tiết trừ âm tiết cuối có tối đa MAX_GROUP âm tiết: không giới hạn thì DP là O(n·m²) phép so chuỗi
     và một câu dài viết tắt dày đặc treo request hàng chục giây."""
     n, m = len(src), len(tgt)
-    sim = lambda a, b: difflib.SequenceMatcher(a=_skeleton(a), b=_skeleton(b), autojunk=False).ratio()  # noqa: E731
-    best = {(0, 0): (0.0, [])}  # (i âm tiết gốc đã chia, j âm tiết đích đã dùng) → (điểm, các nhóm)
+
+    def sim(a: str, b: str) -> tuple[int, float]:
+        # (số ký tự khớp, tỉ lệ giống), so theo thứ tự từ điển. Chỉ cộng tỉ lệ thì nhóm ngắn luôn được lợi:
+        # "hnay"~"nay" (0.86) thắng "hnay"~"hôm nay" (0.73), "hôm" bị đẩy sang "đh". Đếm ký tự khớp thì "hôm nay"
+        # khớp h,n,a,y (4) > "nay" (3); tỉ lệ chỉ phân xử khi hòa.
+        sm = difflib.SequenceMatcher(a=_skeleton(a), b=_skeleton(b), autojunk=False)
+        return sum(bl.size for bl in sm.get_matching_blocks()), sm.ratio()
+
+    best = {(0, 0): ((0, 0.0), [])}  # (i âm tiết gốc đã chia, j âm tiết đích đã dùng) → (điểm, các nhóm)
     for i in range(n):
         for j in range(m + 1):
             if (i, j) not in best:
@@ -65,7 +72,8 @@ def _split_block(src: list[str], tgt: list[str]) -> list[str]:
             score, groups = best[(i, j)]
             for k in range(j, min(j + MAX_GROUP, m) + 1) if i < n - 1 else [m]:  # âm tiết gốc cuối nhận phần còn lại
                 g = " ".join(tgt[j:k])
-                cand = (score + (sim(src[i], g) if g else 0.0), [*groups, g])
+                d = sim(src[i], g) if g else (0, 0.0)
+                cand = ((score[0] + d[0], score[1] + d[1]), [*groups, g])
                 if (i + 1, k) not in best or cand[0] > best[(i + 1, k)][0]:
                     best[(i + 1, k)] = cand
     return best[(n, m)][1]

@@ -47,13 +47,14 @@ def test_data_json_in_sync():
 
 
 def test_business_stats():
-    # số test của đúng cấu hình chế độ Kinh doanh (cấu hình 4 seed 42); dev lạc quan vì từ điển dựng từ business dev
+    # số test của cấu hình chế độ Kinh doanh (cấu hình 4), trung bình 3 seed; dev lạc quan vì từ điển dựng từ business dev
     from vlnorm.demo_data import site_stats
 
     b = {x["l1"]: x for x in site_stats()["business"]}
     assert b["stats.biz_err.l1"]["value"] == "0.88" and b["stats.biz_err.l1"]["l2"] == "stats.biz_err.l2"
-    assert b["stats.biz_err.l1"]["vars"] == {"base": "0.72"}  # cấu hình 2 seed 42 (chỉ thêm từ điển): 0.7205
-    assert b["stats.ambig.l1"]["value"] == "87%" and b["stats.ambig.l1"]["vars"] == {"n": 224}
+    # trung bình 3 seed như README: cấu hình 2 (chỉ thêm từ điển) 0.704, nhập nhằng đúng 88% (seed 42 riêng: 0.72, 87%)
+    assert b["stats.biz_err.l1"]["vars"] == {"base": "0.70"}
+    assert b["stats.ambig.l1"]["value"] == "88%" and b["stats.ambig.l1"]["vars"] == {"n": 224}
     assert b["stats.model.l1"]["value"] == "2B" and len(b) == 3
 
 
